@@ -93,16 +93,27 @@ query racing($date: String, $venueCode: String, $oddsTypes: [OddsType], $raceNo:
 }"""
 
 
-def http_get_text(url: str, timeout: int = 12) -> str:
-    req = urllib.request.Request(url, headers=WEB_HEADERS)
-    with urllib.request.urlopen(req, timeout=timeout) as resp:
-        raw = resp.read()
-        if raw[:2] == b"\x1f\x8b":
-            raw = gzip.decompress(raw)
-        return raw.decode("utf-8", errors="ignore")
+import time
 
 
-def gql_fetch_odds(date_iso: str, venue_code: str, race_no: int) -> dict:
+def http_get_text(url: str, timeout: int = 25, retries: int = 3) -> str:
+    last_err = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(url, headers=WEB_HEADERS)
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                raw = resp.read()
+                if raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+                return raw.decode("utf-8", errors="ignore")
+        except Exception as e:
+            last_err = e
+            if attempt < retries - 1:
+                time.sleep(1.5 * (attempt + 1))
+    raise last_err
+
+
+def gql_fetch_odds(date_iso: str, venue_code: str, race_no: int, retries: int = 3) -> dict:
     """Fetch live WIN and PLA odds for a single race via HKJC GraphQL."""
     payload = json.dumps(
         {
@@ -116,12 +127,24 @@ def gql_fetch_odds(date_iso: str, venue_code: str, race_no: int) -> dict:
             },
         }
     ).encode("utf-8")
-    req = urllib.request.Request(GQL_ENDPOINT, data=payload, headers=GQL_HEADERS)
-    with urllib.request.urlopen(req, timeout=12) as resp:
-        raw = resp.read()
-        if raw[:2] == b"\x1f\x8b":
-            raw = gzip.decompress(raw)
-        body = json.loads(raw.decode("utf-8"))
+    body = {}
+    last_err = None
+    for attempt in range(retries):
+        try:
+            req = urllib.request.Request(GQL_ENDPOINT, data=payload, headers=GQL_HEADERS)
+            with urllib.request.urlopen(req, timeout=25) as resp:
+                raw = resp.read()
+                if raw[:2] == b"\x1f\x8b":
+                    raw = gzip.decompress(raw)
+                body = json.loads(raw.decode("utf-8"))
+                last_err = None
+                break
+        except Exception as e:
+            last_err = e
+            if attempt < retries - 1:
+                time.sleep(1.5 * (attempt + 1))
+    if last_err:
+        raise last_err
 
     result = {
         "win": {},
@@ -169,13 +192,33 @@ def strip_tags(s: str) -> str:
     return re.sub(r"\s+", " ", txt).strip()
 
 
+def normalize_date_input(date_opt: str) -> str:
+    """Normalize any user/iOS date string (e.g. 2026–12–02 with en-dash, 2026/12/2, 20261202) to YYYY/MM/DD."""
+    if not date_opt:
+        return ""
+    s = str(date_opt).strip()
+    digits = re.findall(r"\d+", s)
+    if len(digits) == 1 and len(digits[0]) == 8:
+        y, m, d = int(digits[0][:4]), int(digits[0][4:6]), int(digits[0][6:8])
+        return f"{y:04d}/{m:02d}/{d:02d}"
+    if len(digits) >= 3:
+        a, b, c = int(digits[0]), int(digits[1]), int(digits[2])
+        if a >= 1900:
+            return f"{a:04d}/{b:02d}/{c:02d}"
+        if c >= 1900:
+            # DD/MM/YYYY
+            return f"{c:04d}/{b:02d}/{a:02d}"
+    raise ValueError(f"日期格式無效：{date_opt!r}（請用 YYYY-MM-DD 或 YYYY/MM/DD）")
+
+
 def discover_active_meeting(date_opt: str = None, venue_opt: str = None) -> tuple:
     """
     Discover active local HK meeting date (YYYY/MM/DD), venue (ST/HV), and race numbers
     from HKJC's official Chinese RaceCard entry page.
     """
-    if date_opt:
-        date_slash = date_opt.replace("-", "/")
+    norm_date = normalize_date_input(date_opt) if date_opt else None
+    if norm_date:
+        date_slash = norm_date
         venue = (venue_opt or "ST").upper()
         entry_url = f"{RACECARD_BASE}?RaceDate={date_slash}&Racecourse={venue}&RaceNo=1"
     else:
@@ -188,12 +231,12 @@ def discover_active_meeting(date_opt: str = None, venue_opt: str = None) -> tupl
         page,
         re.IGNORECASE,
     )
-    if not matches and date_opt and venue_opt:
+    if not matches and norm_date and venue_opt:
         # Fallback: scan RaceNo links on specified page
         rnos = sorted(
             set(int(x) for x in re.findall(r"RaceNo=(\d+)", page, re.IGNORECASE))
         )
-        return date_opt.replace("-", "/"), venue_opt.upper(), rnos or [1]
+        return norm_date, venue_opt.upper(), rnos or [1]
 
     if not matches:
         # Try parsing date & venue directly from page header
@@ -215,10 +258,9 @@ def discover_active_meeting(date_opt: str = None, venue_opt: str = None) -> tupl
         grouped.setdefault(key, set()).add(int(rn))
 
     chosen_key = None
-    if date_opt:
-        target_dt = date_opt.replace("-", "/")
+    if norm_date:
         for k in grouped:
-            if k[0] == target_dt and (not venue_opt or k[1] == venue_opt.upper()):
+            if k[0] == norm_date and (not venue_opt or k[1] == venue_opt.upper()):
                 chosen_key = k
                 break
     if not chosen_key:
@@ -630,8 +672,9 @@ def discover_result_meeting(date_opt: str = None, venue_opt: str = None) -> tupl
             except Exception:
                 pass
 
-    if date_opt:
-        date_slash = date_opt.replace("-", "/")
+    norm_date = normalize_date_input(date_opt) if date_opt else None
+    if norm_date:
+        date_slash = norm_date
         venue = (venue_opt or "ST").upper()
         url = f"{LOCALRESULTS_BASE}?RaceDate={date_slash}&Racecourse={venue}&RaceNo=1"
     else:
@@ -646,9 +689,9 @@ def discover_result_meeting(date_opt: str = None, venue_opt: str = None) -> tupl
     dd, mm, yyyy, v_zh = dm.groups()
     actual_date = f"{yyyy}/{mm}/{dd}"
     actual_venue = "ST" if "沙田" in v_zh else "HV"
-    if date_opt and actual_date != date_opt.replace("-", "/"):
+    if norm_date and actual_date != norm_date:
         raise RuntimeError(
-            f"馬會尚未公佈 {date_opt} 的官方賽果（目前最新賽果頁為 {actual_date} {v_zh}）。"
+            f"馬會尚未公佈 {norm_date} 的官方賽果（目前最新賽果頁為 {actual_date} {v_zh}）。"
         )
     if venue_opt and actual_venue != venue_opt.upper():
         raise RuntimeError(
