@@ -1,0 +1,2549 @@
+<!DOCTYPE html>
+<html lang="zh-HK" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>香港賽馬 AI 統一分析器 v4.2.1 · ST 統一強化版 × 聰明錢落飛追蹤</title>
+  <meta name="description" content="香港賽馬 AI 量化分析系統 v4.2.1：ST 統一強化版評分引擎、三層聰明錢落飛追蹤、過關智能風控濾網及驗證版 $40 六環彩配置工具（完全離線單檔版）。" />
+  <style>
+    :root {
+      --bg: #0b1116;
+      --bg-elev: #111921;
+      --card: #15202b;
+      --card-hover: #1b2937;
+      --border: #243444;
+      --border-strong: #32495f;
+      --text: #eef3f7;
+      --text-muted: #8ea3b7;
+      --text-dim: #667b8f;
+      --primary: #10b981;
+      --primary-hover: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.14);
+      --gold: #eab308;
+      --gold-soft: rgba(234, 179, 8, 0.14);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.14);
+      --warning: #f97316;
+      --warning-soft: rgba(249, 115, 22, 0.15);
+      --info: #38bdf8;
+      --info-soft: rgba(56, 189, 248, 0.13);
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.32);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    [data-theme="light"] {
+      --bg: #f3f6f8;
+      --bg-elev: #ffffff;
+      --card: #ffffff;
+      --card-hover: #f7fafc;
+      --border: #d9e2ea;
+      --border-strong: #b8c7d4;
+      --text: #10202e;
+      --text-muted: #4b6073;
+      --text-dim: #6e8396;
+      --primary: #047857;
+      --primary-hover: #065f46;
+      --primary-soft: rgba(4, 120, 87, 0.10);
+      --gold: #b45309;
+      --gold-soft: rgba(180, 83, 9, 0.10);
+      --danger: #dc2626;
+      --danger-soft: rgba(220, 38, 38, 0.10);
+      --warning: #c2410c;
+      --warning-soft: rgba(194, 65, 12, 0.11);
+      --info: #0284c7;
+      --info-soft: rgba(2, 132, 199, 0.10);
+      --shadow: 0 4px 16px rgba(16, 32, 46, 0.07);
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 16px 16px 48px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #065f46 0%, #10b981 100%);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 15px;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+    .ver-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* Buttons & Inputs */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .btn:hover { background: var(--card-hover); border-color: var(--border-strong); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+    .btn-gold {
+      background: var(--gold-soft);
+      border-color: rgba(234, 179, 8, 0.35);
+      color: var(--gold);
+    }
+    .btn-gold:hover { background: rgba(234, 179, 8, 0.22); }
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      border-color: rgba(239, 68, 68, 0.3);
+      color: var(--danger);
+    }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+    .btn-xs { padding: 3px 8px; font-size: 12px; }
+
+    select.select, input.input, textarea.textarea {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 7px 10px;
+      font-size: 13px;
+      font-family: inherit;
+      outline: none;
+    }
+    select.select:focus, input.input:focus, textarea.textarea:focus {
+      border-color: var(--primary);
+    }
+
+    /* Cards & Panels */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .muted { color: var(--text-muted); }
+    .dim { color: var(--text-dim); }
+
+    /* Smart Money Radar Banner */
+    .radar-panel {
+      margin-top: 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+    .radar-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 10px;
+    }
+    @media (max-width: 1080px) {
+      .radar-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .radar-grid { grid-template-columns: 1fr; }
+    }
+    .radar-item {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .radar-item:hover {
+      transform: translateY(-1px);
+      border-color: var(--border-strong);
+    }
+    .radar-item.hot {
+      background: linear-gradient(180deg, var(--warning-soft) 0%, var(--bg-elev) 100%);
+      border-color: rgba(249, 115, 22, 0.42);
+    }
+    .radar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 12px;
+    }
+    .radar-name {
+      font-weight: 700;
+      font-size: 14px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .radar-odds {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      font-size: 12px;
+      margin-top: 2px;
+    }
+    .drop-pill {
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .drop-pill.hot {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    /* Main Nav Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      margin: 16px 0 14px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-tab {
+      padding: 9px 14px;
+      border-radius: 8px 8px 0 0;
+      border: 1px solid transparent;
+      border-bottom: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .nav-tab:hover { color: var(--text); background: var(--card-hover); }
+    .nav-tab.active {
+      background: var(--card);
+      color: var(--primary);
+      border-color: var(--border);
+      position: relative;
+    }
+    .nav-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0; right: 0; bottom: -2px;
+      height: 2px;
+      background: var(--card);
+    }
+
+    /* Race Selector Strip */
+    .race-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+    }
+    .race-pill {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      min-width: 108px;
+      transition: all 0.14s ease;
+      font-family: inherit;
+    }
+    .race-pill:hover { border-color: var(--border-strong); background: var(--card-hover); }
+    .race-pill.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .race-pill-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    .race-pill-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .race-pill-tags {
+      display: flex;
+      gap: 4px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      line-height: 1.3;
+      white-space: nowrap;
+    }
+    .b-green { background: var(--primary-soft); color: var(--primary); }
+    .b-gold { background: var(--gold-soft); color: var(--gold); }
+    .b-red { background: var(--danger-soft); color: var(--danger); }
+    .b-orange { background: var(--warning-soft); color: var(--warning); }
+    .b-blue { background: var(--info-soft); color: var(--info); }
+    .b-gray { background: rgba(142, 163, 183, 0.14); color: var(--text-muted); }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+    }
+    th {
+      text-align: left;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: var(--bg-elev);
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tbody tr:hover { background: var(--card-hover); }
+    tbody tr.rank-1 { background: rgba(16, 185, 129, 0.07); }
+    tbody tr.rank-2 { background: rgba(234, 179, 8, 0.045); }
+    tbody tr.live-active { background: rgba(249, 115, 22, 0.09); }
+
+    .rank-circle {
+      width: 26px;
+      height: 26px;
+      border-radius: 7px;
+      display: inline-grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .rank-circle.r1 { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .rank-circle.r2 { background: var(--gold); color: #111; border-color: var(--gold); }
+    .rank-circle.r3 { background: var(--info-soft); color: var(--info); border-color: rgba(56,189,248,0.35); }
+
+    .horse-title {
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .horse-no {
+      display: inline-block;
+      min-width: 22px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+    }
+    .horse-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+
+    /* Score Bar */
+    .score-val {
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .score-breakdown {
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      line-height: 1.35;
+    }
+    .mini-bar {
+      width: 96px;
+      height: 5px;
+      background: var(--bg);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 99px;
+    }
+
+    /* Live Drop Toggle Button */
+    .live-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      font-family: inherit;
+      white-space: nowrap;
+    }
+    .live-btn:hover { border-color: var(--warning); color: var(--warning); }
+    .live-btn.on {
+      background: var(--warning);
+      border-color: var(--warning);
+      color: #ffffff;
+      box-shadow: 0 2px 10px rgba(249, 115, 22, 0.35);
+    }
+
+    /* Inline Odds Input */
+    .odds-edit {
+      width: 60px;
+      padding: 3px 6px;
+      font-size: 13px;
+      font-weight: 700;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text);
+      text-align: right;
+    }
+    .odds-edit:hover, .odds-edit:focus {
+      border-color: var(--border-strong);
+      background: var(--bg);
+      outline: none;
+    }
+
+    /* Grid Layouts */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .grid-6 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (max-width: 960px) {
+      .grid-2, .grid-3, .grid-6 { grid-template-columns: 1fr; }
+    }
+
+    /* Parlay & Six Up Leg Cards */
+    .leg-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+    }
+    .sixup-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .sixup-card.double {
+      border-color: rgba(234, 179, 8, 0.45);
+      background: linear-gradient(180deg, var(--gold-soft) 0%, var(--bg-elev) 100%);
+    }
+    .pick-box {
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* KPI Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (max-width: 760px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .kpi-box {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kpi-label { font-size: 12px; color: var(--text-muted); }
+    .kpi-value { font-size: 18px; font-weight: 800; margin-top: 2px; }
+
+    /* Progress Bar */
+    .prog-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #059669, #10b981);
+      border-radius: 99px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      z-index: 90;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .hidden { display: none !important; }
+    pre.code-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      overflow-x: auto;
+      color: var(--text-muted);
+      margin: 8px 0 0;
+    }
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 14px 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark">HK</div>
+        <div>
+          <h1>
+            香港賽馬 AI 統一分析器
+            <span class="ver-tag">v4.2.1 · ST 統一強化版</span>
+          </h1>
+          <div class="brand-sub" id="meeting-subtitle">2026-12-06 沙田日賽 · 混合賽道（泥地 / 草地 C+3）</div>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button class="btn btn-primary" data-action="live-fetch" id="live-fetch-btn" title="經由本機 hkjc_server.py 即時抓取馬會最新排位及獨贏／位置賠率">🔄 一鍵抓馬會</button>
+        <select id="preset-select" class="select" aria-label="切換賽事數據集">
+          <option value="st_20261206_stage2">📅 2026-12-06 沙田日賽（階段二 · 臨場落飛）</option>
+          <option value="st_20261206_stage1">🌙 2026-12-06 沙田日賽（階段一 · 20:30 早盤）</option>
+          <option value="hv_20261202_review">🏁 2026-12-02 跑馬地夜賽（實戰覆盤數據）</option>
+        </select>
+        <button class="btn btn-gold" data-action="lock-baseline" title="鎖定目前所有馬匹獨贏賠率作為早盤基準">📌 鎖定早盤基準</button>
+        <button class="btn" data-action="goto-import">📥 匯入 JSON</button>
+        <button class="btn btn-sm" data-action="toggle-theme" id="theme-btn" title="切換深色／淺色模式">☀️ 淺色</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container" id="app-root">
+    <!-- Top Smart Money Radar -->
+    <section class="radar-panel" id="radar-section"></section>
+
+    <!-- Navigation Tabs -->
+    <nav class="nav-tabs" id="main-tabs" role="tablist">
+      <button class="nav-tab active" data-tab="races">🎯 逐場評分與臨場落飛</button>
+      <button class="nav-tab" data-tab="bets">⚡ 智能過關與 $40 六環彩</button>
+      <button class="nav-tab" data-tab="workflow">🔄 兩階段數據工作流 (JSON)</button>
+      <button class="nav-tab" data-tab="review">📊 跨賽日覆盤與 3 日紀律</button>
+    </nav>
+
+    <!-- Tab 1: Race-by-Race Unified Scoring -->
+    <section id="tab-races"></section>
+
+    <!-- Tab 2: Parlays & $40 Six Up -->
+    <section id="tab-bets" class="hidden"></section>
+
+    <!-- Tab 3: Two-Stage JSON Workflow -->
+    <section id="tab-workflow" class="hidden"></section>
+
+    <!-- Tab 4: Cross-Raceday Review & 3-Day Discipline -->
+    <section id="tab-review" class="hidden"></section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =====================================================================
+       * 1. SAFE OFFLINE STORAGE (100% file:// compatible, graceful fallback)
+       * ===================================================================== */
+      const SafeStorage = (function () {
+        const mem = new Map();
+        let canUseLS = false;
+        try {
+          const testKey = '__hkjc_v421_test__';
+          window.localStorage.setItem(testKey, '1');
+          window.localStorage.removeItem(testKey);
+          canUseLS = true;
+        } catch (e) {
+          canUseLS = false;
+        }
+        return {
+          mode: canUseLS ? 'localStorage' : 'memory-fallback',
+          get(key, fallback = null) {
+            try {
+              const raw = canUseLS ? window.localStorage.getItem(key) : mem.get(key);
+              return raw != null ? JSON.parse(raw) : fallback;
+            } catch (e) {
+              return fallback;
+            }
+          },
+          set(key, val) {
+            try {
+              const str = JSON.stringify(val);
+              if (canUseLS) window.localStorage.setItem(key, str);
+              else mem.set(key, str);
+            } catch (e) {
+              mem.set(key, JSON.stringify(val));
+            }
+          },
+          remove(key) {
+            try {
+              if (canUseLS) window.localStorage.removeItem(key);
+              mem.delete(key);
+            } catch (e) {
+              mem.delete(key);
+            }
+          }
+        };
+      })();
+
+      /* =====================================================================
+       * 2. BUILT-IN DATASETS (Dec 6 Sha Tin Deployment + Dec 2 HV Real Review)
+       * ===================================================================== */
+      const PRESETS = {
+        st_20261206_stage2: {
+          meetingId: 'ST_20261206',
+          date: '2026-12-06',
+          venue: '沙田日賽 (ST)',
+          track: '泥草混合（全天候泥地 / 草地 C+3）',
+          stageLabel: '階段二 · 11:45 臨場數據（已對比 12/5 20:30 早盤）',
+          hasOfficialResults: false,
+          races: [
+            {
+              raceNo: 1, name: '大帽山讓賽', raceClass: 5, classLabel: '五班', distance: 1200, surface: '泥地', course: '全天候',
+              horses: [
+                { no: 1, name: '金獅勝將', draw: 4, weight: 134, jockey: '布文', trainer: '呂健威', tipsIndex: 82, earlyOdds: 3.4, winOdds: 3.6, placeOdds: 1.6, runStyle: '前置', age: 6, starts: 24, form: '3-2-5' },
+                { no: 2, name: '快樂高球', draw: 9, weight: 130, jockey: '潘頓', trainer: '羅富全', tipsIndex: 79, earlyOdds: 4.5, winOdds: 4.1, placeOdds: 1.7, runStyle: '居中', age: 5, starts: 19, form: '4-3-2' },
+                { no: 5, name: '泥地王牌', draw: 11, weight: 120, jockey: '鍾易禮', trainer: '告東尼', tipsIndex: 63, earlyOdds: 11.0, winOdds: 8.5, placeOdds: 2.6, runStyle: '後上', age: 4, starts: 9, form: '6-4-3' },
+                { no: 7, name: '極速飛馳', draw: 2, weight: 124, jockey: '田泰安', trainer: '葉楚航', tipsIndex: 70, earlyOdds: 6.2, winOdds: 6.8, placeOdds: 2.2, runStyle: '前領', age: 6, starts: 28, form: '2-7-4' },
+                { no: 10, name: '好運多多', draw: 7, weight: 118, jockey: '梁家俊', trainer: '蘇偉賢', tipsIndex: 58, earlyOdds: 14.0, winOdds: 15.0, placeOdds: 3.9, runStyle: '後上', age: 5, starts: 16, form: '5-6-8' },
+                { no: 12, name: '勁力威風', draw: 1, weight: 116, jockey: '周俊樂', trainer: '鄭俊偉', tipsIndex: 55, earlyOdds: 16.0, winOdds: 18.0, placeOdds: 4.4, runStyle: '前領', age: 7, starts: 35, form: '8-5-9' }
+              ]
+            },
+            {
+              raceNo: 2, name: '獅子山讓賽', raceClass: 4, classLabel: '四班', distance: 1000, surface: '草地', course: 'C+3',
+              horses: [
+                { no: 2, name: '閃電精靈', draw: 12, weight: 129, jockey: '潘頓', trainer: '蔡約翰', tipsIndex: 91, earlyOdds: 2.9, winOdds: 2.6, placeOdds: 1.3, runStyle: '前置', age: 4, starts: 7, form: '2-1-2' },
+                { no: 4, name: '風馳電掣', draw: 14, weight: 125, jockey: '艾道拿', trainer: '大衛希斯', tipsIndex: 76, earlyOdds: 5.8, winOdds: 5.5, placeOdds: 1.9, runStyle: '前領', age: 4, starts: 8, form: '3-4-2' },
+                { no: 6, name: '直路飛狐', draw: 10, weight: 121, jockey: '麥道朗', trainer: '廖康銘', tipsIndex: 71, earlyOdds: 8.8, winOdds: 7.4, placeOdds: 2.3, runStyle: '居中', age: 3, starts: 4, form: '4-3' },
+                { no: 8, name: '海灣之星', draw: 6, weight: 119, jockey: '何澤堯', trainer: '呂健威', tipsIndex: 66, earlyOdds: 9.5, winOdds: 10.0, placeOdds: 2.9, runStyle: '後上', age: 4, starts: 11, form: '5-2-6' },
+                { no: 11, name: '輕騎兵', draw: 8, weight: 117, jockey: '田泰安', trainer: '伍鵬志', tipsIndex: 60, earlyOdds: 15.0, winOdds: 12.5, placeOdds: 3.4, runStyle: '後上', age: 4, starts: 10, form: '6-5-3' },
+                { no: 1, name: '快步流星', draw: 3, weight: 135, jockey: '布文', trainer: '沈集成', tipsIndex: 68, earlyOdds: 7.2, winOdds: 8.6, placeOdds: 2.5, runStyle: '前領', age: 5, starts: 16, form: '1-6-7' }
+              ]
+            },
+            {
+              raceNo: 3, name: '城門河讓賽', raceClass: 4, classLabel: '四班', distance: 1650, surface: '泥地', course: '全天候',
+              horses: [
+                { no: 3, name: '沙場驍將', draw: 6, weight: 127, jockey: '麥道朗', trainer: '姚本輝', tipsIndex: 86, earlyOdds: 3.5, winOdds: 3.2, placeOdds: 1.5, runStyle: '前置', age: 4, starts: 9, form: '1-2-3' },
+                { no: 1, name: '泥地巨星', draw: 2, weight: 134, jockey: '布文', trainer: '羅富全', tipsIndex: 80, earlyOdds: 4.4, winOdds: 4.8, placeOdds: 1.8, runStyle: '前領', age: 5, starts: 18, form: '2-3-4' },
+                { no: 7, name: '鐵甲威龍', draw: 9, weight: 120, jockey: '巴度', trainer: '方嘉柏', tipsIndex: 68, earlyOdds: 11.5, winOdds: 8.4, placeOdds: 2.5, runStyle: '後上', age: 4, starts: 8, form: '5-3-2' },
+                { no: 5, name: '長勝寶駒', draw: 5, weight: 124, jockey: '何澤堯', trainer: '呂健威', tipsIndex: 72, earlyOdds: 6.5, winOdds: 7.0, placeOdds: 2.2, runStyle: '居中', age: 5, starts: 15, form: '3-5-3' },
+                { no: 10, name: '大步流星', draw: 11, weight: 117, jockey: '艾兆禮', trainer: '游達榮', tipsIndex: 61, earlyOdds: 14.0, winOdds: 13.5, placeOdds: 3.6, runStyle: '後上', age: 4, starts: 10, form: '4-6-5' },
+                { no: 12, name: '穩健先鋒', draw: 3, weight: 116, jockey: '班德禮', trainer: '伍鵬志', tipsIndex: 57, earlyOdds: 18.0, winOdds: 19.0, placeOdds: 4.5, runStyle: '前領', age: 6, starts: 22, form: '7-4-8' }
+              ]
+            },
+            {
+              raceNo: 4, name: '吐露港長途讓賽', raceClass: 4, classLabel: '四班', distance: 2000, surface: '草地', course: 'C+3',
+              horses: [
+                { no: 2, name: '萬里長征', draw: 5, weight: 131, jockey: '布文', trainer: '告東尼', tipsIndex: 83, earlyOdds: 3.3, winOdds: 3.7, placeOdds: 1.6, runStyle: '居中', age: 5, starts: 17, form: '2-2-4' },
+                { no: 6, name: '氣定神閒', draw: 11, weight: 122, jockey: '潘頓', trainer: '蔡約翰', tipsIndex: 78, earlyOdds: 5.2, winOdds: 4.5, placeOdds: 1.8, runStyle: '後上', age: 4, starts: 9, form: '3-1-5' },
+                { no: 9, name: '耐力之王', draw: 8, weight: 119, jockey: '田泰安', trainer: '方嘉柏', tipsIndex: 71, earlyOdds: 9.0, winOdds: 7.8, placeOdds: 2.4, runStyle: '後上', age: 5, starts: 14, form: '4-3-3' },
+                { no: 4, name: '領航先驅', draw: 1, weight: 127, jockey: '梁家俊', trainer: '沈集成', tipsIndex: 74, earlyOdds: 6.0, winOdds: 6.9, placeOdds: 2.2, runStyle: '前領', age: 6, starts: 25, form: '1-5-6' },
+                { no: 11, name: '藍海遠航', draw: 10, weight: 116, jockey: '希威森', trainer: '大衛希斯', tipsIndex: 62, earlyOdds: 15.0, winOdds: 12.0, placeOdds: 3.3, runStyle: '後上', age: 4, starts: 11, form: '6-4-2' },
+                { no: 8, name: '翠綠山谷', draw: 4, weight: 121, jockey: '巴度', trainer: '蘇偉賢', tipsIndex: 64, earlyOdds: 11.0, winOdds: 12.5, placeOdds: 3.4, runStyle: '前置', age: 5, starts: 20, form: '5-7-4' }
+              ]
+            },
+            {
+              raceNo: 5, name: '沙田嶺讓賽', raceClass: 4, classLabel: '四班', distance: 1400, surface: '草地', course: 'C+3',
+              horses: [
+                { no: 3, name: '駿逸飛騰', draw: 7, weight: 126, jockey: '潘頓', trainer: '蔡約翰', tipsIndex: 94, earlyOdds: 2.5, winOdds: 2.3, placeOdds: 1.25, runStyle: '居中', age: 4, starts: 6, form: '1-2-1' },
+                { no: 1, name: '金鑽輝煌', draw: 4, weight: 134, jockey: '布文', trainer: '呂健威', tipsIndex: 76, earlyOdds: 6.2, winOdds: 6.8, placeOdds: 2.1, runStyle: '前置', age: 5, starts: 14, form: '3-4-2' },
+                { no: 8, name: '翡翠追風', draw: 11, weight: 120, jockey: '艾道拿', trainer: '廖康銘', tipsIndex: 70, earlyOdds: 9.8, winOdds: 8.6, placeOdds: 2.5, runStyle: '後上', age: 4, starts: 8, form: '4-2-5' },
+                { no: 5, name: '天際雄鷹', draw: 2, weight: 125, jockey: '何澤堯', trainer: '羅富全', tipsIndex: 69, earlyOdds: 8.5, winOdds: 9.2, placeOdds: 2.7, runStyle: '前領', age: 5, starts: 16, form: '2-6-4' },
+                { no: 11, name: '輕靈躍動', draw: 9, weight: 118, jockey: '田泰安', trainer: '游達榮', tipsIndex: 63, earlyOdds: 14.0, winOdds: 12.8, placeOdds: 3.4, runStyle: '後上', age: 3, starts: 5, form: '5-3-4' },
+                { no: 6, name: '智勇雙全', draw: 6, weight: 124, jockey: '巴度', trainer: '姚本輝', tipsIndex: 65, earlyOdds: 11.0, winOdds: 12.0, placeOdds: 3.2, runStyle: '居中', age: 5, starts: 19, form: '3-5-6' }
+              ]
+            },
+            {
+              raceNo: 6, name: '火炭讓賽', raceClass: 4, classLabel: '四班', distance: 1200, surface: '泥地', course: '全天候',
+              horses: [
+                { no: 4, name: '黑金戰神', draw: 5, weight: 125, jockey: '麥道朗', trainer: '伍鵬志', tipsIndex: 90, earlyOdds: 2.9, winOdds: 2.6, placeOdds: 1.35, runStyle: '前置', age: 4, starts: 7, form: '1-1-3' },
+                { no: 2, name: '旋風飛駒', draw: 1, weight: 131, jockey: '布文', trainer: '沈集成', tipsIndex: 77, earlyOdds: 5.4, winOdds: 5.9, placeOdds: 2.0, runStyle: '前領', age: 5, starts: 15, form: '2-3-5' },
+                { no: 9, name: '泥地奇兵', draw: 10, weight: 119, jockey: '鍾易禮', trainer: '告東尼', tipsIndex: 67, earlyOdds: 11.0, winOdds: 8.2, placeOdds: 2.4, runStyle: '後上', age: 4, starts: 9, form: '4-2-3' },
+                { no: 6, name: '無敵火炮', draw: 8, weight: 123, jockey: '艾兆禮', trainer: '大衛希斯', tipsIndex: 71, earlyOdds: 7.8, winOdds: 8.5, placeOdds: 2.5, runStyle: '居中', age: 5, starts: 13, form: '3-4-4' },
+                { no: 11, name: '赤焰閃電', draw: 3, weight: 117, jockey: '周俊樂', trainer: '羅富全', tipsIndex: 60, earlyOdds: 15.0, winOdds: 16.5, placeOdds: 4.1, runStyle: '前領', age: 4, starts: 11, form: '6-5-3' },
+                { no: 7, name: '飛沙走石', draw: 12, weight: 121, jockey: '梁家俊', trainer: '蘇偉賢', tipsIndex: 62, earlyOdds: 13.0, winOdds: 12.2, placeOdds: 3.3, runStyle: '後上', age: 5, starts: 18, form: '5-3-6' }
+              ]
+            },
+            {
+              raceNo: 7, name: '馬鞍山讓賽', raceClass: 3, classLabel: '三班', distance: 1200, surface: '草地', course: 'C+3',
+              horses: [
+                { no: 3, name: '極光飛箭', draw: 4, weight: 130, jockey: '布文', trainer: '呂健威', tipsIndex: 84, earlyOdds: 3.8, winOdds: 4.3, placeOdds: 1.7, runStyle: '前置', age: 5, starts: 14, form: '2-1-4' },
+                { no: 10, name: '赤影追風', draw: 11, weight: 117, jockey: '田泰安', trainer: '蔡約翰', tipsIndex: 68, earlyOdds: 12.5, winOdds: 7.4, placeOdds: 2.1, runStyle: '後上', age: 4, starts: 8, form: '3-2-1' },
+                { no: 5, name: '勝勢如虹', draw: 8, weight: 126, jockey: '潘頓', trainer: '羅富全', tipsIndex: 81, earlyOdds: 4.5, winOdds: 4.6, placeOdds: 1.8, runStyle: '居中', age: 4, starts: 10, form: '1-3-3' },
+                { no: 1, name: '百勝金龍', draw: 1, weight: 135, jockey: '何澤堯', trainer: '沈集成', tipsIndex: 75, earlyOdds: 6.2, winOdds: 7.8, placeOdds: 2.3, runStyle: '前領', age: 6, starts: 21, form: '4-1-6' },
+                { no: 8, name: '星辰舞者', draw: 9, weight: 120, jockey: '艾道拿', trainer: '廖康銘', tipsIndex: 71, earlyOdds: 9.5, winOdds: 7.1, placeOdds: 2.2, runStyle: '後上', age: 4, starts: 9, form: '2-4-2' },
+                { no: 12, name: '輕舟快馬', draw: 13, weight: 115, jockey: '巴度', trainer: '方嘉柏', tipsIndex: 60, earlyOdds: 18.0, winOdds: 15.0, placeOdds: 3.8, runStyle: '後上', age: 4, starts: 12, form: '5-3-4' }
+              ]
+            },
+            {
+              raceNo: 8, name: '彭福公園讓賽', raceClass: 3, classLabel: '三班', distance: 1650, surface: '泥地', course: '全天候',
+              horses: [
+                { no: 2, name: '沙漠帝皇', draw: 6, weight: 128, jockey: '麥道朗', trainer: '告東尼', tipsIndex: 92, earlyOdds: 2.7, winOdds: 2.4, placeOdds: 1.3, runStyle: '前置', age: 4, starts: 9, form: '1-1-2' },
+                { no: 5, name: '黃金引擎', draw: 3, weight: 124, jockey: '潘頓', trainer: '姚本輝', tipsIndex: 78, earlyOdds: 5.2, winOdds: 5.6, placeOdds: 1.9, runStyle: '前領', age: 5, starts: 16, form: '2-4-2' },
+                { no: 9, name: '雷霆重炮', draw: 10, weight: 118, jockey: '希威森', trainer: '游達榮', tipsIndex: 66, earlyOdds: 12.0, winOdds: 9.2, placeOdds: 2.6, runStyle: '後上', age: 4, starts: 10, form: '3-5-2' },
+                { no: 1, name: '尊貴名駒', draw: 2, weight: 135, jockey: '布文', trainer: '大衛希斯', tipsIndex: 73, earlyOdds: 6.8, winOdds: 7.5, placeOdds: 2.3, runStyle: '居中', age: 6, starts: 22, form: '3-2-5' },
+                { no: 7, name: '猛虎下山', draw: 8, weight: 121, jockey: '艾兆禮', trainer: '伍鵬志', tipsIndex: 64, earlyOdds: 11.0, winOdds: 11.5, placeOdds: 3.1, runStyle: '居中', age: 5, starts: 14, form: '4-3-6' },
+                { no: 11, name: '神行太保', draw: 11, weight: 116, jockey: '班德禮', trainer: '方嘉柏', tipsIndex: 58, earlyOdds: 17.0, winOdds: 18.0, placeOdds: 4.3, runStyle: '後上', age: 5, starts: 19, form: '6-4-7' }
+              ]
+            },
+            {
+              raceNo: 9, name: '沙田錦標預賽', raceClass: 2, classLabel: '二班', distance: 1400, surface: '草地', course: 'C+3',
+              horses: [
+                { no: 4, name: '王者榮耀', draw: 7, weight: 126, jockey: '潘頓', trainer: '呂健威', tipsIndex: 85, earlyOdds: 3.6, winOdds: 3.9, placeOdds: 1.6, runStyle: '居中', age: 4, starts: 10, form: '1-2-2' },
+                { no: 9, name: '破風黑馬', draw: 10, weight: 118, jockey: '麥道朗', trainer: '蔡約翰', tipsIndex: 69, earlyOdds: 11.0, winOdds: 6.8, placeOdds: 2.0, runStyle: '後上', age: 4, starts: 7, form: '2-1-3' },
+                { no: 2, name: '天驕駿馬', draw: 3, weight: 133, jockey: '布文', trainer: '羅富全', tipsIndex: 82, earlyOdds: 4.4, winOdds: 4.9, placeOdds: 1.8, runStyle: '前置', age: 5, starts: 15, form: '1-3-2' },
+                { no: 7, name: '銀河戰艦', draw: 12, weight: 121, jockey: '艾道拿', trainer: '大衛希斯', tipsIndex: 72, earlyOdds: 9.2, winOdds: 6.9, placeOdds: 2.1, runStyle: '後上', age: 4, starts: 9, form: '3-2-4' },
+                { no: 1, name: '常勝將軍', draw: 2, weight: 135, jockey: '何澤堯', trainer: '沈集成', tipsIndex: 74, earlyOdds: 7.0, winOdds: 8.6, placeOdds: 2.5, runStyle: '前領', age: 6, starts: 23, form: '2-5-3' },
+                { no: 11, name: '飛鴻踏雪', draw: 9, weight: 115, jockey: '田泰安', trainer: '廖康銘', tipsIndex: 62, earlyOdds: 16.0, winOdds: 13.5, placeOdds: 3.5, runStyle: '後上', age: 4, starts: 11, form: '4-4-2' }
+              ]
+            },
+            {
+              raceNo: 10, name: '大埔道尾場讓賽', raceClass: 3, classLabel: '三班', distance: 1600, surface: '草地', course: 'C+3',
+              horses: [
+                { no: 5, name: '凱旋駿龍', draw: 8, weight: 124, jockey: '潘頓', trainer: '蔡約翰', tipsIndex: 93, earlyOdds: 2.8, winOdds: 2.3, placeOdds: 1.25, runStyle: '居中', age: 4, starts: 8, form: '1-1-2' },
+                { no: 2, name: '金輝耀世', draw: 5, weight: 131, jockey: '布文', trainer: '呂健威', tipsIndex: 78, earlyOdds: 5.5, winOdds: 6.1, placeOdds: 2.0, runStyle: '前置', age: 5, starts: 14, form: '2-3-3' },
+                { no: 8, name: '碧海追夢', draw: 11, weight: 120, jockey: '麥道朗', trainer: '廖康銘', tipsIndex: 73, earlyOdds: 8.5, winOdds: 7.6, placeOdds: 2.3, runStyle: '後上', age: 4, starts: 9, form: '3-2-4' },
+                { no: 1, name: '皇者氣派', draw: 2, weight: 135, jockey: '何澤堯', trainer: '沈集成', tipsIndex: 71, earlyOdds: 7.2, winOdds: 8.8, placeOdds: 2.6, runStyle: '前領', age: 6, starts: 20, form: '4-2-5' },
+                { no: 10, name: '翠峰飛鷹', draw: 9, weight: 118, jockey: '巴度', trainer: '告東尼', tipsIndex: 64, earlyOdds: 13.0, winOdds: 10.2, placeOdds: 2.8, runStyle: '後上', age: 4, starts: 10, form: '5-3-2' },
+                { no: 12, name: '青雲直上', draw: 13, weight: 116, jockey: '田泰安', trainer: '方嘉柏', tipsIndex: 59, earlyOdds: 18.0, winOdds: 17.5, placeOdds: 4.2, runStyle: '後上', age: 4, starts: 12, form: '6-4-5' }
+              ]
+            }
+          ]
+        },
+
+        hv_20261202_review: {
+          meetingId: 'HV_20261202',
+          date: '2026-12-02',
+          venue: '跑馬地夜賽 (HV)',
+          track: '草地「A」跑道 · 好地（賽後實戰覆盤）',
+          stageLabel: '賽後官方賽果覆盤 · 驗證 ST 統一強化版 × 2000m+ 風控',
+          hasOfficialResults: true,
+          races: [
+            {
+              raceNo: 1, name: '跑馬地五班 1000m', raceClass: 5, classLabel: '五班', distance: 1000, surface: '草地', course: 'A',
+              horses: [
+                { no: 9, name: '馬運高', draw: 5, weight: 121, jockey: '潘頓', trainer: '大衛希斯', tipsIndex: 88, earlyOdds: 3.4, winOdds: 2.9, placeOdds: 1.4, runStyle: '前置', age: 5, starts: 15, form: '2-3-2', finishPos: 1 },
+                { no: 1, name: '佳佳友', draw: 2, weight: 135, jockey: '布文', trainer: '呂健威', tipsIndex: 76, earlyOdds: 8.8, winOdds: 8.4, placeOdds: 2.5, runStyle: '前領', age: 6, starts: 22, form: '4-2-5', finishPos: 2 },
+                { no: 5, name: '悠然常勝', draw: 8, weight: 126, jockey: '田泰安', trainer: '羅富全', tipsIndex: 69, earlyOdds: 13.0, winOdds: 12.0, placeOdds: 3.3, runStyle: '後上', age: 5, starts: 18, form: '5-4-3', finishPos: 3 },
+                { no: 3, name: '萬眾開心', draw: 4, weight: 130, jockey: '何澤堯', trainer: '沈集成', tipsIndex: 71, earlyOdds: 10.0, winOdds: 11.0, placeOdds: 3.1, runStyle: '居中', age: 6, starts: 24, form: '3-5-6', finishPos: 4 }
+              ]
+            },
+            {
+              raceNo: 2, name: '跑馬地五班 1800m', raceClass: 5, classLabel: '五班', distance: 1800, surface: '草地', course: 'A',
+              horses: [
+                { no: 9, name: '銳一', draw: 2, weight: 122, jockey: '潘頓', trainer: '蔡約翰', tipsIndex: 89, earlyOdds: 3.0, winOdds: 2.7, placeOdds: 1.35, runStyle: '居中', age: 5, starts: 16, form: '2-2-3', finishPos: 2 },
+                { no: 6, name: '發財金戈', draw: 6, weight: 126, jockey: '布文', trainer: '方嘉柏', tipsIndex: 83, earlyOdds: 3.8, winOdds: 3.4, placeOdds: 1.5, runStyle: '前置', age: 5, starts: 17, form: '3-1-4', finishPos: 3 },
+                { no: 8, name: '競駿勇士', draw: 4, weight: 123, jockey: '巴度', trainer: '告東尼', tipsIndex: 75, earlyOdds: 8.6, winOdds: 7.3, placeOdds: 2.2, runStyle: '居中', age: 5, starts: 14, form: '4-3-2', finishPos: 1 },
+                { no: 3, name: '齊歡最樂', draw: 11, weight: 131, jockey: '梁家俊', trainer: '蘇偉賢', tipsIndex: 54, earlyOdds: 38.0, winOdds: 36.0, placeOdds: 7.5, runStyle: '後上', age: 6, starts: 26, form: '7-6-8', finishPos: 4 }
+              ]
+            },
+            {
+              raceNo: 3, name: '跑馬地四班 1200m (第一組)', raceClass: 4, classLabel: '四班', distance: 1200, surface: '草地', course: 'A',
+              horses: [
+                { no: 1, name: '幸運愉快', draw: 2, weight: 135, jockey: '布文', trainer: '呂健威', tipsIndex: 85, earlyOdds: 3.4, winOdds: 4.1, placeOdds: 1.7, runStyle: '前領', age: 5, starts: 14, form: '2-1-4', finishPos: 7 },
+                { no: 4, name: '智勝一籌', draw: 4, weight: 128, jockey: '潘頓', trainer: '羅富全', tipsIndex: 82, earlyOdds: 6.5, winOdds: 6.1, placeOdds: 2.1, runStyle: '居中', age: 4, starts: 9, form: '3-3-2', finishPos: 3 },
+                { no: 11, name: '天寶威威', draw: 6, weight: 119, jockey: '田泰安', trainer: '伍鵬志', tipsIndex: 74, earlyOdds: 10.5, winOdds: 8.5, placeOdds: 2.6, runStyle: '居中', age: 4, starts: 8, form: '4-2-5', finishPos: 2 },
+                { no: 10, name: '歷勝', draw: 9, weight: 120, jockey: '艾兆禮', trainer: '方嘉柏', tipsIndex: 62, earlyOdds: 21.0, winOdds: 19.0, placeOdds: 4.5, runStyle: '後上', age: 5, starts: 15, form: '6-5-4', finishPos: 4 },
+                { no: 2, name: '贏完又贏', draw: 11, weight: 131, jockey: '希威森', trainer: '大衛希斯', tipsIndex: 55, earlyOdds: 36.0, winOdds: 33.0, placeOdds: 7.2, runStyle: '後上', age: 5, starts: 19, form: '7-6-5', finishPos: 1 }
+              ]
+            },
+            {
+              raceNo: 4, name: '跑馬地四班 2200m (大長途)', raceClass: 4, classLabel: '四班', distance: 2200, surface: '草地', course: 'A',
+              horses: [
+                { no: 8, name: '禾道威', draw: 4, weight: 123, jockey: '潘頓', trainer: '告東尼', tipsIndex: 84, earlyOdds: 2.3, winOdds: 2.5, placeOdds: 1.35, runStyle: '前置', age: 5, starts: 18, form: '2-1-3', finishPos: 8 },
+                { no: 2, name: '喜豐年', draw: 7, weight: 132, jockey: '布文', trainer: '蔡約翰', tipsIndex: 86, earlyOdds: 4.9, winOdds: 4.6, placeOdds: 1.8, runStyle: '居中', age: 5, starts: 15, form: '1-3-2', finishPos: 6 },
+                { no: 3, name: '幸運威龍', draw: 3, weight: 130, jockey: '何澤堯', trainer: '呂健威', tipsIndex: 76, earlyOdds: 8.5, winOdds: 7.4, placeOdds: 2.3, runStyle: '居中', age: 5, starts: 16, form: '3-4-2', finishPos: 1 },
+                { no: 12, name: '北極之錶', draw: 2, weight: 117, jockey: '田泰安', trainer: '方嘉柏', tipsIndex: 72, earlyOdds: 9.0, winOdds: 7.6, placeOdds: 2.4, runStyle: '後上', age: 4, starts: 10, form: '4-3-4', finishPos: 4 },
+                { no: 9, name: '先到先得', draw: 1, weight: 121, jockey: '巴度', trainer: '蘇偉賢', tipsIndex: 69, earlyOdds: 10.5, winOdds: 9.6, placeOdds: 2.8, runStyle: '前置', age: 6, starts: 22, form: '5-2-6', finishPos: 3 },
+                { no: 10, name: '夢照發', draw: 12, weight: 120, jockey: '梁家俊', trainer: '廖康銘', tipsIndex: 52, earlyOdds: 44.0, winOdds: 40.0, placeOdds: 8.6, runStyle: '後上', age: 5, starts: 17, form: '8-7-5', finishPos: 2 }
+              ]
+            },
+            {
+              raceNo: 5, name: '跑馬地四班 1200m (第二組)', raceClass: 4, classLabel: '四班', distance: 1200, surface: '草地', course: 'A',
+              horses: [
+                { no: 3, name: '創寶駒', draw: 4, weight: 128, jockey: '潘頓', trainer: '蔡約翰', tipsIndex: 91, earlyOdds: 3.0, winOdds: 2.7, placeOdds: 1.35, runStyle: '前置', age: 4, starts: 8, form: '2-1-2', finishPos: 2 },
+                { no: 1, name: '當家精彩', draw: 10, weight: 134, jockey: '布文', trainer: '韋達', tipsIndex: 76, earlyOdds: 9.5, winOdds: 8.1, placeOdds: 2.5, runStyle: '後上', age: 5, starts: 14, form: '4-2-5', finishPos: 1 },
+                { no: 12, name: '焦點', draw: 9, weight: 117, jockey: '艾兆禮', trainer: '游達榮', tipsIndex: 70, earlyOdds: 15.0, winOdds: 13.0, placeOdds: 3.4, runStyle: '後上', age: 4, starts: 9, form: '3-4-3', finishPos: 4 },
+                { no: 2, name: '安康萬里', draw: 7, weight: 132, jockey: '何澤堯', trainer: '呂健威', tipsIndex: 67, earlyOdds: 15.5, winOdds: 14.0, placeOdds: 3.7, runStyle: '居中', age: 5, starts: 16, form: '5-3-6', finishPos: 3 },
+                { no: 7, name: '內檔先鋒', draw: 1, weight: 124, jockey: '梁家俊', trainer: '羅富全', tipsIndex: 68, earlyOdds: 8.2, winOdds: 9.8, placeOdds: 2.8, runStyle: '前領', age: 5, starts: 15, form: '3-6-7', finishPos: 10 }
+              ]
+            },
+            {
+              raceNo: 6, name: '跑馬地四班 1200m (第三組)', raceClass: 4, classLabel: '四班', distance: 1200, surface: '草地', course: 'A',
+              horses: [
+                { no: 7, name: '莊家班', draw: 6, weight: 124, jockey: '潘頓', trainer: '廖康銘', tipsIndex: 96, earlyOdds: 3.6, winOdds: 3.1, placeOdds: 1.4, runStyle: '居中', age: 4, starts: 7, form: '1-2-1', finishPos: 1 },
+                { no: 8, name: '大千赤風', draw: 12, weight: 122, jockey: '艾道拿', trainer: '方嘉柏', tipsIndex: 74, earlyOdds: 7.4, winOdds: 6.5, placeOdds: 2.1, runStyle: '後上', age: 4, starts: 9, form: '3-2-4', finishPos: 3 },
+                { no: 10, name: '擅搏', draw: 7, weight: 120, jockey: '田泰安', trainer: '大衛希斯', tipsIndex: 70, earlyOdds: 9.5, winOdds: 8.5, placeOdds: 2.5, runStyle: '居中', age: 4, starts: 10, form: '4-3-2', finishPos: 4 },
+                { no: 1, name: '風火猴王', draw: 5, weight: 135, jockey: '布文', trainer: '告東尼', tipsIndex: 62, earlyOdds: 18.0, winOdds: 17.0, placeOdds: 4.1, runStyle: '前置', age: 6, starts: 21, form: '5-6-3', finishPos: 2 },
+                { no: 4, name: '快意人生', draw: 2, weight: 128, jockey: '何澤堯', trainer: '呂健威', tipsIndex: 60, earlyOdds: 14.0, winOdds: 15.0, placeOdds: 3.8, runStyle: '前領', age: 5, starts: 15, form: '6-5-7', finishPos: 7 },
+                { no: 11, name: '飛躍之星', draw: 9, weight: 119, jockey: '梁家俊', trainer: '羅富全', tipsIndex: 56, earlyOdds: 22.0, winOdds: 24.0, placeOdds: 5.5, runStyle: '後上', age: 5, starts: 18, form: '7-6-8', finishPos: 9 }
+              ]
+            },
+            {
+              raceNo: 7, name: '跑馬地三班 1000m (短途激戰)', raceClass: 3, classLabel: '三班', distance: 1000, surface: '草地', course: 'A',
+              horses: [
+                { no: 12, name: '勝萬金', draw: 1, weight: 118, jockey: '田泰安', trainer: '告東尼', tipsIndex: 82, earlyOdds: 3.6, winOdds: 4.2, placeOdds: 1.7, runStyle: '前領', age: 5, starts: 16, form: '2-1-4', finishPos: 7 },
+                { no: 10, name: '紅逸舍', draw: 9, weight: 117, jockey: '艾道拿', trainer: '伍鵬志', tipsIndex: 73, earlyOdds: 8.6, winOdds: 6.4, placeOdds: 2.0, runStyle: '後上', age: 4, starts: 9, form: '3-2-4', finishPos: 1 },
+                { no: 9, name: '飛馬座', draw: 11, weight: 119, jockey: '巴度', trainer: '蔡約翰', tipsIndex: 76, earlyOdds: 7.5, winOdds: 6.9, placeOdds: 2.1, runStyle: '後上', age: 4, starts: 10, form: '2-3-2', finishPos: 2 },
+                { no: 1, name: '金運寶駒', draw: 3, weight: 135, jockey: '布文', trainer: '呂健威', tipsIndex: 80, earlyOdds: 4.8, winOdds: 5.5, placeOdds: 1.9, runStyle: '前置', age: 6, starts: 19, form: '1-4-3', finishPos: 6 },
+                { no: 4, name: '領航君子', draw: 5, weight: 127, jockey: '何澤堯', trainer: '羅富全', tipsIndex: 65, earlyOdds: 16.0, winOdds: 16.0, placeOdds: 3.9, runStyle: '居中', age: 5, starts: 15, form: '5-4-6', finishPos: 3 },
+                { no: 11, name: '馬大愛', draw: 8, weight: 117, jockey: '鍾易禮', trainer: '蘇偉賢', tipsIndex: 51, earlyOdds: 55.0, winOdds: 51.0, placeOdds: 10.5, runStyle: '後上', age: 5, starts: 17, form: '8-7-6', finishPos: 4 }
+              ]
+            },
+            {
+              raceNo: 8, name: '跑馬地三班 1200m', raceClass: 3, classLabel: '三班', distance: 1200, surface: '草地', course: 'A',
+              horses: [
+                { no: 11, name: '首飾悟空', draw: 7, weight: 119, jockey: '潘頓', trainer: '蔡約翰', tipsIndex: 82, earlyOdds: 4.1, winOdds: 4.6, placeOdds: 1.8, runStyle: '居中', age: 4, starts: 8, form: '4-2-3', finishPos: 12 },
+                { no: 1, name: '神鵬', draw: 6, weight: 134, jockey: '布文', trainer: '呂健威', tipsIndex: 80, earlyOdds: 7.2, winOdds: 6.2, placeOdds: 2.1, runStyle: '前置', age: 5, starts: 14, form: '2-3-1', finishPos: 1 },
+                { no: 3, name: '精彩駿將', draw: 2, weight: 130, jockey: '何澤堯', trainer: '羅富全', tipsIndex: 78, earlyOdds: 7.0, winOdds: 6.9, placeOdds: 2.2, runStyle: '前置', age: 5, starts: 15, form: '3-2-4', finishPos: 2 },
+                { no: 2, name: '馬達', draw: 3, weight: 132, jockey: '田泰安', trainer: '沈集成', tipsIndex: 81, earlyOdds: 4.8, winOdds: 5.4, placeOdds: 1.9, runStyle: '前領', age: 5, starts: 13, form: '1-3-2', finishPos: 10 },
+                { no: 9, name: '香港心', draw: 8, weight: 121, jockey: '巴度', trainer: '方嘉柏', tipsIndex: 73, earlyOdds: 10.5, winOdds: 9.2, placeOdds: 2.7, runStyle: '後上', age: 4, starts: 10, form: '4-2-5', finishPos: 3 },
+                { no: 12, name: '新力', draw: 9, weight: 117, jockey: '艾兆禮', trainer: '大衛希斯', tipsIndex: 66, earlyOdds: 17.0, winOdds: 16.0, placeOdds: 3.9, runStyle: '後上', age: 4, starts: 11, form: '5-4-3', finishPos: 4 }
+              ]
+            },
+            {
+              raceNo: 9, name: '跑馬地三班 1800m (尾場)', raceClass: 3, classLabel: '三班', distance: 1800, surface: '草地', course: 'A',
+              horses: [
+                { no: 4, name: '盈好威楓', draw: 7, weight: 127, jockey: '潘頓', trainer: '蔡約翰', tipsIndex: 96, earlyOdds: 3.4, winOdds: 2.9, placeOdds: 1.35, runStyle: '居中', age: 4, starts: 9, form: '1-1-2', finishPos: 1 },
+                { no: 8, name: '金錢遊戲', draw: 8, weight: 122, jockey: '麥道朗', trainer: '方嘉柏', tipsIndex: 78, earlyOdds: 3.9, winOdds: 3.5, placeOdds: 1.5, runStyle: '後上', age: 5, starts: 14, form: '4-2-1', finishPos: 2 },
+                { no: 1, name: '好實力', draw: 10, weight: 135, jockey: '布文', trainer: '呂健威', tipsIndex: 73, earlyOdds: 9.0, winOdds: 8.4, placeOdds: 2.5, runStyle: '後上', age: 5, starts: 16, form: '3-4-2', finishPos: 3 },
+                { no: 2, name: '中國心', draw: 6, weight: 132, jockey: '何澤堯', trainer: '告東尼', tipsIndex: 68, earlyOdds: 12.0, winOdds: 12.0, placeOdds: 3.2, runStyle: '居中', age: 5, starts: 18, form: '4-3-5', finishPos: 4 },
+                { no: 5, name: '穩步上揚', draw: 3, weight: 125, jockey: '田泰安', trainer: '沈集成', tipsIndex: 62, earlyOdds: 16.0, winOdds: 18.0, placeOdds: 4.4, runStyle: '前置', age: 6, starts: 22, form: '6-5-7', finishPos: 7 },
+                { no: 10, name: '長途駿將', draw: 1, weight: 118, jockey: '巴度', trainer: '大衛希斯', tipsIndex: 58, earlyOdds: 22.0, winOdds: 24.0, placeOdds: 5.6, runStyle: '前領', age: 5, starts: 19, form: '7-6-8', finishPos: 9 }
+              ]
+            }
+          ]
+        }
+      };
+
+      // Construct Stage 1 (Dec 5 20:30) from Stage 2 by setting winOdds = earlyOdds and removing earlyOdds diff
+      PRESETS.st_20261206_stage1 = (function () {
+        const clone = JSON.parse(JSON.stringify(PRESETS.st_20261206_stage2));
+        clone.stageLabel = '階段一 · 12/5 20:30 早盤基準（尚未對比臨場賠率）';
+        clone.races.forEach(r => {
+          r.horses.forEach(h => {
+            h.winOdds = h.earlyOdds;
+            delete h.earlyOdds;
+          });
+        });
+        return clone;
+      })();
+
+      /* =====================================================================
+       * 3. APPLICATION STATE
+       * ===================================================================== */
+      const STORAGE_KEY = 'hkjc_ai_v421_state';
+      let state = {
+        presetKey: 'st_20261206_stage2',
+        meeting: JSON.parse(JSON.stringify(PRESETS.st_20261206_stage2)),
+        activeTab: 'races',
+        activeRaceNo: 5,
+        // Map: `${meetingId}_R${raceNo}_H${horseNo}` -> boolean
+        liveDrops: {},
+        // Map: `${meetingId}_R${raceNo}_H${horseNo}` -> number (snapshotted earlyOdds)
+        lockedBaselines: {},
+        baselineMeta: {}, // meetingId -> { time, count }
+        // Risk filter toggles (ON by default per v4.2.1 spec)
+        filterClass5: true,
+        filterLong2000: true,
+        // Parlay simulator settings
+        parlay2Stake: 100,
+        parlay2Modes: ['W', 'W'],
+        parlay3Stake: 50,
+        parlay3Modes: ['W', 'W', 'P'],
+        // Six Up manual overrides: meetingId -> { doubleLegs: [raceNo, raceNo] }
+        sixUpOverride: {},
+        theme: 'dark'
+      };
+
+      function loadPersisted() {
+        const saved = SafeStorage.get(STORAGE_KEY);
+        if (saved && saved.meeting && Array.isArray(saved.meeting.races)) {
+          state = Object.assign(state, saved);
+        }
+        document.documentElement.setAttribute('data-theme', state.theme || 'dark');
+      }
+
+      function persist() {
+        SafeStorage.set(STORAGE_KEY, state);
+      }
+
+      /* =====================================================================
+       * 4. ST UNIFIED ENHANCED SCORING ENGINE (v4.2.1)
+       * ===================================================================== */
+      function horseKey(meetingId, raceNo, horseNo) {
+        return `${meetingId}_R${raceNo}_H${horseNo}`;
+      }
+
+      function hasTop3RecentForm(formStr) {
+        if (!formStr) return false;
+        const parts = String(formStr).split(/[-,/ ]+/).map(Number).filter(n => !isNaN(n) && n > 0);
+        return parts.length > 0 && parts[0] <= 3;
+      }
+
+      function analyzeMeeting(meeting) {
+        const allRadarMovers = [];
+        const evaluatedRaces = meeting.races.map(race => {
+          const horses = race.horses || [];
+          const maxTips = Math.max(1, ...horses.map(h => Number(h.tipsIndex) || 0));
+          const invSum = horses.reduce((acc, h) => acc + (h.winOdds > 0 ? 1 / h.winOdds : 0), 0) || 1;
+
+          // Determine Tips Rank & Odds Rank
+          const byTips = [...horses].sort((a, b) => (b.tipsIndex - a.tipsIndex) || (a.winOdds - b.winOdds));
+          const byOdds = [...horses].sort((a, b) => (a.winOdds - b.winOdds) || (b.tipsIndex - a.tipsIndex));
+          const tipsRankMap = new Map(byTips.map((h, i) => [h.no, i + 1]));
+          const oddsRankMap = new Map(byOdds.map((h, i) => [h.no, i + 1]));
+
+          const scoredHorses = horses.map(h => {
+            const key = horseKey(meeting.meetingId, race.raceNo, h.no);
+            const tipsRank = tipsRankMap.get(h.no) || horses.length;
+            const oddsRank = oddsRankMap.get(h.no) || horses.length;
+            const impliedProb = (h.winOdds > 0 ? (1 / h.winOdds) : 0) / invSum;
+
+            // 1. Base score (Tips Index + Market Probability)
+            const baseTips = ((Number(h.tipsIndex) || 0) / maxTips) * 32;
+            const baseMkt = Math.min(26, impliedProb * 85);
+            const baseScore = baseTips + baseMkt;
+
+            // 2. 貼士指數第 1 保留 (Tips #1 Preservation)
+            let tipsBonus = 0;
+            if (tipsRank === 1) tipsBonus = 14;
+            else if (tipsRank === 2) tipsBonus = 8;
+            else if (tipsRank === 3) tipsBonus = 4;
+            else if (tipsRank === 4) tipsBonus = 2;
+
+            // 3. Layer 1 Smart Money: 賠率分歧價值（靜態背馳暗飛）
+            const rankDiff = tipsRank - oddsRank;
+            let divergenceBonus = 0;
+            let divergenceTag = null;
+            if (rankDiff >= 3 && h.winOdds <= 15) {
+              divergenceBonus = 12;
+              divergenceTag = '🕵️ 強背馳暗飛';
+            } else if (rankDiff >= 2 && h.winOdds <= 18) {
+              divergenceBonus = 8;
+              divergenceTag = '🕵️ 賠率背馳';
+            } else if (rankDiff >= 1 && tipsRank >= 4 && h.winOdds <= 10) {
+              divergenceBonus = 4;
+              divergenceTag = '💡 暗票偏熱';
+            } else if (tipsRank <= 2 && oddsRank >= 4 && h.winOdds >= 9) {
+              divergenceBonus = -4;
+              divergenceTag = '⚠️ 貼士偏冷';
+            }
+
+            // 4. 輕磅／質新加權 (Light Weight & Progressive Quality)
+            const wt = Number(h.weight) || 126;
+            let lightWtBonus = wt <= 122 ? Math.min(7, (124 - wt) * 0.75) : 0;
+            let qualityBonus = 0;
+            const age = Number(h.age) || 5;
+            const starts = h.starts != null ? Number(h.starts) : 12;
+            const isYoungProgressive = age <= 4 && starts <= 10;
+            if (isYoungProgressive) qualityBonus += 4;
+            if (hasTop3RecentForm(h.form)) qualityBonus += 2.5;
+            const weightQualityBonus = lightWtBonus + qualityBonus;
+
+            // 5. 零外檔懲罰 (Zero Outer-Draw Penalty — strictly 0)
+            const drawPenalty = 0;
+            const isOuterCloser = (Number(h.draw) >= 8) && (h.runStyle === '後上' || h.runStyle === '居中');
+
+            // 6. Layer 2 Smart Money: 隔夜早盤跌幅比對
+            const lockedEarly = state.lockedBaselines[key];
+            const effectiveEarlyOdds = (lockedEarly != null && lockedEarly > 0)
+              ? Number(lockedEarly)
+              : (h.earlyOdds != null && h.earlyOdds > 0 ? Number(h.earlyOdds) : null);
+
+            let dropPct = null;
+            let earlyDropBonus = 0;
+            if (effectiveEarlyOdds && h.winOdds > 0) {
+              dropPct = ((effectiveEarlyOdds - h.winOdds) / effectiveEarlyOdds) * 100;
+              if (dropPct >= 30) earlyDropBonus = 14;
+              else if (dropPct >= 20) earlyDropBonus = 10;
+              else if (dropPct >= 12) earlyDropBonus = 5;
+              else if (dropPct <= -25) earlyDropBonus = -3;
+            }
+
+            // 7. Layer 3 Smart Money: 閘前 5 分鐘臨場落飛 (+14 分即時加權)
+            const isLiveDrop = !!state.liveDrops[key];
+            const liveDropBonus = isLiveDrop ? 14 : 0;
+
+            const totalScore = Math.round((baseScore + tipsBonus + divergenceBonus + weightQualityBonus + drawPenalty + earlyDropBonus + liveDropBonus) * 10) / 10;
+
+            // Anti-upset affinity score (for Six Up 2nd pick selection)
+            const antiUpsetReasons = [];
+            let antiUpsetAffinity = totalScore;
+            if (wt <= 120) { antiUpsetAffinity += 5; antiUpsetReasons.push('輕磅實力'); }
+            if (isOuterCloser) { antiUpsetAffinity += 5; antiUpsetReasons.push('外檔後上'); }
+            if (divergenceBonus >= 4) { antiUpsetAffinity += 6; antiUpsetReasons.push('賠率背馳'); }
+            if (dropPct != null && dropPct >= 15) { antiUpsetAffinity += 7; antiUpsetReasons.push(`落飛-${dropPct.toFixed(0)}%`); }
+            if (isLiveDrop) { antiUpsetAffinity += 8; antiUpsetReasons.push('臨場重飛'); }
+
+            const tags = [];
+            if (tipsRank === 1) tags.push({ text: '👑 貼士#1保留', cls: 'b-green' });
+            if (divergenceTag) tags.push({ text: divergenceTag, cls: divergenceBonus > 0 ? 'b-blue' : 'b-gray' });
+            if (wt <= 120) tags.push({ text: `🪶 輕磅 ${wt}磅`, cls: 'b-gold' });
+            if (isYoungProgressive) tags.push({ text: '🌱 質新', cls: 'b-green' });
+            if (isOuterCloser) tags.push({ text: '🌊 外檔後上·零懲罰', cls: 'b-blue' });
+            if (dropPct != null && dropPct >= 20) tags.push({ text: `📉 隔夜-${dropPct.toFixed(0)}%`, cls: 'b-red' });
+            else if (dropPct != null && dropPct >= 12) tags.push({ text: `📉 早盤-${dropPct.toFixed(0)}%`, cls: 'b-orange' });
+            if (isLiveDrop) tags.push({ text: '🔥 臨場+14', cls: 'b-orange' });
+
+            const evaluated = {
+              ...h,
+              key,
+              tipsRank,
+              oddsRank,
+              impliedProb,
+              effectiveEarlyOdds,
+              dropPct,
+              isLiveDrop,
+              isOuterCloser,
+              isYoungProgressive,
+              breakdown: {
+                base: Math.round(baseScore * 10) / 10,
+                tips: tipsBonus,
+                divergence: divergenceBonus,
+                wtQual: Math.round(weightQualityBonus * 10) / 10,
+                earlyDrop: earlyDropBonus,
+                liveDrop: liveDropBonus
+              },
+              totalScore,
+              antiUpsetAffinity,
+              antiUpsetReasons,
+              tags
+            };
+
+            if (dropPct != null && dropPct > 3) {
+              allRadarMovers.push({
+                raceNo: race.raceNo,
+                raceClass: race.classLabel,
+                distance: race.distance,
+                surface: race.surface,
+                horse: evaluated
+              });
+            }
+
+            return evaluated;
+          });
+
+          scoredHorses.sort((a, b) => (b.totalScore - a.totalScore) || (a.winOdds - b.winOdds));
+          scoredHorses.forEach((h, idx) => { h.aiRank = idx + 1; });
+
+          const top1 = scoredHorses[0];
+          const top2 = scoredHorses[1];
+          const scoreGap = top1 && top2 ? Math.round((top1.totalScore - top2.totalScore) * 10) / 10 : 0;
+          const closeContenders = top1 ? scoredHorses.filter(h => (top1.totalScore - h.totalScore) <= 8).length : 0;
+
+          // Risk control flags
+          const isClass5 = Number(race.raceClass) === 5 || String(race.classLabel).includes('五');
+          const isLong2000 = Number(race.distance) >= 2000;
+          const excludedReasons = [];
+          if (state.filterClass5 && isClass5) excludedReasons.push('五班避戰');
+          if (state.filterLong2000 && isLong2000) excludedReasons.push('2000m+ 大長途濾網');
+
+          // Conviction score for Parlay banker selection
+          const conviction = top1
+            ? Math.round((scoreGap * 2.1 + top1.totalScore * 0.45 + (top1.tipsRank === 1 ? 6 : 0) - closeContenders * 2.5) * 10) / 10
+            : 0;
+
+          // Chaos score for Six Up anti-upset double banker selection
+          const hasBigSmartMover = scoredHorses.slice(0, 4).some(h => (h.dropPct != null && h.dropPct >= 20) || h.isLiveDrop);
+          const chaosScore = Math.round(((18 - Math.min(18, scoreGap)) * 1.6 + closeContenders * 4 + (hasBigSmartMover ? 6 : 0)) * 10) / 10;
+
+          return {
+            ...race,
+            horses: scoredHorses,
+            top1,
+            top2,
+            scoreGap,
+            closeContenders,
+            isClass5,
+            isLong2000,
+            excludedReasons,
+            parlayEligible: excludedReasons.length === 0,
+            conviction,
+            chaosScore,
+            liveCount: scoredHorses.filter(h => h.isLiveDrop).length
+          };
+        });
+
+        // Six Up calculation: Lock onto last 6 races
+        const last6 = evaluatedRaces.slice(-6);
+        const manualDouble = state.sixUpOverride[meeting.meetingId];
+        let doubleLegNos = [];
+        if (manualDouble && Array.isArray(manualDouble)) {
+          doubleLegNos = manualDouble.filter(rn => last6.some(r => r.raceNo === rn));
+        } else {
+          // Auto-select top 2 most chaotic legs among last 6 (excluding clear dominant bankers)
+          const sortedByChaos = [...last6].sort((a, b) => (b.chaosScore - a.chaosScore) || (a.scoreGap - b.scoreGap));
+          doubleLegNos = sortedByChaos.slice(0, 2).map(r => r.raceNo);
+        }
+
+        const sixUpLegs = last6.map(r => {
+          const isDouble = doubleLegNos.includes(r.raceNo);
+          const primary = r.horses[0];
+          // Choose anti-upset 2nd pick from ranks 2..4 prioritizing light wt / outer closer / divergence / smart money
+          const candidates = r.horses.slice(1, 5);
+          const backup = candidates.length
+            ? [...candidates].sort((a, b) => b.antiUpsetAffinity - a.antiUpsetAffinity)[0]
+            : null;
+          return {
+            race: r,
+            isDouble,
+            primary,
+            backup
+          };
+        });
+
+        // Annotate radar movers with whether their race is a Six Up anti-upset leg
+        allRadarMovers.sort((a, b) => b.horse.dropPct - a.horse.dropPct);
+        const topRadar = allRadarMovers.slice(0, 5).map(m => {
+          const sixLeg = sixUpLegs.find(l => l.race.raceNo === m.raceNo);
+          return {
+            ...m,
+            inSixUp: !!sixLeg,
+            isAntiUpsetLeg: !!(sixLeg && sixLeg.isDouble)
+          };
+        });
+
+        // Parlay candidates (eligible races sorted by conviction)
+        const parlayPool = evaluatedRaces
+          .filter(r => r.parlayEligible && r.top1)
+          .sort((a, b) => b.conviction - a.conviction);
+
+        return {
+          races: evaluatedRaces,
+          topRadar,
+          sixUpLegs,
+          parlayPool,
+          totalLiveDrops: evaluatedRaces.reduce((s, r) => s + r.liveCount, 0)
+        };
+      }
+
+      /* =====================================================================
+       * 5. HELPER UTILITIES
+       * ===================================================================== */
+      function esc(str) {
+        return String(str == null ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove('show'), 2600);
+      }
+
+      function estPlaceOdds(horse) {
+        if (horse.placeOdds && horse.placeOdds > 1) return Number(horse.placeOdds);
+        return Math.max(1.15, Math.round((1 + (horse.winOdds - 1) * 0.28) * 100) / 100);
+      }
+
+      function calcParlay(legs, modes, stakePerCombo) {
+        if (!legs.length) return { combos: 0, cost: 0, maxReturn: 0, minReturn: 0 };
+        // Expand WP legs into [W, P] branches
+        let branches = [{ mult: 1, label: [] }];
+        legs.forEach((r, idx) => {
+          const mode = modes[idx] || 'W';
+          const h = r.top1;
+          const w = Number(h.winOdds) || 2.0;
+          const p = estPlaceOdds(h);
+          const next = [];
+          branches.forEach(b => {
+            if (mode === 'W' || mode === 'WP') {
+              next.push({ mult: b.mult * w, label: [...b.label, 'W'] });
+            }
+            if (mode === 'P' || mode === 'WP') {
+              next.push({ mult: b.mult * p, label: [...b.label, 'P'] });
+            }
+          });
+          branches = next;
+        });
+        const combos = branches.length;
+        const cost = combos * stakePerCombo;
+        const returns = branches.map(b => b.mult * stakePerCombo);
+        const totalIfAllWin = returns.reduce((a, b) => a + b, 0);
+        const minPlaceOnly = Math.min(...returns);
+        return {
+          combos,
+          cost,
+          allWinReturn: Math.round(totalIfAllWin),
+          minReturn: Math.round(minPlaceOnly)
+        };
+      }
+
+      /* =====================================================================
+       * 6. RENDERERS
+       * ===================================================================== */
+      function renderAll() {
+        const analysis = analyzeMeeting(state.meeting);
+        // Ensure activeRaceNo exists
+        if (!analysis.races.some(r => r.raceNo === state.activeRaceNo)) {
+          state.activeRaceNo = analysis.races[0] ? analysis.races[0].raceNo : 1;
+        }
+
+        // Update header subtitle & preset selector
+        document.getElementById('meeting-subtitle').textContent =
+          `${state.meeting.date} ${state.meeting.venue} · ${state.meeting.track} — ${state.meeting.stageLabel || ''}`;
+        const presetSel = document.getElementById('preset-select');
+        if (PRESETS[state.presetKey]) presetSel.value = state.presetKey;
+
+        document.getElementById('theme-btn').textContent = state.theme === 'dark' ? '☀️ 淺色' : '🌙 深色';
+
+        renderRadar(analysis);
+        renderTabsState();
+        renderRacesTab(analysis);
+        renderBetsTab(analysis);
+        renderWorkflowTab(analysis);
+        renderReviewTab(analysis);
+      }
+
+      function renderTabsState() {
+        document.querySelectorAll('#main-tabs .nav-tab').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+        });
+        ['races', 'bets', 'workflow', 'review'].forEach(t => {
+          document.getElementById(`tab-${t}`).classList.toggle('hidden', state.activeTab !== t);
+        });
+      }
+
+      function renderRadar(analysis) {
+        const el = document.getElementById('radar-section');
+        const meta = state.baselineMeta[state.meeting.meetingId];
+        const baselineText = meta
+          ? `✅ 已鎖定早盤基準（${meta.count} 駒 · ${meta.time}）`
+          : (analysis.topRadar.length > 0 ? '📡 已讀取 JSON 內置 earlyOdds 早盤數據' : '⏳ 尚未鎖定早盤基準（階段一完成後請按上方「📌 鎖定早盤基準」）');
+
+        let cardsHtml = '';
+        if (analysis.topRadar.length === 0) {
+          cardsHtml = `
+            <div style="margin-top:10px;padding:12px;border-radius:9px;background:var(--bg-elev);border:1px dashed var(--border-strong);font-size:13px;color:var(--text-muted);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
+              <span>目前處於「階段一 · 早盤基準」模式，尚未有隔夜跌幅比對數據。你可以按「📌 鎖定早盤基準」，再匯入臨場 JSON 或切換至階段二示範測試雷達。</span>
+              <button class="btn btn-primary btn-sm" data-action="simulate-stage2">⚡ 模擬階段二 (11:45 臨場落飛)</button>
+            </div>`;
+        } else {
+          cardsHtml = `<div class="radar-grid">` + analysis.topRadar.map((m, idx) => {
+            const isHot = m.horse.dropPct >= 20;
+            return `
+              <div class="radar-item ${isHot ? 'hot' : ''}" data-action="jump-race" data-race="${m.raceNo}">
+                <div class="radar-top">
+                  <span style="font-weight:700;">TOP ${idx + 1} · R${m.raceNo} ${esc(m.raceClass)} ${m.distance}m</span>
+                  <span class="drop-pill ${isHot ? 'hot' : ''} tabular">-${m.horse.dropPct.toFixed(1)}%</span>
+                </div>
+                <div class="radar-name">#${m.horse.no} ${esc(m.horse.name)} <span class="muted" style="font-weight:500;font-size:12px;">(${esc(m.horse.jockey)})</span></div>
+                <div class="radar-odds">
+                  <span class="tabular muted">${m.horse.effectiveEarlyOdds.toFixed(1)} → <strong style="color:var(--text)">${m.horse.winOdds.toFixed(1)}</strong></span>
+                  <span>
+                    ${m.isAntiUpsetLeg ? '<span class="badge b-gold">六環彩防爆冷關</span>' : (m.inSixUp ? '<span class="badge b-green">六環彩關卡</span>' : '<span class="badge b-gray">頭段賽事</span>')}
+                  </span>
+                </div>
+              </div>`;
+          }).join('') + `</div>`;
+        }
+
+        el.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <strong style="font-size:14px;">📉 全場落飛雷達（Top 5 聰明錢異動）</strong>
+              <span class="badge b-gray">${esc(baselineText)}</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span class="badge ${analysis.totalLiveDrops > 0 ? 'b-orange' : 'b-gray'}">🔥 臨場落飛開關：${analysis.totalLiveDrops} 匹啟用 (+14分)</span>
+              ${analysis.totalLiveDrops > 0 ? '<button class="btn btn-xs btn-danger-soft" data-action="clear-live">重置臨場開關</button>' : ''}
+            </div>
+          </div>
+          ${cardsHtml}
+        `;
+      }
+
+      function renderRacesTab(analysis) {
+        const container = document.getElementById('tab-races');
+        const currentRace = analysis.races.find(r => r.raceNo === state.activeRaceNo) || analysis.races[0];
+        if (!currentRace) {
+          container.innerHTML = '<div class="card">暫無賽事資料。</div>';
+          return;
+        }
+
+        const sixLeg = analysis.sixUpLegs.find(l => l.race.raceNo === currentRace.raceNo);
+        const stripHtml = `<div class="race-strip">` + analysis.races.map(r => {
+          const sl = analysis.sixUpLegs.find(l => l.race.raceNo === r.raceNo);
+          return `
+            <button class="race-pill ${r.raceNo === currentRace.raceNo ? 'active' : ''}" data-action="select-race" data-race="${r.raceNo}">
+              <div class="race-pill-head">
+                <span>R${r.raceNo}</span>
+                <span style="font-size:11px;font-weight:600;color:var(--text-muted)">${esc(r.surface)}</span>
+              </div>
+              <div class="race-pill-meta">${esc(r.classLabel)} · ${r.distance}m</div>
+              <div class="race-pill-tags">
+                ${r.isClass5 ? '<span class="badge b-red">五班</span>' : ''}
+                ${r.isLong2000 ? '<span class="badge b-red">2000m+</span>' : ''}
+                ${sl ? `<span class="badge ${sl.isDouble ? 'b-gold' : 'b-green'}">${sl.isDouble ? '六·雙膽' : '六·單膽'}</span>` : ''}
+                ${r.liveCount > 0 ? `<span class="badge b-orange">🔥${r.liveCount}</span>` : ''}
+              </div>
+            </button>`;
+        }).join('') + `</div>`;
+
+        const maxScore = Math.max(1, ...currentRace.horses.map(h => h.totalScore));
+
+        const rowsHtml = currentRace.horses.map(h => {
+          const dropStr = h.dropPct != null
+            ? (h.dropPct >= 0
+                ? `<span class="tabular" style="font-size:12px;font-weight:700;color:${h.dropPct >= 20 ? 'var(--danger)' : (h.dropPct >= 12 ? 'var(--warning)' : 'var(--primary)')}">-${h.dropPct.toFixed(1)}%</span>`
+                : `<span class="tabular muted" style="font-size:12px;">+${Math.abs(h.dropPct).toFixed(1)}%</span>`)
+            : `<span class="dim" style="font-size:11px;">無早盤</span>`;
+
+          const finishBadge = h.finishPos != null
+            ? (h.finishPos === 1 ? '<span class="badge b-gold">🏆 冠軍</span>'
+              : h.finishPos === 2 ? '<span class="badge b-blue">🥈 亞軍</span>'
+              : h.finishPos === 3 ? '<span class="badge b-green">🥉 季軍</span>'
+              : h.finishPos === 4 ? '<span class="badge b-gray">殿軍</span>'
+              : `<span class="badge b-gray">第${h.finishPos}</span>`)
+            : '';
+
+          const rowCls = h.isLiveDrop ? 'live-active' : (h.aiRank === 1 ? 'rank-1' : (h.aiRank === 2 ? 'rank-2' : ''));
+          const pctBar = Math.min(100, Math.round((h.totalScore / Math.max(95, maxScore)) * 100));
+
+          return `
+            <tr class="${rowCls}">
+              <td>
+                <span class="rank-circle ${h.aiRank === 1 ? 'r1' : (h.aiRank === 2 ? 'r2' : (h.aiRank === 3 ? 'r3' : ''))} tabular">${h.aiRank}</span>
+              </td>
+              <td>
+                <div class="horse-title">
+                  <span class="horse-no tabular">${h.no}</span>
+                  <span>${esc(h.name)}</span>
+                  ${finishBadge}
+                </div>
+                <div class="horse-sub">${esc(h.jockey)} / ${esc(h.trainer)} · ${h.age || '-'}歲 · 近績 <span class="tabular">${esc(h.form || '-')}</span></div>
+                <div class="tag-row">
+                  ${h.tags.map(t => `<span class="badge ${t.cls}">${esc(t.text)}</span>`).join('')}
+                </div>
+              </td>
+              <td>
+                <div class="tabular" style="font-weight:700;">${h.draw} 檔</div>
+                <div class="muted" style="font-size:12px;">${esc(h.runStyle || '居中')}</div>
+              </td>
+              <td>
+                <div class="tabular" style="font-weight:700;color:${h.weight <= 120 ? 'var(--gold)' : 'var(--text)'}">${h.weight} 磅</div>
+                <div class="dim" style="font-size:11px;">${h.weight <= 120 ? '輕磅加權' : '標準負磅'}</div>
+              </td>
+              <td>
+                <div class="tabular" style="font-weight:700;">${h.tipsIndex} <span class="muted" style="font-weight:500;">(#${h.tipsRank})</span></div>
+                <div class="dim" style="font-size:11px;">勝率 ${(h.impliedProb * 100).toFixed(1)}%</div>
+              </td>
+              <td>
+                <div style="display:flex;align-items:center;gap:4px;">
+                  ${h.effectiveEarlyOdds ? `<span class="tabular dim" style="font-size:12px;">${h.effectiveEarlyOdds.toFixed(1)}→</span>` : ''}
+                  <input type="number" step="0.1" min="1.1" class="odds-edit tabular" value="${h.winOdds}" data-action="edit-odds" data-race="${currentRace.raceNo}" data-horse="${h.no}" title="點擊可直接修改臨場獨贏賠率" />
+                </div>
+                <div style="display:flex;align-items:center;gap:6px;margin-top:2px;">
+                  ${dropStr}
+                  <span class="dim tabular" style="font-size:11px;">P:${estPlaceOdds(h).toFixed(2)}</span>
+                </div>
+              </td>
+              <td>
+                <div class="score-val tabular" style="color:${h.aiRank === 1 ? 'var(--primary)' : 'var(--text)'}">${h.totalScore.toFixed(1)}</div>
+                <div class="mini-bar"><div class="mini-bar-fill" style="width:${pctBar}%;background:${h.isLiveDrop ? 'var(--warning)' : (h.aiRank === 1 ? 'var(--primary)' : 'var(--info)')}"></div></div>
+                <div class="score-breakdown tabular">
+                  基${h.breakdown.base} + 貼${h.breakdown.tips} + 背${h.breakdown.divergence} + 磅${h.breakdown.wtQual}${h.breakdown.earlyDrop ? ` + 早${h.breakdown.earlyDrop}` : ''}${h.breakdown.liveDrop ? ` + 臨${h.breakdown.liveDrop}` : ''}
+                </div>
+              </td>
+              <td>
+                <button class="live-btn ${h.isLiveDrop ? 'on' : ''}" data-action="toggle-live" data-race="${currentRace.raceNo}" data-horse="${h.no}">
+                  ${h.isLiveDrop ? '🔥 已落飛 +14' : '🔥 臨場落飛'}
+                </button>
+              </td>
+            </tr>`;
+        }).join('');
+
+        container.innerHTML = `
+          ${stripHtml}
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">
+                  R${currentRace.raceNo} · ${esc(currentRace.name)}
+                  <span class="badge b-blue">${esc(currentRace.classLabel)} · ${currentRace.distance}m</span>
+                  <span class="badge b-gray">${esc(currentRace.surface)} (${esc(currentRace.course || '-')})</span>
+                  ${currentRace.excludedReasons.map(r => `<span class="badge b-red">🚫 ${esc(r)}</span>`).join('')}
+                  ${sixLeg ? `<span class="badge ${sixLeg.isDouble ? 'b-gold' : 'b-green'}">${sixLeg.isDouble ? '六環彩：防爆冷雙膽關' : '六環彩：優勢單膽關'}</span>` : ''}
+                </h2>
+                <div class="muted" style="font-size:12px;margin-top:4px;">
+                  ST 統一強化版算式：貼士 #1 保留 × 賠率背馳暗飛 × 輕磅質新加權 × <strong>零外檔懲罰</strong>｜點擊獨贏賠率可即場微調，按「🔥 臨場落飛」即時 +14 分並同步重算過關與六環彩。
+                </div>
+              </div>
+              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <div class="kpi-box" style="padding:6px 12px;">
+                  <div class="kpi-label">首二名分差</div>
+                  <div class="kpi-value tabular" style="font-size:15px;color:${currentRace.scoreGap >= 8 ? 'var(--primary)' : 'var(--gold)'}">+${currentRace.scoreGap.toFixed(1)} 分</div>
+                </div>
+                <div class="kpi-box" style="padding:6px 12px;">
+                  <div class="kpi-label">過關信心值</div>
+                  <div class="kpi-value tabular" style="font-size:15px;">${currentRace.parlayEligible ? currentRace.conviction.toFixed(1) : '已過濾'}</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:48px;">名次</th>
+                    <th>馬號 / 馬名 / 騎練 / AI 訊號</th>
+                    <th style="width:76px;">檔位/跑法</th>
+                    <th style="width:78px;">負磅</th>
+                    <th style="width:94px;">貼士指數</th>
+                    <th style="width:132px;">早盤 → 獨贏 (可改)</th>
+                    <th style="width:168px;">ST 統一總分 & 細項</th>
+                    <th style="width:112px;">閘前 5 分鐘</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderBetsTab(analysis) {
+        const container = document.getElementById('tab-bets');
+        const p2Legs = analysis.parlayPool.slice(0, 2);
+        const p3Legs = analysis.parlayPool.slice(0, 3);
+        const p2Calc = calcParlay(p2Legs, state.parlay2Modes, state.parlay2Stake);
+        const p3Calc = calcParlay(p3Legs, state.parlay3Modes, state.parlay3Stake);
+
+        const excludedRaces = analysis.races.filter(r => !r.parlayEligible);
+
+        // Six Up cost calc
+        const sixUnits = analysis.sixUpLegs.reduce((prod, l) => prod * (l.isDouble && l.backup ? 2 : 1), 1);
+        const sixCost = sixUnits * 10;
+        const doubleCount = analysis.sixUpLegs.filter(l => l.isDouble).length;
+
+        function renderParlayLegList(legs, modes, group) {
+          if (!legs.length) return '<div class="muted" style="padding:12px 0;">未有符合風控條件的賽事。</div>';
+          return legs.map((r, i) => {
+            const h = r.top1;
+            const mode = modes[i] || 'W';
+            const hitMark = h.finishPos != null
+              ? (h.finishPos === 1 ? ' <span class="badge b-gold">✅ 勝出</span>'
+                : h.finishPos <= 3 ? ` <span class="badge b-green">✅ 第${h.finishPos}入位</span>`
+                : ` <span class="badge b-red">❌ 第${h.finishPos}</span>`)
+              : '';
+            return `
+              <div class="leg-row">
+                <div>
+                  <div style="font-weight:700;font-size:14px;">
+                    R${r.raceNo} ${esc(r.classLabel)} ${r.distance}m (${esc(r.surface)}) · <span style="color:var(--primary)">#${h.no} ${esc(h.name)}</span>${hitMark}
+                  </div>
+                  <div class="muted" style="font-size:12px;">
+                    總分 <strong class="tabular">${h.totalScore.toFixed(1)}</strong>（領先第2名 +${r.scoreGap.toFixed(1)}）｜獨贏 <span class="tabular">${h.winOdds}</span> / 位置 <span class="tabular">${estPlaceOdds(h).toFixed(2)}</span>｜${h.draw}檔 ${esc(h.runStyle)}
+                  </div>
+                </div>
+                <div style="display:flex;gap:4px;">
+                  ${['W', 'P', 'WP'].map(m => `
+                    <button class="btn btn-xs ${mode === m ? 'btn-primary' : ''}" data-action="set-parlay-mode" data-group="${group}" data-idx="${i}" data-mode="${m}">${m}</button>
+                  `).join('')}
+                </div>
+              </div>`;
+          }).join('');
+        }
+
+        const sixCardsHtml = analysis.sixUpLegs.map((leg, idx) => {
+          const r = leg.race;
+          const p1 = leg.primary;
+          const p2 = leg.backup;
+          const p1Hit = p1 && p1.finishPos != null ? (p1.finishPos <= 2 ? '✅' : `❌(第${p1.finishPos})`) : '';
+          const p2Hit = p2 && p2.finishPos != null ? (p2.finishPos <= 2 ? '✅' : `❌(第${p2.finishPos})`) : '';
+
+          return `
+            <div class="sixup-card ${leg.isDouble ? 'double' : ''}">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
+                <div>
+                  <strong style="font-size:14px;">第 ${idx + 1} 關 · R${r.raceNo}</strong>
+                  <span class="muted" style="font-size:12px;"> ${esc(r.classLabel)} ${r.distance}m ${esc(r.surface)}</span>
+                </div>
+                <button class="btn btn-xs ${leg.isDouble ? 'btn-gold' : ''}" data-action="toggle-sixup-double" data-race="${r.raceNo}" title="點擊手動切換單膽／雙膽">
+                  ${leg.isDouble ? '🛡️ 防爆冷雙膽' : '🎯 優勢單膽'}
+                </button>
+              </div>
+              <div class="muted" style="font-size:11px;">
+                首二名分差 +${r.scoreGap.toFixed(1)} · 混戰度 ${r.chaosScore.toFixed(1)} ${r.isLong2000 ? '· ⚠️長途高變數' : ''}
+              </div>
+              ${p1 ? `
+                <div class="pick-box">
+                  <div>
+                    <div style="font-weight:700;font-size:13px;">正膽：#${p1.no} ${esc(p1.name)} ${p1Hit}</div>
+                    <div class="dim" style="font-size:11px;">${p1.draw}檔 · ${p1.weight}磅 · 獨贏 ${p1.winOdds} · ${p1.totalScore.toFixed(1)}分</div>
+                  </div>
+                  <span class="badge b-green">膽</span>
+                </div>` : ''}
+              ${leg.isDouble && p2 ? `
+                <div class="pick-box" style="border-color:rgba(234,179,8,0.4);">
+                  <div>
+                    <div style="font-weight:700;font-size:13px;">冷腳：#${p2.no} ${esc(p2.name)} ${p2Hit}</div>
+                    <div class="dim" style="font-size:11px;">${p2.draw}檔 · ${p2.weight}磅 · 獨贏 ${p2.winOdds} · ${p2.totalScore.toFixed(1)}分</div>
+                    <div class="tag-row">
+                      ${(p2.antiUpsetReasons.length ? p2.antiUpsetReasons : ['次高綜合評分']).map(t => `<span class="badge b-gold">${esc(t)}</span>`).join('')}
+                    </div>
+                  </div>
+                  <span class="badge b-gold">防冷</span>
+                </div>` : `<div class="dim" style="font-size:12px;padding:6px 4px;">優勢場次以單膽壓低注本（按右上可手動改雙膽）</div>`}
+            </div>`;
+        }).join('');
+
+        container.innerHTML = `
+          <!-- Risk Control Bar -->
+          <div class="card" style="margin-bottom:14px;">
+            <div class="card-header" style="margin-bottom:8px;">
+              <h2 class="card-title">🛡️ 過關智能風控濾網（v4.2.1 預設紀律）</h2>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px;">
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                  <input type="checkbox" ${state.filterClass5 ? 'checked' : ''} data-action="toggle-filter" data-filter="filterClass5" />
+                  自動濾走五班賽
+                </label>
+                <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+                  <input type="checkbox" ${state.filterLong2000 ? 'checked' : ''} data-action="toggle-filter" data-filter="filterLong2000" />
+                  自動濾走 2000m+ 大長途
+                </label>
+              </div>
+            </div>
+            <div style="font-size:12px;color:var(--text-muted);display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+              <span>已排除場次：</span>
+              ${excludedRaces.length
+                ? excludedRaces.map(r => `<span class="badge b-red">R${r.raceNo} (${esc(r.classLabel)} ${r.distance}m · ${esc(r.excludedReasons.join('/'))})</span>`).join('')
+                : '<span class="badge b-gray">無排除場次</span>'}
+              <span style="margin-left:auto;">合資格過關場次：<strong>${analysis.parlayPool.length} 場</strong></span>
+            </div>
+          </div>
+
+          <!-- Dual-Track Parlay Simulator -->
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">🛡️ 穩陣 2 串 1（最高信心雙膽）</h3>
+                <div style="display:flex;align-items:center;gap:6px;font-size:12px;">
+                  <span>每注 $</span>
+                  <input type="number" class="input tabular" style="width:76px;padding:4px 8px;" value="${state.parlay2Stake}" min="10" step="10" data-action="set-stake" data-group="2" />
+                </div>
+              </div>
+              ${renderParlayLegList(p2Legs, state.parlay2Modes, '2')}
+              <div class="divider"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;">
+                <span>共 <strong class="tabular">${p2Calc.combos}</strong> 注 · 總注本 <strong class="tabular">$${p2Calc.cost}</strong></span>
+                <span style="color:var(--primary);font-weight:700;">全勝預計派彩 <span class="tabular">$${p2Calc.allWinReturn.toLocaleString()}</span></span>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">🔥 進取 3 串 1 / WP 混合</h3>
+                <div style="display:flex;align-items:center;gap:6px;font-size:12px;">
+                  <span>每注 $</span>
+                  <input type="number" class="input tabular" style="width:76px;padding:4px 8px;" value="${state.parlay3Stake}" min="10" step="10" data-action="set-stake" data-group="3" />
+                </div>
+              </div>
+              ${renderParlayLegList(p3Legs, state.parlay3Modes, '3')}
+              <div class="divider"></div>
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:13px;">
+                <span>共 <strong class="tabular">${p3Calc.combos}</strong> 注 · 總注本 <strong class="tabular">$${p3Calc.cost}</strong></span>
+                <span style="color:var(--gold);font-weight:700;">全勝預計派彩 <span class="tabular">$${p3Calc.allWinReturn.toLocaleString()}</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Verified $40 Six Up -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">
+                  🎫 驗證版 $40 六環彩結構（4 單膽 ＋ 2 防爆冷雙膽）
+                  <span class="badge ${sixCost === 40 ? 'b-green' : 'b-gold'} tabular">${sixUnits} 注 × $10 = $${sixCost}</span>
+                </h2>
+                <div class="muted" style="font-size:12px;margin-top:3px;">
+                  自動鎖定全日最後 6 場（R${analysis.sixUpLegs[0]?.race.raceNo}–R${analysis.sixUpLegs[analysis.sixUpLegs.length - 1]?.race.raceNo}），於 ${6 - doubleCount} 場優勢關用單膽、${doubleCount} 場混戰關優先選輕磅／外檔後上／背馳／落飛馬防爆冷。
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-sm" data-action="reset-sixup">↺ 恢復 AI 自動 4+2 配置</button>
+                <button class="btn btn-primary btn-sm" data-action="copy-slip">📋 複製注單摘要</button>
+              </div>
+            </div>
+            <div class="grid-6">
+              ${sixCardsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderWorkflowTab(analysis) {
+        const container = document.getElementById('tab-workflow');
+        const meta = state.baselineMeta[state.meeting.meetingId];
+        const sampleSchema = JSON.stringify({
+          meetingId: 'ST_20261206',
+          date: '2026-12-06',
+          venue: '沙田日賽 (ST)',
+          track: '泥草混合（全天候泥地 / 草地 C+3）',
+          races: [
+            {
+              raceNo: 7,
+              name: '馬鞍山讓賽',
+              raceClass: 3,
+              distance: 1200,
+              surface: '草地',
+              course: 'C+3',
+              horses: [
+                { no: 10, name: '赤影追風', draw: 11, weight: 117, jockey: '田泰安', trainer: '蔡約翰', tipsIndex: 68, earlyOdds: 12.5, winOdds: 7.4, placeOdds: 2.1, runStyle: '後上', age: 4, starts: 8, form: '3-2-1' }
+              ]
+            }
+          ]
+        }, null, 2);
+
+        container.innerHTML = `
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">🗓️ 兩階段標準作戰流程（自動抓取版）</h2>
+                <span class="badge ${serverOnline ? 'b-green' : (staticCloudMode ? 'b-blue' : 'b-gray')}">${serverOnline ? '🟢 本機 hkjc_server.py' : (staticCloudMode ? '☁️ GitHub Pages 雲端排程' : '⚪ 離線模式')} · ${SafeStorage.mode}</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
+                <div style="padding:10px 12px;border-radius:9px;background:var(--bg-elev);border:1px solid var(--border);">
+                  <div style="font-weight:700;color:var(--gold);">階段一 · 賽前晚 20:30（抓取排位＋建立早盤基準）</div>
+                  <div class="muted" style="margin-top:3px;">一鍵自動由馬會官方排位表與 GraphQL 抓取開盤賠率並鎖定早盤基準，或手動貼入 JSON。</div>
+                  <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-primary btn-sm" data-action="live-fetch-stage1">🔄 一鍵抓馬會＋鎖早盤 (階段一)</button>
+                    <button class="btn btn-gold btn-sm" data-action="lock-baseline">📌 鎖定目前賠率為早盤基準</button>
+                    <button class="btn btn-sm" data-action="load-stage1">🌙 載入早盤示範</button>
+                    ${meta ? '<button class="btn btn-xs btn-danger-soft" data-action="clear-baseline">清除基準</button>' : ''}
+                  </div>
+                </div>
+                <div style="padding:10px 12px;border-radius:9px;background:var(--bg-elev);border:1px solid var(--border);">
+                  <div style="font-weight:700;color:var(--primary);">階段二 · 開跑前 45 分鐘 11:45（抓取最新賠率＋隔夜落飛）</div>
+                  <div class="muted" style="margin-top:3px;">自動抓取最新獨贏／位置賠率並對比已鎖定早盤基準，頂部「📉 全場落飛雷達」即顯示 Top 5 異動馬（≥20% 高亮）。</div>
+                  <div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;">
+                    <button class="btn btn-primary btn-sm" data-action="live-fetch-stage2">⚡ 一鍵抓最新賠率 (階段二)</button>
+                    <button class="btn btn-sm" data-action="load-server-latest">📂 讀取排程快取 (latest.json)</button>
+                    <button class="btn btn-sm" data-action="simulate-stage2">🎯 模擬臨場示範</button>
+                    <button class="btn btn-sm" data-action="export-json">💾 匯出狀態 JSON</button>
+                  </div>
+                </div>
+                <div style="padding:10px 12px;border-radius:9px;background:var(--bg-elev);border:1px solid var(--border);">
+                  <div style="font-weight:700;color:var(--warning);">階段三 · 閘前 5 分鐘（臨場綠格／啡格急跌）</div>
+                  <div class="muted" style="margin-top:3px;">見馬會 App 出現突發重飛急跌，於逐場評分表直接按「🔥 臨場落飛」，即時 +14 分並同步重算過關與六環彩注單。</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">📥 匯入排位與賠率 JSON</h2>
+                <label class="btn btn-sm" style="cursor:pointer;">
+                  📂 選擇 .json 檔
+                  <input type="file" id="json-file-input" accept=".json,application/json" style="display:none;" />
+                </label>
+              </div>
+              <textarea id="json-input" class="textarea tabular" rows="10" style="width:100%;resize:vertical;font-size:12px;" placeholder="貼上由排程抓取的賽事純 JSON（支援完整賽日格式，或僅含最新 winOdds/placeOdds 的階段二更新 JSON）..."></textarea>
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;flex-wrap:wrap;">
+                <span class="dim" style="font-size:12px;">支援欄位別名：no/horseNo、winOdds/odds、earlyOdds/overnightOdds、tipsIndex/tips</span>
+                <div style="display:flex;gap:8px;">
+                  <button class="btn btn-sm" data-action="fill-current-json">填入現時 JSON</button>
+                  <button class="btn btn-primary btn-sm" data-action="import-json">🚀 解析並匯入</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">📄 標準 JSON 接口格式參考（供自動化排程使用）</h3>
+              <button class="btn btn-sm" data-action="copy-schema">📋 複製 JSON 範本</button>
+            </div>
+            <pre class="code-block" id="schema-preview">${esc(sampleSchema)}</pre>
+          </div>
+        `;
+      }
+
+      function renderReviewTab(analysis) {
+        const container = document.getElementById('tab-review');
+        const hvResults = [
+          { r: 'R1', cls: '五班 1000m', w1: '#9 馬運高 (5/2.9)', w2: '#1 佳佳友 (2/8.4)', w3: '#5 悠然常勝 (8/12)', w4: '#3 萬眾開心 (4/11)', note: '五班賽按紀律避戰', ok: 'neutral' },
+          { r: 'R2', cls: '五班 1800m', w1: '#8 競駿勇士 (4/7.3)', w2: '#9 銳一 (2/2.7)', w3: '#6 發財金戈 (6/3.4)', w4: '#3 齊歡最樂 (11/36)', note: '五班避戰（單場分析點中前三）', ok: 'neutral' },
+          { r: 'R3', cls: '四班 1200m', w1: '#2 贏完又贏 (11/33)', w2: '#11 天寶威威 (6/8.5)', w3: '#4 智勝一籌 (4/6.1)', w4: '#10 歷勝 (9/19)', note: 'HV 過關膽 #1 第7 ❌（11檔後上爆冷）', ok: 'miss' },
+          { r: 'R4', cls: '四班 2200m', w1: '#3 幸運威龍 (3/7.4)', w2: '#10 夢照發 (12/40)', w3: '#9 先到先得 (1/9.6)', w4: '#12 北極之錶 (2/7.6)', note: '2200m 大長途斷纜 → v4.2.1 起自動過濾 2000m+', ok: 'warn' },
+          { r: 'R5', cls: '四班 1200m', w1: '#1 當家精彩 (10/8.1)', w2: '#3 創寶駒 (4/2.7)', w3: '#2 安康萬里 (7/14)', w4: '#12 焦點 (9/13)', note: '正膽 #3 亞軍 ✅｜ST 冷腳 #12 第4', ok: 'hit' },
+          { r: 'R6', cls: '四班 1200m', w1: '#7 莊家班 (6/3.1)', w2: '#1 風火猴王 (5/17)', w3: '#8 大千赤風 (12/6.5)', w4: '#10 擅搏 (7/8.5)', note: '雙模型鐵膽 #7 順利勝出 ✅', ok: 'hit' },
+          { r: 'R7', cls: '三班 1000m', w1: '#10 紅逸舍 (9/6.4)', w2: '#9 飛馬座 (11/6.9)', w3: '#4 領航君子 (5/16)', w4: '#11 馬大愛 (8/51)', note: 'ST 防爆冷腳 #10 (9檔輕磅後上) 6.4倍勝出 ✅｜HV 迷信1檔 #12 第7 ❌', ok: 'hit' },
+          { r: 'R8', cls: '三班 1200m', w1: '#1 神鵬 (6/6.2)', w2: '#3 精彩駿將 (2/6.9)', w3: '#9 香港心 (8/9.2)', w4: '#12 新力 (9/16)', note: 'HV #2 第10 ❌｜ST #11 第12 ❌', ok: 'miss' },
+          { r: 'R9', cls: '三班 1800m', w1: '#4 盈好威楓 (7/2.9)', w2: '#8 金錢遊戲 (8/3.5)', w3: '#1 好實力 (10/8.4)', w4: '#2 中國心 (6/12)', note: '雙模型鐵膽 #4 順利勝出 ✅（前三皆中、外檔）', ok: 'hit' }
+        ];
+
+        container.innerHTML = `
+          <!-- 3-Day Discipline Tracker -->
+          <div class="card" style="margin-bottom:14px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">🧭 3 個賽日樣本微調紀律追蹤</h2>
+                <div class="muted" style="font-size:12px;margin-top:2px;">嚴格以現行 ST 統一強化版執行評分，不作臨場隨意改公式；待累積滿連續 3 個賽日（約 30 場）再決定是否微調泥地前領或 C+3 檔位權重。</div>
+              </div>
+              <span class="badge b-gold tabular">進度：1 / 3 賽日（9 / 30 場）</span>
+            </div>
+            <div class="prog-track" style="margin-bottom:12px;">
+              <div class="prog-fill" style="width:33%;"></div>
+            </div>
+            <div class="grid-3">
+              <div class="kpi-box">
+                <div class="kpi-label">賽日 1 · 2026-12-02 跑馬地 (草地 A)</div>
+                <div style="font-weight:700;margin-top:4px;color:var(--primary);">✅ 已完成實戰覆盤 (9 場)</div>
+                <div class="dim" style="font-size:12px;margin-top:2px;">確認廢除內檔偏重舊模型，確立 ST 統一版 + 2000m+ 風控</div>
+              </div>
+              <div class="kpi-box" style="border-color:rgba(234,179,8,0.45);">
+                <div class="kpi-label">賽日 2 · 2026-12-06 沙田 (泥地 / 草地 C+3)</div>
+                <div style="font-weight:700;margin-top:4px;color:var(--gold);">⏳ 實戰部署中 (10 場)</div>
+                <div class="dim" style="font-size:12px;margin-top:2px;">重點觀察：泥地前領表現、C+3 窄彎內外檔偏差及隔夜落飛命中率</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">賽日 3 · 下個賽日（待開跑）</div>
+                <div style="font-weight:700;margin-top:4px;color:var(--text-muted);">📋 樣本收官 (約 10 場)</div>
+                <div class="dim" style="font-size:12px;margin-top:2px;">達標 ~30 場後啟動 v4.3 系統性參數回測與微調</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- A/B Comparison -->
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">🏆 12/2 跑馬地 A/B 實戰對決：ST 完勝淘汰 HV 舊模型</h3>
+                <button class="btn btn-sm" data-action="load-hv-review">🔍 載入 12/2 實戰數據驗證</button>
+              </div>
+              <div class="kpi-strip" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px;">
+                <div class="kpi-box">
+                  <div class="kpi-label">單場入 Q / 位置率</div>
+                  <div class="kpi-value tabular" style="color:var(--primary);">50.0% <span class="dim" style="font-size:12px;font-weight:500;">vs HV 42.9%</span></div>
+                  <div class="dim" style="font-size:11px;">ST 連同冷腳 4/6 場入 Q、3 場勝出</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">升級版 $40 六環彩</div>
+                  <div class="kpi-value tabular" style="color:var(--primary);">4 / 6 關 <span class="dim" style="font-size:12px;font-weight:500;">vs HV 3/6</span></div>
+                  <div class="dim" style="font-size:11px;">冷腳命中 R7 #10 紅逸舍 (6.4倍勝出)</div>
+                </div>
+              </div>
+              <div style="font-size:13px;display:flex;flex-direction:column;gap:8px;">
+                <div>• <strong>破除「內檔迷信」</strong>：HV 舊模型迷信 1 檔 #12 勝萬金（乏力第 7），ST 零外檔懲罰成功鎖定 9 檔輕磅後上 #10 紅逸舍（6.4 倍勝出）。</div>
+                <div>• <strong>外檔後上韌性</strong>：R3 (11檔 33倍)、R4 (12檔 40倍亞軍)、R5 (10檔頭馬) 及 R9 前三 (7/8/10檔) 皆由中、外檔後上主導。</div>
+                <div>• <strong>長途濾網實證</strong>：ST 原本 3 串 1 兩匹頭馬皆勝出（R6 #7、R9 #4），僅斷纜於 R4 2200m；套用 v4.2.1 2000m+ 濾網後，穩陣 2 串 1 達 <strong>2/2 全中</strong>。</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">📈 雙模型核心指標視覺對照</h3>
+              </div>
+              ${[
+                { label: '單場正選獨贏命中率', st: 33.3, hv: 28.6, stTxt: '33.3% (2/6)', hvTxt: '28.6% (2/7)' },
+                { label: '單場入 Q / 位置率', st: 50.0, hv: 42.9, stTxt: '50.0% (3/6)', hvTxt: '42.9% (3/7)' },
+                { label: '3 串 1 過關單關命中', st: 66.7, hv: 0, stTxt: '66.7% (2/3 皆勝出)', hvTxt: '0.0% (0/3 全炒)' },
+                { label: '$40 六環彩過關數', st: 66.7, hv: 50.0, stTxt: '4 / 6 關 (冷腳中 1/2)', hvTxt: '3 / 6 關 (冷腳 0/2)' }
+              ].map(m => `
+                <div style="margin-bottom:12px;">
+                  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
+                    <span style="font-weight:600;">${m.label}</span>
+                    <span class="tabular" style="color:var(--primary);font-weight:700;">ST ${m.stTxt}</span>
+                  </div>
+                  <div class="prog-track" style="height:8px;margin-bottom:4px;">
+                    <div class="prog-fill" style="width:${m.st}%;"></div>
+                  </div>
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <div class="prog-track" style="height:6px;flex:1;">
+                      <div style="height:100%;width:${m.hv}%;background:var(--text-dim);border-radius:99px;"></div>
+                    </div>
+                    <span class="dim tabular" style="font-size:11px;min-width:112px;text-align:right;">HV ${m.hvTxt}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Full 9-Race Official Results Table -->
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🏁 2026-12-02 跑馬地夜賽 · 全晚 9 場官方賽果與雙模型對照</h3>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th style="width:54px;">場次</th>
+                    <th style="width:104px;">班次 / 途程</th>
+                    <th>冠軍 (檔/獨贏)</th>
+                    <th>亞軍 (檔/獨贏)</th>
+                    <th>季軍 (檔/獨贏)</th>
+                    <th>殿軍 (檔/獨贏)</th>
+                    <th>雙模型心水實戰表現</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${hvResults.map(row => `
+                    <tr>
+                      <td class="tabular" style="font-weight:700;">${row.r}</td>
+                      <td><span class="badge b-gray">${row.cls}</span></td>
+                      <td style="font-weight:600;">${row.w1}</td>
+                      <td>${row.w2}</td>
+                      <td>${row.w3}</td>
+                      <td class="muted">${row.w4}</td>
+                      <td style="color:${row.ok === 'hit' ? 'var(--primary)' : (row.ok === 'warn' ? 'var(--gold)' : (row.ok === 'miss' ? 'var(--danger)' : 'var(--text-muted)'))};font-weight:600;">${row.note}</td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      /* =====================================================================
+       * 7. FLEXIBLE JSON PARSER & IMPORTER (STAGE 1 & STAGE 2 MERGE)
+       * ===================================================================== */
+      function normalizeImportedJson(raw) {
+        if (!raw || typeof raw !== 'object') throw new Error('JSON 根結構必須為物件。');
+        const racesInput = Array.isArray(raw.races) ? raw.races : (Array.isArray(raw) ? raw : null);
+        if (!racesInput || !racesInput.length) throw new Error('找不到 races 陣列，請檢查 JSON 格式。');
+
+        // Check if this is a Stage-2 odds-only patch matching current meeting
+        const isOddsPatch = !raw.races[0].horses?.[0]?.name && state.meeting && state.meeting.races.length > 0;
+        if (isOddsPatch) {
+          let updated = 0;
+          racesInput.forEach(pr => {
+            const targetRace = state.meeting.races.find(r => Number(r.raceNo) === Number(pr.raceNo || pr.race));
+            if (!targetRace) return;
+            (pr.horses || pr.runners || []).forEach(ph => {
+              const no = Number(ph.no ?? ph.horseNo);
+              const th = targetRace.horses.find(h => h.no === no);
+              if (!th) return;
+              const newWin = Number(ph.winOdds ?? ph.odds);
+              if (newWin > 1) { th.winOdds = newWin; updated++; }
+              const newPlace = Number(ph.placeOdds);
+              if (newPlace > 1) th.placeOdds = newPlace;
+              if (ph.earlyOdds != null) th.earlyOdds = Number(ph.earlyOdds);
+            });
+          });
+          state.meeting.stageLabel = raw.stageLabel || '已匯入階段二臨場賠率更新';
+          return { mode: 'patch', count: updated };
+        }
+
+        const meetingId = raw.meetingId || `${raw.venue || 'HKJC'}_${raw.date || Date.now()}`;
+        const normalizedRaces = racesInput.map((r, rIdx) => {
+          const raceNo = Number(r.raceNo ?? r.race ?? (rIdx + 1));
+          const raceClass = Number(r.raceClass ?? r.class ?? 4);
+          const classNames = { 1: '一班', 2: '二班', 3: '三班', 4: '四班', 5: '五班' };
+          const runners = (r.horses || r.runners || []).map((h, hIdx) => {
+            const no = Number(h.no ?? h.horseNo ?? (hIdx + 1));
+            const winOdds = Number(h.winOdds ?? h.odds ?? 10);
+            const early = h.earlyOdds ?? h.overnightOdds ?? null;
+            return {
+              no,
+              name: String(h.name ?? h.horseName ?? `${no}號馬`),
+              draw: Number(h.draw ?? h.gate ?? 6),
+              weight: Number(h.weight ?? h.wt ?? 125),
+              jockey: String(h.jockey ?? '-'),
+              trainer: String(h.trainer ?? '-'),
+              tipsIndex: Number(h.tipsIndex ?? h.tips ?? 60),
+              earlyOdds: early != null && Number(early) > 0 ? Number(early) : undefined,
+              winOdds: winOdds > 1 ? winOdds : 10,
+              placeOdds: h.placeOdds != null && Number(h.placeOdds) > 1 ? Number(h.placeOdds) : undefined,
+              runStyle: String(h.runStyle ?? h.style ?? '居中'),
+              age: Number(h.age ?? 5),
+              starts: h.starts != null ? Number(h.starts) : 12,
+              form: h.form != null ? String(h.form) : '-',
+              finishPos: h.finishPos != null ? Number(h.finishPos) : undefined
+            };
+          });
+          return {
+            raceNo,
+            name: String(r.name ?? `第 ${raceNo} 場`),
+            raceClass,
+            classLabel: String(r.classLabel ?? classNames[raceClass] ?? `${raceClass}班`),
+            distance: Number(r.distance ?? 1200),
+            surface: String(r.surface ?? '草地'),
+            course: String(r.course ?? '-'),
+            horses: runners
+          };
+        });
+
+        state.meeting = {
+          meetingId,
+          date: String(raw.date || new Date().toISOString().slice(0, 10)),
+          venue: String(raw.venue || '香港賽馬'),
+          track: String(raw.track || '官方賽道'),
+          stageLabel: String(raw.stageLabel || '自訂匯入 JSON 數據'),
+          hasOfficialResults: normalizedRaces.some(r => r.horses.some(h => h.finishPos != null)),
+          races: normalizedRaces
+        };
+        state.activeRaceNo = normalizedRaces[0].raceNo;
+        return { mode: 'full', count: normalizedRaces.length };
+      }
+
+      let serverOnline = false;
+      let staticCloudMode = false;
+      let isFetchingLive = false;
+
+      function updateFetchButtonLabel() {
+        const btn = document.getElementById('live-fetch-btn');
+        if (!btn || isFetchingLive) return;
+        if (serverOnline) {
+          btn.textContent = '🔄 一鍵抓馬會';
+          btn.title = '經由本機 hkjc_server.py 即時抓取馬會最新排位及賠率';
+        } else if (staticCloudMode) {
+          btn.textContent = '☁️ 更新最新賽日';
+          btn.title = '重新載入 GitHub Actions 自動抓取的 data/latest.json';
+        } else {
+          btn.textContent = '🔄 一鍵抓馬會';
+          btn.title = '離線模式：啟動本機 hkjc_server.py 或部署 GitHub Pages 即可啟用自動載入';
+        }
+      }
+
+      async function loadStaticCloudLatest(silent = false) {
+        try {
+          const r = await fetch(`./data/latest.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!r.ok) return false;
+          const meeting = await r.json();
+          if (!meeting || !Array.isArray(meeting.races) || !meeting.races.length) return false;
+          staticCloudMode = true;
+          PRESETS.cloud_latest = meeting;
+          // Ensure preset selector has cloud_latest option
+          const sel = document.getElementById('preset-select');
+          if (sel && !sel.querySelector('option[value="cloud_latest"]')) {
+            const opt = document.createElement('option');
+            opt.value = 'cloud_latest';
+            opt.textContent = `☁️ 最新自動抓取：${meeting.date} ${meeting.venue}`;
+            sel.insertBefore(opt, sel.firstChild);
+          } else if (sel) {
+            const opt = sel.querySelector('option[value="cloud_latest"]');
+            if (opt) opt.textContent = `☁️ 最新自動抓取：${meeting.date} ${meeting.venue}`;
+          }
+          state.presetKey = 'cloud_latest';
+          normalizeImportedJson(meeting);
+          persist();
+          renderAll();
+          updateFetchButtonLabel();
+          if (!silent) {
+            const openMsg = meeting.oddsOpenRaces > 0
+              ? `${meeting.oddsOpenRaces}/${meeting.totalRaces} 場已有實時賠率`
+              : `${meeting.races.length} 場官方排位（彩池未開售）`;
+            showToast(`☁️ 已載入最新自動抓取：${meeting.date} ${meeting.venue}（${openMsg}）`);
+          }
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      async function detectRuntimeMode() {
+        if (window.location.protocol === 'file:') {
+          updateFetchButtonLabel();
+          return;
+        }
+        // 1. Check local Python server first
+        try {
+          const r = await fetch('/api/health', { cache: 'no-store' });
+          if (r.ok) {
+            const d = await r.json();
+            if (d && d.ok) {
+              serverOnline = true;
+              renderAll();
+              updateFetchButtonLabel();
+              return;
+            }
+          }
+        } catch (e) {
+          serverOnline = false;
+        }
+        // 2. Fallback to GitHub Pages / static hosting ./data/latest.json
+        await loadStaticCloudLatest(true);
+        updateFetchButtonLabel();
+      }
+
+      async function liveFetchFromServer(stage = 0) {
+        if (window.location.protocol === 'file:') {
+          showToast('ℹ️ 離線模式：啟動本機 python3 hkjc_server.py 或放上 GitHub Pages 即可自動抓取');
+          return;
+        }
+        if (!serverOnline) {
+          if (staticCloudMode) {
+            const ok = await loadStaticCloudLatest(false);
+            if (!ok) showToast('⚠️ 找不到 data/latest.json，請先於 GitHub Actions 執行抓取');
+          } else {
+            const ok = await loadStaticCloudLatest(false);
+            if (!ok) showToast('ℹ️ 本機請執行 python3 hkjc_server.py，或於 GitHub Actions 執行自動抓取');
+          }
+          return;
+        }
+        if (isFetchingLive) return;
+        isFetchingLive = true;
+        const btn = document.getElementById('live-fetch-btn');
+        if (btn) { btn.disabled = true; btn.textContent = '⏳ 抓取馬會中...'; }
+        showToast('🔄 正在由馬會官方排位表與 GraphQL 抓取最新數據...');
+        try {
+          const r = await fetch(`/api/fetch?stage=${stage}`, { cache: 'no-store' });
+          const data = await r.json();
+          if (!r.ok || !data.ok) throw new Error(data.error || `HTTP ${r.status}`);
+          normalizeImportedJson(data.meeting);
+          if (stage === 1 && data.meeting.oddsOpenRaces > 0) {
+            let cnt = 0;
+            state.meeting.races.forEach(rc => rc.horses.forEach(h => {
+              state.lockedBaselines[horseKey(state.meeting.meetingId, rc.raceNo, h.no)] = Number(h.winOdds);
+              cnt++;
+            }));
+            const nowStr = new Date().toLocaleTimeString('zh-HK', { hour12: false, hour: '2-digit', minute: '2-digit' });
+            state.baselineMeta[state.meeting.meetingId] = { time: nowStr, count: cnt };
+          }
+          state.activeTab = 'races';
+          persist();
+          renderAll();
+          const openMsg = data.meeting.oddsOpenRaces > 0
+            ? `已更新 ${data.meeting.oddsOpenRaces}/${data.meeting.totalRaces} 場實時賠率`
+            : `已抓取 ${data.meeting.totalRaces} 場官方排位（彩池尚未開售）`;
+          showToast(`✅ ${data.meeting.date} ${data.meeting.venue}：${openMsg}`);
+        } catch (err) {
+          showToast('❌ 自動抓取失敗：' + err.message);
+        } finally {
+          isFetchingLive = false;
+          if (btn) btn.disabled = false;
+          updateFetchButtonLabel();
+        }
+      }
+
+      async function loadServerLatest() {
+        if (window.location.protocol === 'file:') {
+          showToast('ℹ️ 請先啟動 python3 hkjc_server.py 或於 GitHub Pages 開啟');
+          return;
+        }
+        if (!serverOnline) {
+          const ok = await loadStaticCloudLatest(false);
+          if (!ok) showToast('❌ 讀取 data/latest.json 失敗');
+          return;
+        }
+        try {
+          const r = await fetch('/api/latest', { cache: 'no-store' });
+          const data = await r.json();
+          if (!r.ok || !data.ok) throw new Error(data.error || '尚無排程快取');
+          normalizeImportedJson(data.meeting);
+          state.activeTab = 'races';
+          persist();
+          renderAll();
+          showToast(`📂 已載入本機快取：${data.meeting.date} ${data.meeting.venue}（${data.meeting.races.length} 場）`);
+        } catch (err) {
+          showToast('❌ 讀取快取失敗：' + err.message);
+        }
+      }
+
+      /* =====================================================================
+       * 8. EVENT DELEGATION (100% file:// & Mobile Safe)
+       * ===================================================================== */
+      document.addEventListener('click', function (e) {
+        const tabBtn = e.target.closest('[data-tab]');
+        if (tabBtn) {
+          state.activeTab = tabBtn.dataset.tab;
+          persist();
+          renderAll();
+          return;
+        }
+
+        const actEl = e.target.closest('[data-action]');
+        if (!actEl) return;
+        const action = actEl.dataset.action;
+
+        if (action === 'live-fetch') { liveFetchFromServer(0); return; }
+        if (action === 'live-fetch-stage1') { liveFetchFromServer(1); return; }
+        if (action === 'live-fetch-stage2') { liveFetchFromServer(2); return; }
+        if (action === 'load-server-latest') { loadServerLatest(); return; }
+
+        if (action === 'select-race' || action === 'jump-race') {
+          state.activeRaceNo = Number(actEl.dataset.race);
+          state.activeTab = 'races';
+          persist();
+          renderAll();
+          return;
+        }
+
+        if (action === 'toggle-live') {
+          const rNo = Number(actEl.dataset.race);
+          const hNo = Number(actEl.dataset.horse);
+          const k = horseKey(state.meeting.meetingId, rNo, hNo);
+          state.liveDrops[k] = !state.liveDrops[k];
+          if (!state.liveDrops[k]) delete state.liveDrops[k];
+          persist();
+          renderAll();
+          showToast(state.liveDrops[k] ? `🔥 R${rNo} #${hNo} 已啟用臨場落飛 (+14分)，已同步重算過關與六環彩` : `已取消 R${rNo} #${hNo} 臨場落飛加權`);
+          return;
+        }
+
+        if (action === 'clear-live') {
+          const prefix = `${state.meeting.meetingId}_`;
+          Object.keys(state.liveDrops).forEach(k => { if (k.startsWith(prefix)) delete state.liveDrops[k]; });
+          persist();
+          renderAll();
+          showToast('已重置本賽日所有臨場落飛開關');
+          return;
+        }
+
+        if (action === 'lock-baseline') {
+          let count = 0;
+          const serverOdds = {};
+          state.meeting.races.forEach(r => {
+            r.horses.forEach(h => {
+              const k = horseKey(state.meeting.meetingId, r.raceNo, h.no);
+              state.lockedBaselines[k] = Number(h.winOdds);
+              serverOdds[`R${r.raceNo}_H${h.no}`] = Number(h.winOdds);
+              count++;
+            });
+          });
+          const nowStr = new Date().toLocaleTimeString('zh-HK', { hour12: false, hour: '2-digit', minute: '2-digit' });
+          state.baselineMeta[state.meeting.meetingId] = { time: nowStr, count };
+          persist();
+          renderAll();
+          if (serverOnline) {
+            fetch('/api/baseline', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ meetingId: state.meeting.meetingId, odds: serverOdds })
+            }).catch(() => {});
+          }
+          showToast(`📌 已鎖定 ${count} 匹馬的目前賠率為早盤基準（${nowStr}）`);
+          return;
+        }
+
+        if (action === 'clear-baseline') {
+          const prefix = `${state.meeting.meetingId}_`;
+          Object.keys(state.lockedBaselines).forEach(k => { if (k.startsWith(prefix)) delete state.lockedBaselines[k]; });
+          delete state.baselineMeta[state.meeting.meetingId];
+          persist();
+          renderAll();
+          showToast('已清除已鎖定的早盤基準');
+          return;
+        }
+
+        if (action === 'load-stage1') {
+          state.presetKey = 'st_20261206_stage1';
+          state.meeting = JSON.parse(JSON.stringify(PRESETS.st_20261206_stage1));
+          const prefix = `${state.meeting.meetingId}_`;
+          Object.keys(state.lockedBaselines).forEach(k => { if (k.startsWith(prefix)) delete state.lockedBaselines[k]; });
+          delete state.baselineMeta[state.meeting.meetingId];
+          persist();
+          renderAll();
+          showToast('🌙 已載入 12/5 20:30 沙田早盤基準示範');
+          return;
+        }
+
+        if (action === 'simulate-stage2') {
+          state.presetKey = 'st_20261206_stage2';
+          state.meeting = JSON.parse(JSON.stringify(PRESETS.st_20261206_stage2));
+          persist();
+          renderAll();
+          showToast('⚡ 已載入 12/6 11:45 沙田臨場數據，落飛雷達已更新');
+          return;
+        }
+
+        if (action === 'load-hv-review') {
+          state.presetKey = 'hv_20261202_review';
+          state.meeting = JSON.parse(JSON.stringify(PRESETS.hv_20261202_review));
+          state.activeTab = 'races';
+          state.activeRaceNo = 7;
+          persist();
+          renderAll();
+          showToast('🏁 已載入 12/2 跑馬地實戰覆盤數據（已跳至 R7 紅逸舍）');
+          return;
+        }
+
+        if (action === 'goto-import') {
+          state.activeTab = 'workflow';
+          persist();
+          renderAll();
+          return;
+        }
+
+        if (action === 'toggle-theme') {
+          state.theme = state.theme === 'dark' ? 'light' : 'dark';
+          document.documentElement.setAttribute('data-theme', state.theme);
+          persist();
+          renderAll();
+          return;
+        }
+
+        if (action === 'set-parlay-mode') {
+          const grp = actEl.dataset.group;
+          const idx = Number(actEl.dataset.idx);
+          const mode = actEl.dataset.mode;
+          if (grp === '2') state.parlay2Modes[idx] = mode;
+          else state.parlay3Modes[idx] = mode;
+          persist();
+          renderAll();
+          return;
+        }
+
+        if (action === 'toggle-sixup-double') {
+          const rNo = Number(actEl.dataset.race);
+          const analysis = analyzeMeeting(state.meeting);
+          const currentDoubles = analysis.sixUpLegs.filter(l => l.isDouble).map(l => l.race.raceNo);
+          let next;
+          if (currentDoubles.includes(rNo)) {
+            next = currentDoubles.filter(x => x !== rNo);
+          } else {
+            next = [...currentDoubles, rNo];
+          }
+          state.sixUpOverride[state.meeting.meetingId] = next;
+          persist();
+          renderAll();
+          return;
+        }
+
+        if (action === 'reset-sixup') {
+          delete state.sixUpOverride[state.meeting.meetingId];
+          persist();
+          renderAll();
+          showToast('已恢復 AI 自動 4 單膽 ＋ 2 防爆冷雙膽配置');
+          return;
+        }
+
+        if (action === 'copy-slip') {
+          const analysis = analyzeMeeting(state.meeting);
+          const p2 = analysis.parlayPool.slice(0, 2);
+          const p3 = analysis.parlayPool.slice(0, 3);
+          const lines = [
+            `【香港賽馬 AI 統一分析器 v4.2.1 · ${state.meeting.date} ${state.meeting.venue}】`,
+            `🛡️ 穩陣 2 串 1：${p2.map((r, i) => `R${r.raceNo} #${r.top1.no}${r.top1.name}(${state.parlay2Modes[i]})`).join(' × ')}`,
+            `🔥 進取 3 串 1：${p3.map((r, i) => `R${r.raceNo} #${r.top1.no}${r.top1.name}(${state.parlay3Modes[i]})`).join(' × ')}`,
+            `🎫 六環彩（最後 6 場）：`,
+            ...analysis.sixUpLegs.map((l, i) => {
+              const b = l.isDouble && l.backup ? ` / #${l.backup.no}${l.backup.name}[防冷]` : '';
+              return `  第${i + 1}關 R${l.race.raceNo}：#${l.primary.no}${l.primary.name}${b}`;
+            })
+          ];
+          const text = lines.join('\n');
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => showToast('📋 已複製過關及六環彩注單摘要'));
+          } else {
+            prompt('請複製以下注單摘要：', text);
+          }
+          return;
+        }
+
+        if (action === 'fill-current-json') {
+          const ta = document.getElementById('json-input');
+          if (ta) ta.value = JSON.stringify(state.meeting, null, 2);
+          showToast('已填入目前賽日 JSON');
+          return;
+        }
+
+        if (action === 'import-json') {
+          const ta = document.getElementById('json-input');
+          if (!ta || !ta.value.trim()) {
+            showToast('⚠️ 請先貼上 JSON 內容');
+            return;
+          }
+          try {
+            const parsed = JSON.parse(ta.value);
+            const res = normalizeImportedJson(parsed);
+            state.activeTab = 'races';
+            persist();
+            renderAll();
+            showToast(res.mode === 'patch' ? `✅ 已更新 ${res.count} 匹馬臨場賠率，雷達已重算` : `✅ 成功匯入 ${res.count} 場賽事資料`);
+          } catch (err) {
+            showToast('❌ JSON 解析失敗：' + err.message);
+          }
+          return;
+        }
+
+        if (action === 'export-json') {
+          const payload = JSON.stringify({
+            exportedAt: new Date().toISOString(),
+            version: 'v4.2.1',
+            meeting: state.meeting,
+            lockedBaselines: state.lockedBaselines,
+            liveDrops: state.liveDrops
+          }, null, 2);
+          const blob = new Blob([payload], { type: 'application/json' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = `hkjc_${state.meeting.meetingId}_v421.json`;
+          a.click();
+          setTimeout(() => URL.revokeObjectURL(url), 1000);
+          showToast('💾 已匯出目前完整狀態 JSON');
+          return;
+        }
+
+        if (action === 'copy-schema') {
+          const pre = document.getElementById('schema-preview');
+          if (pre && navigator.clipboard) {
+            navigator.clipboard.writeText(pre.textContent).then(() => showToast('📋 已複製標準 JSON 範本'));
+          }
+        }
+      });
+
+      document.addEventListener('change', function (e) {
+        if (e.target.id === 'preset-select') {
+          const key = e.target.value;
+          if (PRESETS[key]) {
+            state.presetKey = key;
+            state.meeting = JSON.parse(JSON.stringify(PRESETS[key]));
+            state.activeRaceNo = key === 'hv_20261202_review' ? 7 : 5;
+            persist();
+            renderAll();
+            showToast(`已切換至 ${state.meeting.date} ${state.meeting.venue}`);
+          }
+          return;
+        }
+
+        if (e.target.id === 'json-file-input') {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = function (ev) {
+            try {
+              const parsed = JSON.parse(ev.target.result);
+              const res = normalizeImportedJson(parsed);
+              state.activeTab = 'races';
+              persist();
+              renderAll();
+              showToast(res.mode === 'patch' ? `✅ 已由檔案更新 ${res.count} 匹馬賠率` : `✅ 成功由檔案匯入 ${res.count} 場賽事`);
+            } catch (err) {
+              showToast('❌ 檔案解析失敗：' + err.message);
+            }
+          };
+          reader.readAsText(file);
+          return;
+        }
+
+        const act = e.target.dataset.action;
+        if (act === 'edit-odds') {
+          const rNo = Number(e.target.dataset.race);
+          const hNo = Number(e.target.dataset.horse);
+          const val = Number(e.target.value);
+          if (val >= 1.05) {
+            const race = state.meeting.races.find(r => r.raceNo === rNo);
+            const horse = race && race.horses.find(h => h.no === hNo);
+            if (horse) {
+              horse.winOdds = Math.round(val * 10) / 10;
+              persist();
+              renderAll();
+            }
+          }
+          return;
+        }
+
+        if (act === 'toggle-filter') {
+          state[e.target.dataset.filter] = e.target.checked;
+          persist();
+          renderAll();
+          return;
+        }
+
+        if (act === 'set-stake') {
+          const val = Math.max(10, Number(e.target.value) || 10);
+          if (e.target.dataset.group === '2') state.parlay2Stake = val;
+          else state.parlay3Stake = val;
+          persist();
+          renderAll();
+        }
+      });
+
+      // Boot
+      loadPersisted();
+      renderAll();
+      detectRuntimeMode();
+    })();
+  </script>
+</body>
+</html>
