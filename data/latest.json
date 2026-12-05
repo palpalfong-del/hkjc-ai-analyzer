@@ -4,11 +4,11 @@
   "venue": "沙田日賽 (ST)",
   "venueCode": "ST",
   "track": "泥草混合（全天候泥地 / 草地 C+3）",
-  "stageLabel": "階段一 · 官方早盤基準已抓取並鎖定（2026-12-05 04:31）",
+  "stageLabel": "階段二 · 官方實時賠率已更新並對比早盤基準（2026-12-05 04:40）",
   "oddsOpenRaces": 11,
   "totalRaces": 11,
-  "fetchedAt": "2026-12-05 04:31",
-  "hkjcLastUpdate": "2026-12-05T12:30:35.916+08:00",
+  "fetchedAt": "2026-12-05 04:40",
+  "hkjcLastUpdate": "2026-12-05T12:35:58.653+08:00",
   "hasBaseline": true,
   "races": [
     {
@@ -34,9 +34,10 @@
           "rating": 39,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 4.5,
-          "placeOdds": 1.9,
-          "tipsIndex": 67.8
+          "winOdds": 5.4,
+          "placeOdds": 2.1,
+          "tipsIndex": 62.3,
+          "earlyOdds": 4.5
         },
         {
           "no": 2,
@@ -51,9 +52,10 @@
           "rating": 37,
           "ratingDelta": -3,
           "runStyle": "居中",
-          "winOdds": 17.0,
-          "placeOdds": 4.3,
-          "tipsIndex": 45.5
+          "winOdds": 19.0,
+          "placeOdds": 5.3,
+          "tipsIndex": 45.1,
+          "earlyOdds": 17.0
         },
         {
           "no": 3,
@@ -69,8 +71,9 @@
           "ratingDelta": -2,
           "runStyle": "後上",
           "winOdds": 10.0,
-          "placeOdds": 2.8,
-          "tipsIndex": 50.3
+          "placeOdds": 3.4,
+          "tipsIndex": 50.3,
+          "earlyOdds": 10.0
         },
         {
           "no": 4,
@@ -85,9 +88,10 @@
           "rating": 35,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 7.1,
-          "placeOdds": 2.2,
-          "tipsIndex": 53.7
+          "winOdds": 8.0,
+          "placeOdds": 2.4,
+          "tipsIndex": 52.6,
+          "earlyOdds": 7.1
         },
         {
           "no": 5,
@@ -102,9 +106,10 @@
           "rating": 35,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 10.0,
-          "placeOdds": 4.5,
-          "tipsIndex": 49.0
+          "winOdds": 12.0,
+          "placeOdds": 5.7,
+          "tipsIndex": 47.8,
+          "earlyOdds": 10.0
         },
         {
           "no": 6,
@@ -119,9 +124,10 @@
           "rating": 32,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 8.9,
-          "placeOdds": 2.8,
-          "tipsIndex": 50.3
+          "winOdds": 4.7,
+          "placeOdds": 1.3,
+          "tipsIndex": 60.2,
+          "earlyOdds": 8.9
         },
         {
           "no": 7,
@@ -136,9 +142,10 @@
           "rating": 31,
           "ratingDelta": 1,
           "runStyle": "後上",
-          "winOdds": 11.0,
-          "placeOdds": 4.2,
-          "tipsIndex": 57.1
+          "winOdds": 10.0,
+          "placeOdds": 5.0,
+          "tipsIndex": 57.8,
+          "earlyOdds": 11.0
         },
         {
           "no": 8,
@@ -153,9 +160,10 @@
           "rating": 31,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 20.0,
+          "winOdds": 21.0,
           "placeOdds": 9.0,
-          "tipsIndex": 48.2
+          "tipsIndex": 48.0,
+          "earlyOdds": 20.0
         },
         {
           "no": 9,
@@ -170,9 +178,10 @@
           "rating": 30,
           "ratingDelta": 1,
           "runStyle": "居中",
-          "winOdds": 6.4,
+          "winOdds": 6.9,
           "placeOdds": 2.2,
-          "tipsIndex": 59.0
+          "tipsIndex": 58.3,
+          "earlyOdds": 6.4
         },
         {
           "no": 10,
@@ -187,9 +196,10 @@
           "rating": 30,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 8.8,
-          "placeOdds": 2.4,
-          "tipsIndex": 52.1
+          "winOdds": 10.0,
+          "placeOdds": 2.9,
+          "tipsIndex": 51.2,
+          "earlyOdds": 8.8
         },
         {
           "no": 11,
@@ -204,9 +214,10 @@
           "rating": 29,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 25.0,
-          "placeOdds": 8.6,
-          "tipsIndex": 45.0
+          "winOdds": 30.0,
+          "placeOdds": 11.0,
+          "tipsIndex": 44.6,
+          "earlyOdds": 25.0
         },
         {
           "no": 12,
@@ -221,9 +232,10 @@
           "rating": 21,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 21.0,
-          "placeOdds": 4.9,
-          "tipsIndex": 49.0
+          "winOdds": 22.0,
+          "placeOdds": 5.8,
+          "tipsIndex": 48.9,
+          "earlyOdds": 21.0
         }
       ]
     },
@@ -250,9 +262,10 @@
           "rating": 40,
           "ratingDelta": -3,
           "runStyle": "居中",
-          "winOdds": 30.0,
-          "placeOdds": 6.7,
-          "tipsIndex": 45.6
+          "winOdds": 33.0,
+          "placeOdds": 7.4,
+          "tipsIndex": 45.4,
+          "earlyOdds": 30.0
         },
         {
           "no": 2,
@@ -267,9 +280,10 @@
           "rating": 40,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 9.2,
-          "placeOdds": 2.3,
-          "tipsIndex": 51.4
+          "winOdds": 10.0,
+          "placeOdds": 2.9,
+          "tipsIndex": 50.7,
+          "earlyOdds": 9.2
         },
         {
           "no": 3,
@@ -284,9 +298,10 @@
           "rating": 40,
           "ratingDelta": 7,
           "runStyle": "居中",
-          "winOdds": 13.0,
-          "placeOdds": 3.1,
-          "tipsIndex": 53.4
+          "winOdds": 8.0,
+          "placeOdds": 3.3,
+          "tipsIndex": 56.5,
+          "earlyOdds": 13.0
         },
         {
           "no": 4,
@@ -301,9 +316,10 @@
           "rating": 40,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 12.0,
-          "placeOdds": 2.3,
-          "tipsIndex": 51.9
+          "winOdds": 11.0,
+          "placeOdds": 2.2,
+          "tipsIndex": 52.3,
+          "earlyOdds": 12.0
         },
         {
           "no": 5,
@@ -318,9 +334,10 @@
           "rating": 38,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 39.0,
-          "placeOdds": 16.0,
-          "tipsIndex": 53.2
+          "winOdds": 47.0,
+          "placeOdds": 19.0,
+          "tipsIndex": 52.9,
+          "earlyOdds": 39.0
         },
         {
           "no": 6,
@@ -335,9 +352,10 @@
           "rating": 38,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 42.0,
-          "placeOdds": 10.0,
-          "tipsIndex": 46.8
+          "winOdds": 41.0,
+          "placeOdds": 8.9,
+          "tipsIndex": 46.9,
+          "earlyOdds": 42.0
         },
         {
           "no": 7,
@@ -352,9 +370,10 @@
           "rating": 33,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 9.2,
-          "placeOdds": 2.6,
-          "tipsIndex": 59.1
+          "winOdds": 7.0,
+          "placeOdds": 1.9,
+          "tipsIndex": 61.3,
+          "earlyOdds": 9.2
         },
         {
           "no": 8,
@@ -369,9 +388,10 @@
           "rating": 32,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 22.0,
-          "placeOdds": 14.0,
-          "tipsIndex": 45.4
+          "winOdds": 20.0,
+          "placeOdds": 12.0,
+          "tipsIndex": 45.7,
+          "earlyOdds": 22.0
         },
         {
           "no": 9,
@@ -386,9 +406,10 @@
           "rating": 32,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 16.0,
-          "placeOdds": 5.7,
-          "tipsIndex": 46.6
+          "winOdds": 15.0,
+          "placeOdds": 4.8,
+          "tipsIndex": 46.8,
+          "earlyOdds": 16.0
         },
         {
           "no": 10,
@@ -403,9 +424,10 @@
           "rating": 26,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 18.0,
-          "placeOdds": 6.0,
-          "tipsIndex": 47.5
+          "winOdds": 17.0,
+          "placeOdds": 5.1,
+          "tipsIndex": 47.7,
+          "earlyOdds": 18.0
         },
         {
           "no": 11,
@@ -420,9 +442,10 @@
           "rating": 24,
           "ratingDelta": 1,
           "runStyle": "居中",
-          "winOdds": 2.7,
-          "placeOdds": 2.1,
-          "tipsIndex": 81.4
+          "winOdds": 3.4,
+          "placeOdds": 2.2,
+          "tipsIndex": 76.0,
+          "earlyOdds": 2.7
         },
         {
           "no": 12,
@@ -437,9 +460,10 @@
           "rating": 23,
           "ratingDelta": -1,
           "runStyle": "後上",
-          "winOdds": 9.8,
-          "placeOdds": 2.9,
-          "tipsIndex": 52.9
+          "winOdds": 10.0,
+          "placeOdds": 3.5,
+          "tipsIndex": 52.7,
+          "earlyOdds": 9.8
         },
         {
           "no": 13,
@@ -455,8 +479,9 @@
           "ratingDelta": -2,
           "runStyle": "居中",
           "winOdds": 11.0,
-          "placeOdds": 2.3,
-          "tipsIndex": 49.0
+          "placeOdds": 2.5,
+          "tipsIndex": 49.0,
+          "earlyOdds": 11.0
         },
         {
           "no": 14,
@@ -471,9 +496,10 @@
           "rating": 20,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 26.0,
-          "placeOdds": 6.8,
-          "tipsIndex": 49.8
+          "winOdds": 23.0,
+          "placeOdds": 7.2,
+          "tipsIndex": 50.1,
+          "earlyOdds": 26.0
         }
       ]
     },
@@ -501,8 +527,9 @@
           "ratingDelta": 6,
           "runStyle": "居中",
           "winOdds": 1.8,
-          "placeOdds": 1.5,
-          "tipsIndex": 82.8
+          "placeOdds": 1.4,
+          "tipsIndex": 82.8,
+          "earlyOdds": 1.8
         },
         {
           "no": 2,
@@ -518,8 +545,9 @@
           "ratingDelta": 0,
           "runStyle": "居中",
           "winOdds": 12.0,
-          "placeOdds": 5.2,
-          "tipsIndex": 55.9
+          "placeOdds": 4.9,
+          "tipsIndex": 55.8,
+          "earlyOdds": 12.0
         },
         {
           "no": 3,
@@ -535,8 +563,9 @@
           "ratingDelta": 0,
           "runStyle": "居中",
           "winOdds": 15.0,
-          "placeOdds": 4.9,
-          "tipsIndex": 50.8
+          "placeOdds": 5.1,
+          "tipsIndex": 50.7,
+          "earlyOdds": 15.0
         },
         {
           "no": 4,
@@ -551,9 +580,10 @@
           "rating": 52,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 36.0,
+          "winOdds": 38.0,
           "placeOdds": 12.0,
-          "tipsIndex": 47.0
+          "tipsIndex": 46.9,
+          "earlyOdds": 36.0
         },
         {
           "no": 5,
@@ -568,9 +598,10 @@
           "rating": 52,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 20.0,
-          "placeOdds": 6.5,
-          "tipsIndex": 49.6
+          "winOdds": 21.0,
+          "placeOdds": 6.8,
+          "tipsIndex": 49.4,
+          "earlyOdds": 20.0
         },
         {
           "no": 6,
@@ -585,9 +616,10 @@
           "rating": 52,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 24.0,
-          "placeOdds": 3.3,
-          "tipsIndex": 48.0
+          "winOdds": 26.0,
+          "placeOdds": 3.4,
+          "tipsIndex": 47.7,
+          "earlyOdds": 24.0
         },
         {
           "no": 7,
@@ -603,8 +635,9 @@
           "ratingDelta": 0,
           "runStyle": "居中",
           "winOdds": 13.0,
-          "placeOdds": 1.2,
-          "tipsIndex": 52.7
+          "placeOdds": 1.3,
+          "tipsIndex": 52.7,
+          "earlyOdds": 13.0
         },
         {
           "no": 8,
@@ -621,7 +654,8 @@
           "runStyle": "後上",
           "winOdds": 13.0,
           "placeOdds": 2.9,
-          "tipsIndex": 50.9
+          "tipsIndex": 50.8,
+          "earlyOdds": 13.0
         },
         {
           "no": 9,
@@ -636,9 +670,10 @@
           "rating": 47,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 15.0,
-          "placeOdds": 4.0,
-          "tipsIndex": 48.2
+          "winOdds": 16.0,
+          "placeOdds": 4.3,
+          "tipsIndex": 47.8,
+          "earlyOdds": 15.0
         },
         {
           "no": 10,
@@ -653,9 +688,10 @@
           "rating": 46,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 11.0,
-          "placeOdds": 3.6,
-          "tipsIndex": 49.8
+          "winOdds": 10.0,
+          "placeOdds": 3.1,
+          "tipsIndex": 50.3,
+          "earlyOdds": 11.0
         },
         {
           "no": 11,
@@ -671,8 +707,9 @@
           "ratingDelta": -2,
           "runStyle": "居中",
           "winOdds": 12.0,
-          "placeOdds": 3.6,
-          "tipsIndex": 50.9
+          "placeOdds": 3.7,
+          "tipsIndex": 50.8,
+          "earlyOdds": 12.0
         },
         {
           "no": 12,
@@ -687,9 +724,10 @@
           "rating": 43,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 49.0,
-          "placeOdds": 15.0,
-          "tipsIndex": 45.8
+          "winOdds": 29.0,
+          "placeOdds": 10.0,
+          "tipsIndex": 46.7,
+          "earlyOdds": 49.0
         }
       ]
     },
@@ -716,9 +754,10 @@
           "rating": 60,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 4.6,
-          "placeOdds": 1.2,
-          "tipsIndex": 61.7
+          "winOdds": 5.1,
+          "placeOdds": 1.3,
+          "tipsIndex": 57.2,
+          "earlyOdds": 4.6
         },
         {
           "no": 2,
@@ -733,9 +772,10 @@
           "rating": 58,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 8.7,
-          "placeOdds": 2.5,
-          "tipsIndex": 58.5
+          "winOdds": 6.5,
+          "placeOdds": 2.1,
+          "tipsIndex": 61.1,
+          "earlyOdds": 8.7
         },
         {
           "no": 3,
@@ -750,9 +790,10 @@
           "rating": 55,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 24.0,
+          "winOdds": 23.0,
           "placeOdds": 10.0,
-          "tipsIndex": 44.6
+          "tipsIndex": 44.7,
+          "earlyOdds": 24.0
         },
         {
           "no": 4,
@@ -767,9 +808,10 @@
           "rating": 55,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 4.6,
-          "placeOdds": 1.7,
-          "tipsIndex": 58.4
+          "winOdds": 5.0,
+          "placeOdds": 2.0,
+          "tipsIndex": 60.2,
+          "earlyOdds": 4.6
         },
         {
           "no": 5,
@@ -784,9 +826,10 @@
           "rating": 52,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 7.4,
+          "winOdds": 8.3,
           "placeOdds": 3.1,
-          "tipsIndex": 54.3
+          "tipsIndex": 53.3,
+          "earlyOdds": 7.4
         },
         {
           "no": 6,
@@ -801,9 +844,10 @@
           "rating": 52,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 19.0,
-          "placeOdds": 6.5,
-          "tipsIndex": 54.8
+          "winOdds": 17.0,
+          "placeOdds": 5.6,
+          "tipsIndex": 55.2,
+          "earlyOdds": 19.0
         },
         {
           "no": 7,
@@ -818,9 +862,10 @@
           "rating": 51,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 10.0,
-          "placeOdds": 4.7,
-          "tipsIndex": 48.5
+          "winOdds": 11.0,
+          "placeOdds": 5.0,
+          "tipsIndex": 47.9,
+          "earlyOdds": 10.0
         },
         {
           "no": 8,
@@ -835,9 +880,10 @@
           "rating": 51,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 9.3,
-          "placeOdds": 2.9,
-          "tipsIndex": 53.4
+          "winOdds": 10.0,
+          "placeOdds": 3.2,
+          "tipsIndex": 52.9,
+          "earlyOdds": 9.3
         },
         {
           "no": 9,
@@ -852,9 +898,10 @@
           "rating": 51,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 13.0,
-          "placeOdds": 4.9,
-          "tipsIndex": 50.2
+          "winOdds": 12.0,
+          "placeOdds": 4.7,
+          "tipsIndex": 50.6,
+          "earlyOdds": 13.0
         },
         {
           "no": 10,
@@ -869,9 +916,10 @@
           "rating": 47,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 16.0,
-          "placeOdds": 5.7,
-          "tipsIndex": 47.6
+          "winOdds": 13.0,
+          "placeOdds": 5.2,
+          "tipsIndex": 48.6,
+          "earlyOdds": 16.0
         },
         {
           "no": 11,
@@ -886,9 +934,10 @@
           "rating": 45,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 20.0,
-          "placeOdds": 5.3,
-          "tipsIndex": 50.3
+          "winOdds": 19.0,
+          "placeOdds": 5.8,
+          "tipsIndex": 50.5,
+          "earlyOdds": 20.0
         },
         {
           "no": 12,
@@ -903,9 +952,10 @@
           "rating": 44,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 18.0,
-          "placeOdds": 5.9,
-          "tipsIndex": 48.5
+          "winOdds": 17.0,
+          "placeOdds": 5.1,
+          "tipsIndex": 48.8,
+          "earlyOdds": 18.0
         }
       ]
     },
@@ -932,9 +982,10 @@
           "rating": 60,
           "ratingDelta": 7,
           "runStyle": "後上",
-          "winOdds": 4.2,
-          "placeOdds": 1.5,
-          "tipsIndex": 71.5
+          "winOdds": 4.8,
+          "placeOdds": 1.7,
+          "tipsIndex": 69.5,
+          "earlyOdds": 4.2
         },
         {
           "no": 2,
@@ -949,9 +1000,10 @@
           "rating": 59,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 26.0,
-          "placeOdds": 4.7,
-          "tipsIndex": 44.4
+          "winOdds": 23.0,
+          "placeOdds": 4.9,
+          "tipsIndex": 44.7,
+          "earlyOdds": 26.0
         },
         {
           "no": 3,
@@ -966,9 +1018,10 @@
           "rating": 56,
           "ratingDelta": -4,
           "runStyle": "後上",
-          "winOdds": 33.0,
-          "placeOdds": 10.0,
-          "tipsIndex": 47.4
+          "winOdds": 29.0,
+          "placeOdds": 11.0,
+          "tipsIndex": 47.7,
+          "earlyOdds": 33.0
         },
         {
           "no": 4,
@@ -983,9 +1036,10 @@
           "rating": 52,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 30.0,
-          "placeOdds": 7.8,
-          "tipsIndex": 48.6
+          "winOdds": 32.0,
+          "placeOdds": 9.5,
+          "tipsIndex": 48.4,
+          "earlyOdds": 30.0
         },
         {
           "no": 5,
@@ -1000,9 +1054,10 @@
           "rating": 52,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 8.4,
+          "winOdds": 7.9,
           "placeOdds": 1.9,
-          "tipsIndex": 53.3
+          "tipsIndex": 53.8,
+          "earlyOdds": 8.4
         },
         {
           "no": 6,
@@ -1017,9 +1072,10 @@
           "rating": 52,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 46.0,
-          "placeOdds": 21.0,
-          "tipsIndex": 46.7
+          "winOdds": 43.0,
+          "placeOdds": 24.0,
+          "tipsIndex": 46.8,
+          "earlyOdds": 46.0
         },
         {
           "no": 7,
@@ -1034,9 +1090,10 @@
           "rating": 51,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 28.0,
-          "placeOdds": 7.3,
-          "tipsIndex": 49.6
+          "winOdds": 19.0,
+          "placeOdds": 6.2,
+          "tipsIndex": 50.8,
+          "earlyOdds": 28.0
         },
         {
           "no": 8,
@@ -1051,9 +1108,10 @@
           "rating": 48,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 18.0,
-          "placeOdds": 6.8,
-          "tipsIndex": 56.7
+          "winOdds": 19.0,
+          "placeOdds": 8.2,
+          "tipsIndex": 56.5,
+          "earlyOdds": 18.0
         },
         {
           "no": 9,
@@ -1068,9 +1126,10 @@
           "rating": 46,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 16.0,
-          "placeOdds": 6.1,
-          "tipsIndex": 54.7
+          "winOdds": 20.0,
+          "placeOdds": 7.4,
+          "tipsIndex": 53.9,
+          "earlyOdds": 16.0
         },
         {
           "no": 10,
@@ -1086,7 +1145,8 @@
           "ratingDelta": 0,
           "runStyle": "居中",
           "winOdds": 2.2,
-          "tipsIndex": 79.8
+          "tipsIndex": 79.8,
+          "earlyOdds": 2.2
         },
         {
           "no": 11,
@@ -1101,9 +1161,10 @@
           "rating": 45,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 24.0,
-          "placeOdds": 8.7,
-          "tipsIndex": 48.7
+          "winOdds": 21.0,
+          "placeOdds": 9.5,
+          "tipsIndex": 49.1,
+          "earlyOdds": 24.0
         },
         {
           "no": 12,
@@ -1118,9 +1179,10 @@
           "rating": 45,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 44.0,
-          "placeOdds": 15.0,
-          "tipsIndex": 45.4
+          "winOdds": 46.0,
+          "placeOdds": 18.0,
+          "tipsIndex": 45.3,
+          "earlyOdds": 44.0
         },
         {
           "no": 13,
@@ -1135,9 +1197,10 @@
           "rating": 45,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 33.0,
-          "placeOdds": 7.6,
-          "tipsIndex": 46.9
+          "winOdds": 32.0,
+          "placeOdds": 9.1,
+          "tipsIndex": 46.9,
+          "earlyOdds": 33.0
         },
         {
           "no": 14,
@@ -1152,9 +1215,10 @@
           "rating": 41,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 29.0,
-          "placeOdds": 6.1,
-          "tipsIndex": 45.8
+          "winOdds": 26.0,
+          "placeOdds": 5.7,
+          "tipsIndex": 46.1,
+          "earlyOdds": 29.0
         }
       ]
     },
@@ -1181,9 +1245,10 @@
           "rating": 82,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 4.1,
-          "placeOdds": 3.4,
-          "tipsIndex": 65.6
+          "winOdds": 4.5,
+          "placeOdds": 3.1,
+          "tipsIndex": 64.3,
+          "earlyOdds": 4.1
         },
         {
           "no": 2,
@@ -1198,9 +1263,10 @@
           "rating": 81,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 5.2,
-          "placeOdds": 3.8,
-          "tipsIndex": 59.3
+          "winOdds": 5.3,
+          "placeOdds": 3.5,
+          "tipsIndex": 59.1,
+          "earlyOdds": 5.2
         },
         {
           "no": 3,
@@ -1215,9 +1281,10 @@
           "rating": 81,
           "ratingDelta": -1,
           "runStyle": "前置",
-          "winOdds": 7.4,
-          "placeOdds": 1.8,
-          "tipsIndex": 63.3
+          "winOdds": 5.9,
+          "placeOdds": 1.9,
+          "tipsIndex": 65.7,
+          "earlyOdds": 7.4
         },
         {
           "no": 4,
@@ -1232,9 +1299,10 @@
           "rating": 77,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 12.0,
-          "placeOdds": 4.2,
-          "tipsIndex": 47.9
+          "winOdds": 13.0,
+          "placeOdds": 4.1,
+          "tipsIndex": 47.5,
+          "earlyOdds": 12.0
         },
         {
           "no": 5,
@@ -1249,9 +1317,10 @@
           "rating": 73,
           "ratingDelta": -1,
           "runStyle": "居中",
-          "winOdds": 9.8,
-          "placeOdds": 3.4,
-          "tipsIndex": 64.6
+          "winOdds": 12.0,
+          "placeOdds": 3.6,
+          "tipsIndex": 63.4,
+          "earlyOdds": 9.8
         },
         {
           "no": 6,
@@ -1266,9 +1335,10 @@
           "rating": 73,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 13.0,
-          "placeOdds": 6.0,
-          "tipsIndex": 51.4
+          "winOdds": 17.0,
+          "placeOdds": 6.5,
+          "tipsIndex": 50.2,
+          "earlyOdds": 13.0
         },
         {
           "no": 7,
@@ -1285,7 +1355,8 @@
           "runStyle": "後上",
           "winOdds": 10.0,
           "placeOdds": 1.3,
-          "tipsIndex": 57.7
+          "tipsIndex": 57.7,
+          "earlyOdds": 10.0
         },
         {
           "no": 8,
@@ -1300,9 +1371,10 @@
           "rating": 69,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 52.0,
-          "placeOdds": 18.0,
-          "tipsIndex": 45.4
+          "winOdds": 43.0,
+          "placeOdds": 20.0,
+          "tipsIndex": 45.6,
+          "earlyOdds": 52.0
         },
         {
           "no": 9,
@@ -1317,9 +1389,10 @@
           "rating": 66,
           "ratingDelta": 0,
           "runStyle": "前置",
-          "winOdds": 24.0,
-          "placeOdds": 5.9,
-          "tipsIndex": 48.5
+          "winOdds": 22.0,
+          "placeOdds": 5.7,
+          "tipsIndex": 48.8,
+          "earlyOdds": 24.0
         },
         {
           "no": 10,
@@ -1334,9 +1407,10 @@
           "rating": 66,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 13.0,
-          "placeOdds": 6.2,
-          "tipsIndex": 52.5
+          "winOdds": 15.0,
+          "placeOdds": 5.3,
+          "tipsIndex": 51.9,
+          "earlyOdds": 13.0
         },
         {
           "no": 11,
@@ -1351,9 +1425,10 @@
           "rating": 65,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 25.0,
+          "winOdds": 18.0,
           "placeOdds": 10.0,
-          "tipsIndex": 50.1
+          "tipsIndex": 51.1,
+          "earlyOdds": 25.0
         },
         {
           "no": 12,
@@ -1368,9 +1443,10 @@
           "rating": 65,
           "ratingDelta": 0,
           "runStyle": "前置",
-          "winOdds": 36.0,
-          "placeOdds": 8.3,
-          "tipsIndex": 49.2
+          "winOdds": 32.0,
+          "placeOdds": 8.7,
+          "tipsIndex": 49.5,
+          "earlyOdds": 36.0
         },
         {
           "no": 13,
@@ -1385,9 +1461,10 @@
           "rating": 65,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 36.0,
-          "placeOdds": 5.9,
-          "tipsIndex": 51.8
+          "winOdds": 28.0,
+          "placeOdds": 5.4,
+          "tipsIndex": 52.3,
+          "earlyOdds": 36.0
         },
         {
           "no": 14,
@@ -1403,8 +1480,9 @@
           "ratingDelta": -1,
           "runStyle": "前置",
           "winOdds": 13.0,
-          "placeOdds": 3.1,
-          "tipsIndex": 50.9
+          "placeOdds": 3.4,
+          "tipsIndex": 51.0,
+          "earlyOdds": 13.0
         }
       ]
     },
@@ -1431,9 +1509,10 @@
           "rating": 60,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 33.0,
-          "placeOdds": 14.0,
-          "tipsIndex": 45.7
+          "winOdds": 37.0,
+          "placeOdds": 16.0,
+          "tipsIndex": 45.5,
+          "earlyOdds": 33.0
         },
         {
           "no": 2,
@@ -1448,9 +1527,10 @@
           "rating": 59,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 3.2,
-          "placeOdds": 2.5,
-          "tipsIndex": 69.3
+          "winOdds": 3.8,
+          "placeOdds": 2.8,
+          "tipsIndex": 66.1,
+          "earlyOdds": 3.2
         },
         {
           "no": 3,
@@ -1465,9 +1545,10 @@
           "rating": 58,
           "ratingDelta": -1,
           "runStyle": "後上",
-          "winOdds": 20.0,
-          "placeOdds": 6.0,
-          "tipsIndex": 50.9
+          "winOdds": 24.0,
+          "placeOdds": 6.5,
+          "tipsIndex": 50.3,
+          "earlyOdds": 20.0
         },
         {
           "no": 4,
@@ -1482,9 +1563,10 @@
           "rating": 58,
           "ratingDelta": 6,
           "runStyle": "居中",
-          "winOdds": 8.9,
-          "placeOdds": 2.6,
-          "tipsIndex": 60.6
+          "winOdds": 5.6,
+          "placeOdds": 2.4,
+          "tipsIndex": 65.1,
+          "earlyOdds": 8.9
         },
         {
           "no": 5,
@@ -1499,9 +1581,10 @@
           "rating": 58,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 34.0,
-          "placeOdds": 8.2,
-          "tipsIndex": 47.3
+          "winOdds": 35.0,
+          "placeOdds": 8.7,
+          "tipsIndex": 47.3,
+          "earlyOdds": 34.0
         },
         {
           "no": 6,
@@ -1516,9 +1599,10 @@
           "rating": 54,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 6.9,
-          "placeOdds": 2.1,
-          "tipsIndex": 51.6
+          "winOdds": 6.4,
+          "placeOdds": 1.7,
+          "tipsIndex": 52.4,
+          "earlyOdds": 6.9
         },
         {
           "no": 7,
@@ -1533,9 +1617,10 @@
           "rating": 50,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 6.2,
-          "placeOdds": 1.9,
-          "tipsIndex": 57.7
+          "winOdds": 6.5,
+          "placeOdds": 2.0,
+          "tipsIndex": 57.3,
+          "earlyOdds": 6.2
         },
         {
           "no": 8,
@@ -1550,9 +1635,10 @@
           "rating": 50,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 19.0,
-          "placeOdds": 4.3,
-          "tipsIndex": 47.6
+          "winOdds": 21.0,
+          "placeOdds": 4.6,
+          "tipsIndex": 47.3,
+          "earlyOdds": 19.0
         },
         {
           "no": 9,
@@ -1567,9 +1653,10 @@
           "rating": 49,
           "ratingDelta": 2,
           "runStyle": "後上",
-          "winOdds": 26.0,
-          "placeOdds": 4.8,
-          "tipsIndex": 50.4
+          "winOdds": 24.0,
+          "placeOdds": 4.3,
+          "tipsIndex": 50.7,
+          "earlyOdds": 26.0
         },
         {
           "no": 10,
@@ -1584,9 +1671,10 @@
           "rating": 47,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 18.0,
-          "placeOdds": 3.7,
-          "tipsIndex": 50.2
+          "winOdds": 19.0,
+          "placeOdds": 3.9,
+          "tipsIndex": 50.0,
+          "earlyOdds": 18.0
         },
         {
           "no": 11,
@@ -1601,9 +1689,10 @@
           "rating": 47,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 33.0,
+          "winOdds": 37.0,
           "placeOdds": 10.0,
-          "tipsIndex": 45.7
+          "tipsIndex": 45.5,
+          "earlyOdds": 33.0
         },
         {
           "no": 12,
@@ -1618,9 +1707,10 @@
           "rating": 46,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 22.0,
+          "winOdds": 25.0,
           "placeOdds": 10.0,
-          "tipsIndex": 44.8
+          "tipsIndex": 44.5,
+          "earlyOdds": 22.0
         },
         {
           "no": 13,
@@ -1635,9 +1725,10 @@
           "rating": 45,
           "ratingDelta": 1,
           "runStyle": "後上",
-          "winOdds": 30.0,
-          "placeOdds": 10.0,
-          "tipsIndex": 48.0
+          "winOdds": 25.0,
+          "placeOdds": 9.9,
+          "tipsIndex": 48.5,
+          "earlyOdds": 30.0
         },
         {
           "no": 14,
@@ -1652,9 +1743,10 @@
           "rating": 42,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 7.6,
-          "placeOdds": 1.9,
-          "tipsIndex": 58.2
+          "winOdds": 8.1,
+          "placeOdds": 2.1,
+          "tipsIndex": 57.7,
+          "earlyOdds": 7.6
         }
       ]
     },
@@ -1681,9 +1773,10 @@
           "rating": 60,
           "ratingDelta": -1,
           "runStyle": "後上",
-          "winOdds": 7.9,
-          "placeOdds": 3.1,
-          "tipsIndex": 63.0
+          "winOdds": 8.5,
+          "placeOdds": 3.7,
+          "tipsIndex": 62.3,
+          "earlyOdds": 7.9
         },
         {
           "no": 2,
@@ -1698,9 +1791,10 @@
           "rating": 57,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 38.0,
-          "placeOdds": 10.0,
-          "tipsIndex": 54.6
+          "winOdds": 39.0,
+          "placeOdds": 11.0,
+          "tipsIndex": 54.5,
+          "earlyOdds": 38.0
         },
         {
           "no": 3,
@@ -1715,9 +1809,10 @@
           "rating": 55,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 6.9,
-          "placeOdds": 2.1,
-          "tipsIndex": 59.3
+          "winOdds": 6.8,
+          "placeOdds": 2.6,
+          "tipsIndex": 59.4,
+          "earlyOdds": 6.9
         },
         {
           "no": 4,
@@ -1732,9 +1827,10 @@
           "rating": 52,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 22.0,
+          "winOdds": 20.0,
           "placeOdds": 12.0,
-          "tipsIndex": 49.4
+          "tipsIndex": 49.6,
+          "earlyOdds": 22.0
         },
         {
           "no": 5,
@@ -1750,8 +1846,9 @@
           "ratingDelta": 0,
           "runStyle": "居中",
           "winOdds": 23.0,
-          "placeOdds": 9.3,
-          "tipsIndex": 47.9
+          "placeOdds": 10.0,
+          "tipsIndex": 47.8,
+          "earlyOdds": 23.0
         },
         {
           "no": 6,
@@ -1767,8 +1864,9 @@
           "ratingDelta": 1,
           "runStyle": "居中",
           "winOdds": 8.5,
-          "placeOdds": 2.1,
-          "tipsIndex": 57.7
+          "placeOdds": 2.6,
+          "tipsIndex": 57.7,
+          "earlyOdds": 8.5
         },
         {
           "no": 7,
@@ -1783,9 +1881,10 @@
           "rating": 50,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 5.9,
+          "winOdds": 5.8,
           "placeOdds": 1.7,
-          "tipsIndex": 63.6
+          "tipsIndex": 63.7,
+          "earlyOdds": 5.9
         },
         {
           "no": 8,
@@ -1800,9 +1899,10 @@
           "rating": 50,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 8.4,
-          "placeOdds": 4.4,
-          "tipsIndex": 49.9
+          "winOdds": 8.6,
+          "placeOdds": 3.8,
+          "tipsIndex": 49.6,
+          "earlyOdds": 8.4
         },
         {
           "no": 9,
@@ -1817,9 +1917,10 @@
           "rating": 48,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 23.0,
-          "placeOdds": 6.0,
-          "tipsIndex": 46.4
+          "winOdds": 19.0,
+          "placeOdds": 6.9,
+          "tipsIndex": 47.0,
+          "earlyOdds": 23.0
         },
         {
           "no": 10,
@@ -1835,8 +1936,9 @@
           "ratingDelta": 2,
           "runStyle": "後上",
           "winOdds": 10.0,
-          "placeOdds": 4.0,
-          "tipsIndex": 53.9
+          "placeOdds": 1.8,
+          "tipsIndex": 53.9,
+          "earlyOdds": 10.0
         },
         {
           "no": 11,
@@ -1851,9 +1953,10 @@
           "rating": 47,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 40.0,
-          "placeOdds": 6.3,
-          "tipsIndex": 48.0
+          "winOdds": 26.0,
+          "placeOdds": 5.1,
+          "tipsIndex": 48.9,
+          "earlyOdds": 40.0
         },
         {
           "no": 12,
@@ -1868,9 +1971,10 @@
           "rating": 45,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 11.0,
-          "placeOdds": 4.0,
-          "tipsIndex": 58.2
+          "winOdds": 10.0,
+          "placeOdds": 4.6,
+          "tipsIndex": 58.8,
+          "earlyOdds": 11.0
         },
         {
           "no": 13,
@@ -1886,8 +1990,9 @@
           "ratingDelta": 0,
           "runStyle": "後上",
           "winOdds": 18.0,
-          "placeOdds": 5.3,
-          "tipsIndex": 52.6
+          "placeOdds": 6.6,
+          "tipsIndex": 52.6,
+          "earlyOdds": 18.0
         },
         {
           "no": 14,
@@ -1902,9 +2007,10 @@
           "rating": 41,
           "ratingDelta": -1,
           "runStyle": "居中",
-          "winOdds": 8.5,
-          "placeOdds": 3.6,
-          "tipsIndex": 51.1
+          "winOdds": 10.0,
+          "placeOdds": 4.0,
+          "tipsIndex": 49.8,
+          "earlyOdds": 8.5
         }
       ]
     },
@@ -1931,9 +2037,10 @@
           "rating": 97,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 8.5,
-          "placeOdds": 2.8,
-          "tipsIndex": 55.9
+          "winOdds": 9.0,
+          "placeOdds": 3.0,
+          "tipsIndex": 55.3,
+          "earlyOdds": 8.5
         },
         {
           "no": 2,
@@ -1948,9 +2055,10 @@
           "rating": 94,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 13.0,
-          "placeOdds": 5.3,
-          "tipsIndex": 53.8
+          "winOdds": 11.0,
+          "placeOdds": 4.3,
+          "tipsIndex": 54.6,
+          "earlyOdds": 13.0
         },
         {
           "no": 3,
@@ -1965,9 +2073,10 @@
           "rating": 92,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 14.0,
-          "placeOdds": 5.7,
-          "tipsIndex": 53.6
+          "winOdds": 13.0,
+          "placeOdds": 5.0,
+          "tipsIndex": 53.9,
+          "earlyOdds": 14.0
         },
         {
           "no": 4,
@@ -1983,8 +2092,9 @@
           "ratingDelta": -2,
           "runStyle": "居中",
           "winOdds": 29.0,
-          "placeOdds": 12.0,
-          "tipsIndex": 51.8
+          "placeOdds": 14.0,
+          "tipsIndex": 51.8,
+          "earlyOdds": 29.0
         },
         {
           "no": 5,
@@ -2001,7 +2111,8 @@
           "runStyle": "居中",
           "winOdds": 2.4,
           "placeOdds": 1.2,
-          "tipsIndex": 90.7
+          "tipsIndex": 90.3,
+          "earlyOdds": 2.4
         },
         {
           "no": 6,
@@ -2017,8 +2128,9 @@
           "ratingDelta": 0,
           "runStyle": "居中",
           "winOdds": 17.0,
-          "placeOdds": 1.4,
-          "tipsIndex": 47.3
+          "placeOdds": 1.8,
+          "tipsIndex": 47.2,
+          "earlyOdds": 17.0
         },
         {
           "no": 7,
@@ -2033,9 +2145,10 @@
           "rating": 84,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 7.4,
-          "placeOdds": 1.9,
-          "tipsIndex": 55.1
+          "winOdds": 7.8,
+          "placeOdds": 2.0,
+          "tipsIndex": 54.5,
+          "earlyOdds": 7.4
         },
         {
           "no": 8,
@@ -2050,9 +2163,10 @@
           "rating": 83,
           "ratingDelta": -1,
           "runStyle": "後上",
-          "winOdds": 13.0,
-          "placeOdds": 5.2,
-          "tipsIndex": 49.9
+          "winOdds": 14.0,
+          "placeOdds": 5.8,
+          "tipsIndex": 49.5,
+          "earlyOdds": 13.0
         },
         {
           "no": 9,
@@ -2067,9 +2181,10 @@
           "rating": 83,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 8.7,
-          "placeOdds": 3.9,
-          "tipsIndex": 55.0
+          "winOdds": 8.8,
+          "placeOdds": 2.2,
+          "tipsIndex": 54.8,
+          "earlyOdds": 8.7
         },
         {
           "no": 10,
@@ -2084,9 +2199,10 @@
           "rating": 82,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 21.0,
+          "winOdds": 18.0,
           "placeOdds": 4.9,
-          "tipsIndex": 46.1
+          "tipsIndex": 46.6,
+          "earlyOdds": 21.0
         },
         {
           "no": 11,
@@ -2101,9 +2217,10 @@
           "rating": 81,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 14.0,
-          "placeOdds": 5.5,
-          "tipsIndex": 56.5
+          "winOdds": 12.0,
+          "placeOdds": 6.2,
+          "tipsIndex": 57.2,
+          "earlyOdds": 14.0
         }
       ]
     },
@@ -2130,9 +2247,10 @@
           "rating": 74,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 10.0,
-          "placeOdds": 4.8,
-          "tipsIndex": 52.6
+          "winOdds": 9.1,
+          "placeOdds": 4.2,
+          "tipsIndex": 53.3,
+          "earlyOdds": 10.0
         },
         {
           "no": 2,
@@ -2148,8 +2266,9 @@
           "ratingDelta": 0,
           "runStyle": "後上",
           "winOdds": 54.0,
-          "placeOdds": 20.0,
-          "tipsIndex": 46.4
+          "placeOdds": 21.0,
+          "tipsIndex": 46.4,
+          "earlyOdds": 54.0
         },
         {
           "no": 3,
@@ -2165,8 +2284,9 @@
           "ratingDelta": -2,
           "runStyle": "後上",
           "winOdds": 13.0,
-          "placeOdds": 6.9,
-          "tipsIndex": 53.4
+          "placeOdds": 6.3,
+          "tipsIndex": 53.4,
+          "earlyOdds": 13.0
         },
         {
           "no": 4,
@@ -2181,9 +2301,10 @@
           "rating": 68,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 29.0,
-          "placeOdds": 15.0,
-          "tipsIndex": 46.3
+          "winOdds": 25.0,
+          "placeOdds": 10.0,
+          "tipsIndex": 46.7,
+          "earlyOdds": 29.0
         },
         {
           "no": 5,
@@ -2198,9 +2319,10 @@
           "rating": 67,
           "ratingDelta": 6,
           "runStyle": "居中",
-          "winOdds": 5.4,
-          "placeOdds": 1.9,
-          "tipsIndex": 75.0
+          "winOdds": 5.6,
+          "placeOdds": 2.0,
+          "tipsIndex": 74.5,
+          "earlyOdds": 5.4
         },
         {
           "no": 6,
@@ -2215,9 +2337,10 @@
           "rating": 66,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 6.2,
-          "placeOdds": 3.2,
-          "tipsIndex": 53.1
+          "winOdds": 6.4,
+          "placeOdds": 3.0,
+          "tipsIndex": 52.8,
+          "earlyOdds": 6.2
         },
         {
           "no": 7,
@@ -2233,8 +2356,9 @@
           "ratingDelta": 0,
           "runStyle": "居中",
           "winOdds": 17.0,
-          "placeOdds": 4.2,
-          "tipsIndex": 49.7
+          "placeOdds": 4.7,
+          "tipsIndex": 49.7,
+          "earlyOdds": 17.0
         },
         {
           "no": 8,
@@ -2249,9 +2373,10 @@
           "rating": 65,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 6.7,
+          "winOdds": 7.2,
           "placeOdds": 2.7,
-          "tipsIndex": 54.6
+          "tipsIndex": 53.9,
+          "earlyOdds": 6.7
         },
         {
           "no": 9,
@@ -2266,9 +2391,10 @@
           "rating": 65,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 18.0,
-          "placeOdds": 6.0,
-          "tipsIndex": 59.2
+          "winOdds": 19.0,
+          "placeOdds": 6.8,
+          "tipsIndex": 59.0,
+          "earlyOdds": 18.0
         },
         {
           "no": 10,
@@ -2283,9 +2409,10 @@
           "rating": 64,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 23.0,
-          "placeOdds": 4.6,
-          "tipsIndex": 49.2
+          "winOdds": 21.0,
+          "placeOdds": 4.8,
+          "tipsIndex": 49.5,
+          "earlyOdds": 23.0
         },
         {
           "no": 11,
@@ -2301,8 +2428,9 @@
           "ratingDelta": -2,
           "runStyle": "居中",
           "winOdds": 21.0,
-          "placeOdds": 3.7,
-          "tipsIndex": 53.7
+          "placeOdds": 4.1,
+          "tipsIndex": 53.7,
+          "earlyOdds": 21.0
         },
         {
           "no": 12,
@@ -2319,7 +2447,8 @@
           "runStyle": "居中",
           "winOdds": 10.0,
           "placeOdds": 3.7,
-          "tipsIndex": 50.6
+          "tipsIndex": 50.6,
+          "earlyOdds": 10.0
         },
         {
           "no": 13,
@@ -2334,9 +2463,10 @@
           "rating": 63,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 21.0,
-          "placeOdds": 4.8,
-          "tipsIndex": 48.0
+          "winOdds": 19.0,
+          "placeOdds": 4.2,
+          "tipsIndex": 48.4,
+          "earlyOdds": 21.0
         },
         {
           "no": 14,
@@ -2353,7 +2483,8 @@
           "runStyle": "居中",
           "winOdds": 6.7,
           "placeOdds": 1.6,
-          "tipsIndex": 55.0
+          "tipsIndex": 55.0,
+          "earlyOdds": 6.7
         }
       ]
     },
@@ -2381,8 +2512,9 @@
           "ratingDelta": 0,
           "runStyle": "後上",
           "winOdds": 17.0,
-          "placeOdds": 4.2,
-          "tipsIndex": 50.3
+          "placeOdds": 5.7,
+          "tipsIndex": 50.2,
+          "earlyOdds": 17.0
         },
         {
           "no": 2,
@@ -2398,8 +2530,9 @@
           "ratingDelta": 0,
           "runStyle": "居中",
           "winOdds": 10.0,
-          "placeOdds": 2.3,
-          "tipsIndex": 53.6
+          "placeOdds": 3.7,
+          "tipsIndex": 53.5,
+          "earlyOdds": 10.0
         },
         {
           "no": 3,
@@ -2414,9 +2547,10 @@
           "rating": 72,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 24.0,
-          "placeOdds": 6.5,
-          "tipsIndex": 49.4
+          "winOdds": 26.0,
+          "placeOdds": 7.6,
+          "tipsIndex": 49.2,
+          "earlyOdds": 24.0
         },
         {
           "no": 4,
@@ -2432,8 +2566,9 @@
           "ratingDelta": 0,
           "runStyle": "後上",
           "winOdds": 12.0,
-          "placeOdds": 3.0,
-          "tipsIndex": 57.0
+          "placeOdds": 3.7,
+          "tipsIndex": 56.9,
+          "earlyOdds": 12.0
         },
         {
           "no": 5,
@@ -2449,8 +2584,9 @@
           "ratingDelta": 0,
           "runStyle": "居中",
           "winOdds": 11.0,
-          "placeOdds": 3.3,
-          "tipsIndex": 53.2
+          "placeOdds": 3.7,
+          "tipsIndex": 53.1,
+          "earlyOdds": 11.0
         },
         {
           "no": 6,
@@ -2465,9 +2601,10 @@
           "rating": 71,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 18.0,
+          "winOdds": 19.0,
           "placeOdds": 7.2,
-          "tipsIndex": 50.0
+          "tipsIndex": 49.8,
+          "earlyOdds": 18.0
         },
         {
           "no": 7,
@@ -2482,9 +2619,10 @@
           "rating": 70,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 14.0,
-          "placeOdds": 6.1,
-          "tipsIndex": 50.7
+          "winOdds": 13.0,
+          "placeOdds": 6.8,
+          "tipsIndex": 51.0,
+          "earlyOdds": 14.0
         },
         {
           "no": 8,
@@ -2499,9 +2637,10 @@
           "rating": 69,
           "ratingDelta": -1,
           "runStyle": "居中",
-          "winOdds": 4.2,
-          "placeOdds": 3.4,
-          "tipsIndex": 62.1
+          "winOdds": 4.3,
+          "placeOdds": 1.1,
+          "tipsIndex": 61.5,
+          "earlyOdds": 4.2
         },
         {
           "no": 9,
@@ -2516,9 +2655,10 @@
           "rating": 67,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 11.0,
-          "placeOdds": 3.0,
-          "tipsIndex": 52.5
+          "winOdds": 10.0,
+          "placeOdds": 3.4,
+          "tipsIndex": 53.0,
+          "earlyOdds": 11.0
         },
         {
           "no": 10,
@@ -2533,9 +2673,10 @@
           "rating": 65,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 8.5,
-          "placeOdds": 2.4,
-          "tipsIndex": 54.8
+          "winOdds": 7.9,
+          "placeOdds": 3.2,
+          "tipsIndex": 55.3,
+          "earlyOdds": 8.5
         },
         {
           "no": 11,
@@ -2551,8 +2692,9 @@
           "ratingDelta": 0,
           "runStyle": "居中",
           "winOdds": 18.0,
-          "placeOdds": 3.5,
-          "tipsIndex": 50.0
+          "placeOdds": 4.6,
+          "tipsIndex": 50.0,
+          "earlyOdds": 18.0
         },
         {
           "no": 12,
@@ -2567,9 +2709,10 @@
           "rating": 64,
           "ratingDelta": -1,
           "runStyle": "居中",
-          "winOdds": 5.9,
-          "placeOdds": 3.7,
-          "tipsIndex": 59.9
+          "winOdds": 6.0,
+          "placeOdds": 3.5,
+          "tipsIndex": 59.5,
+          "earlyOdds": 5.9
         },
         {
           "no": 13,
@@ -2584,9 +2727,10 @@
           "rating": 62,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 48.0,
-          "placeOdds": 6.0,
-          "tipsIndex": 47.6
+          "winOdds": 30.0,
+          "placeOdds": 7.6,
+          "tipsIndex": 48.4,
+          "earlyOdds": 48.0
         },
         {
           "no": 14,
@@ -2601,9 +2745,10 @@
           "rating": 61,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 29.0,
-          "placeOdds": 9.2,
-          "tipsIndex": 45.6
+          "winOdds": 30.0,
+          "placeOdds": 8.2,
+          "tipsIndex": 45.5,
+          "earlyOdds": 29.0
         }
       ]
     }
