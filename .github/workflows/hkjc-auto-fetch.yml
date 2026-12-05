@@ -1,4 +1,4 @@
-name: HKJC Auto Fetch (兩階段賽馬數據自動抓取)
+name: HKJC Auto Fetch (兩階段賽馬數據＋賽後自動覆盤)
 
 on:
   schedule:
@@ -7,17 +7,20 @@ on:
     - cron: '15 4 * * 0,6'
     - cron: '15 10 * * 3'
     - cron: '45 10 * * 3'
+    - cron: '15 13 * * 0,6'
+    - cron: '30 15 * * 3'
 
   workflow_dispatch:
     inputs:
       stage:
-        description: '抓取階段（1=鎖定早盤基準, 2=更新臨場並比對早盤, 0=一般抓取）'
+        description: '執行模式（1=階段一鎖早盤, 2=階段二更新落飛, results=賽後抓官方賽果與回測, 0=一般抓取）'
         required: true
         default: '2'
         type: choice
         options:
           - '1'
           - '2'
+          - 'results'
           - '0'
       date:
         description: '指定賽日 YYYY-MM-DD（留空自動偵測最新本地賽日）'
@@ -53,7 +56,7 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Determine fetch stage & run hkjc_server.py
+      - name: Run hkjc_server.py (Pre-race fetch or Post-race results)
         env:
           EVENT_NAME: ${{ github.event_name }}
           SCHEDULE_CRON: ${{ github.event.schedule }}
@@ -61,24 +64,35 @@ jobs:
           INPUT_DATE: ${{ github.event.inputs.date }}
           INPUT_VENUE: ${{ github.event.inputs.venue }}
         run: |
+          MODE="fetch"
           STAGE="2"
           if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$INPUT_STAGE" ]; then
-            STAGE="$INPUT_STAGE"
+            if [ "$INPUT_STAGE" = "results" ]; then
+              MODE="results"
+            else
+              STAGE="$INPUT_STAGE"
+            fi
+          elif [ "$SCHEDULE_CRON" = "15 13 * * 0,6" ] || [ "$SCHEDULE_CRON" = "30 15 * * 3" ]; then
+            MODE="results"
           elif [ "$SCHEDULE_CRON" = "30 12 * * 2,5,6" ]; then
             STAGE="1"
           fi
 
-          ARGS="--fetch --stage ${STAGE}"
+          EXTRA=""
           if [ -n "$INPUT_DATE" ]; then
-            ARGS="${ARGS} --date ${INPUT_DATE}"
+            EXTRA="${EXTRA} --date ${INPUT_DATE}"
           fi
           if [ -n "$INPUT_VENUE" ]; then
-            ARGS="${ARGS} --venue ${INPUT_VENUE}"
+            EXTRA="${EXTRA} --venue ${INPUT_VENUE}"
           fi
 
-          python3 hkjc_server.py ${ARGS}
+          if [ "$MODE" = "results" ]; then
+            python3 hkjc_server.py --results --allow-pending ${EXTRA}
+          else
+            python3 hkjc_server.py --fetch --stage ${STAGE} ${EXTRA}
+          fi
 
-      - name: Commit updated data JSON to repository
+      - name: Commit updated data & backtest report to repository
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -87,6 +101,6 @@ jobs:
             echo "No changes in data/ — skipping commit."
           else
             HKT_TIME=$(TZ="Asia/Hong_Kong" date "+%Y-%m-%d %H:%M HKT")
-            git commit -m "chore(data): auto-fetch HKJC racecard & odds (${HKT_TIME})"
+            git commit -m "chore(data): auto-update HKJC data & backtest (${HKT_TIME})"
             git push
           fi
