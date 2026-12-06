@@ -149,6 +149,7 @@ def gql_fetch_odds(date_iso: str, venue_code: str, race_no: int, retries: int = 
     result = {
         "win": {},
         "pla": {},
+        "scratched": set(),
         "hotFavourite": set(),
         "oddsDrop": {},
         "sellStatus": "UNKNOWN",
@@ -170,7 +171,11 @@ def gql_fetch_odds(date_iso: str, venue_code: str, race_no: int, retries: int = 
             if not comb.isdigit():
                 continue
             hno = int(comb)
-            val_str = str(node.get("oddsValue") or "").strip()
+            val_str = str(node.get("oddsValue") or "").strip().upper()
+            if val_str in ("SCR", "---", "N/A", "R"):
+                if otype == "WIN":
+                    result["scratched"].add(hno)
+                continue
             try:
                 val = float(val_str)
             except ValueError:
@@ -298,6 +303,49 @@ def estimate_run_style(form: str, draw: int, distance: int) -> str:
     return "居中"
 
 
+def load_horse_styles() -> dict:
+    """Load persistent real horse running styles learned from HKJC LocalResults 沿途走位."""
+    p = DATA_DIR / "horse_styles.json"
+    if p.exists():
+        try:
+            return json.loads(p.read_text(encoding="utf-8"))
+        except Exception:
+            return {}
+    return {}
+
+
+def update_horse_styles(meeting: dict) -> int:
+    """Update data/horse_styles.json from a completed meeting's official running positions."""
+    styles = load_horse_styles()
+    updated = 0
+    mdate = meeting.get("date", "")
+    for r in meeting.get("races") or []:
+        for h in r.get("horses") or []:
+            name = str(h.get("name") or "").strip()
+            act = h.get("actualRunStyle")
+            rpos = str(h.get("runningPos") or "").strip()
+            if not name or not act or not rpos:
+                continue
+            entry = styles.get(name) or {"style": act, "history": []}
+            hist = [x for x in entry.get("history", []) if x.get("date") != mdate]
+            hist.insert(0, {"date": mdate, "style": act, "pos": rpos, "surface": r.get("surface", ""), "dist": r.get("distance", 0)})
+            hist = hist[:6]
+            # Majority / latest style weighted toward recent runs
+            counts = {}
+            for idx, item in enumerate(hist):
+                st = item["style"]
+                counts[st] = counts.get(st, 0.0) + (1.4 if idx == 0 else (1.0 if idx == 1 else 0.7))
+            best_style = max(counts.items(), key=lambda kv: kv[1])[0]
+            styles[name] = {"style": best_style, "lastPos": rpos, "lastDate": mdate, "history": hist}
+            updated += 1
+    if updated > 0:
+        DATA_DIR.mkdir(parents=True, exist_ok=True)
+        (DATA_DIR / "horse_styles.json").write_text(
+            json.dumps(styles, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+    return updated
+
+
 def compute_initial_tips_index(
     form: str,
     rating: int,
@@ -309,48 +357,39 @@ def compute_initial_tips_index(
     hot_fav: bool = False,
 ) -> float:
     """
-    Compute a transparent 0-100 baseline Tips Index from official HKJC form & rating signals
-    (used when external newspaper tips are not merged).
+    Compute an independent 0-100 paper-form Tips Index purely from official HKJC
+    6-run form, rating momentum, weight, and age — strictly decoupled from winOdds
+    so Layer-1 static divergence (tipsRank vs oddsRank) stays genuinely independent.
     """
-    score = 52.0
-    # 1. Recent 6 runs form trend (most recent run weighted highest)
+    score = 54.0
+    # 1. Recent 6 runs form trend (HKJC 6次近績 is left->right chronological; rightmost is latest)
     runs = [int(x) for x in re.findall(r"\d+", form or "") if 1 <= int(x) <= 14]
     if runs:
-        # HKJC 6次近績 is chronological left->right (rightmost is most recent)
-        recent = list(reversed(runs))[:3]
-        weights = [1.0, 0.6, 0.35]
+        recent = list(reversed(runs))[:4]
+        weights = [1.15, 0.70, 0.40, 0.20]
         for pos, w in zip(recent, weights):
             if pos == 1:
-                score += 12.0 * w
+                score += 13.0 * w
             elif pos == 2:
-                score += 8.5 * w
+                score += 9.5 * w
             elif pos == 3:
-                score += 6.0 * w
+                score += 6.5 * w
             elif pos == 4:
                 score += 3.5 * w
             elif pos <= 6:
-                score += 1.0 * w
+                score += 0.8 * w
             else:
-                score -= 2.0 * w
-    # 2. Rating momentum
+                score -= 2.2 * w
+    # 2. Rating momentum (official handicapper trend)
     if rating_delta > 0:
-        score += min(6.0, rating_delta * 0.9)
+        score += min(7.0, rating_delta * 1.0)
     elif rating_delta < 0:
-        score -= min(4.0, abs(rating_delta) * 0.4)
-    # 3. Age / light-weight freshness
+        score -= min(4.5, abs(rating_delta) * 0.45)
+    # 3. Progressive age & light-weight signal
     if age and age <= 4:
         score += 3.5
     if weight and weight <= 120:
         score += 2.0
-    # 4. Blend gently with live market consensus if odds are open (so tipsIndex stays well-calibrated)
-    if win_odds and win_odds > 1.0 and all_win_odds:
-        valid = [o for o in all_win_odds if o and o > 1.0]
-        if valid:
-            inv_sum = sum(1.0 / o for o in valid)
-            prob = (1.0 / win_odds) / inv_sum if inv_sum else 0.0
-            score = score * 0.55 + min(98.0, 35.0 + prob * 185.0) * 0.45
-    if hot_fav:
-        score += 3.0
     return round(max(30.0, min(98.0, score)), 1)
 
 
@@ -538,6 +577,7 @@ def fetch_full_meeting(
                 odds_by_race[rno] = {"win": {}, "pla": {}, "hotFavourite": set(), "sellStatus": "ERROR"}
 
     saved_baseline = load_baseline_map(meeting_id).get("odds", {})
+    horse_styles = load_horse_styles()
     odds_open_races = 0
     latest_update = ""
     surfaces = set()
@@ -551,17 +591,37 @@ def fetch_full_meeting(
         odata = odds_by_race.get(r["raceNo"], {})
         win_map = odata.get("win", {})
         pla_map = odata.get("pla", {})
+        scr_set = odata.get("scratched", set())
         hot_set = odata.get("hotFavourite", set())
+        pool_is_open = len(win_map) >= 4
         if win_map:
             odds_open_races += 1
         if odata.get("lastUpdateTime"):
             latest_update = odata["lastUpdateTime"]
 
         all_win = list(win_map.values())
+        active_horses = []
+        scratched_horses = []
         for h in r["horses"]:
             hno = h["no"]
             w_odds = win_map.get(hno)
             p_odds = pla_map.get(hno)
+
+            # Auto-filter late scratchings (SCR or absent from open WIN pool)
+            if (hno in scr_set) or (pool_is_open and w_odds is None):
+                h["scratched"] = True
+                h.pop("rawForm", None)
+                scratched_horses.append({"no": hno, "name": h["name"]})
+                continue
+
+            # Apply real historical running style from horse_styles.json if available
+            st_info = horse_styles.get(str(h.get("name") or "").strip())
+            if st_info and st_info.get("style"):
+                h["runStyle"] = st_info["style"]
+                h["styleSource"] = "official"
+            else:
+                h["styleSource"] = "estimated"
+
             if w_odds:
                 h["winOdds"] = w_odds
                 baseline_to_save[f"R{r['raceNo']}_H{hno}"] = w_odds
@@ -586,6 +646,11 @@ def fetch_full_meeting(
                 hot_fav=(hno in hot_set),
             )
             h.pop("rawForm", None)
+            active_horses.append(h)
+
+        r["horses"] = active_horses
+        if scratched_horses:
+            r["scratchedHorses"] = scratched_horses
 
     if ((stage == 1 or lock_baseline or not saved_baseline) and baseline_to_save):
         save_baseline_map(meeting_id, baseline_to_save, {"stage": stage or 1})
@@ -832,8 +897,8 @@ def parse_race_result(date_slash: str, venue: str, race_no: int) -> dict:
 
 
 def score_race_v421(race: dict) -> list:
-    """Exact Python mirror of v4.2.1 ST Unified Enhanced Scoring Engine for objective backtesting."""
-    horses = race.get("horses") or []
+    """Exact Python mirror of v4.2.2 ST Unified Enhanced Scoring Engine for objective backtesting."""
+    horses = [h for h in (race.get("horses") or []) if not h.get("scratched")]
     if not horses:
         return []
     max_tips = max([float(h.get("tipsIndex") or 0) for h in horses] + [1.0])
@@ -900,7 +965,9 @@ def score_race_v421(race: dict) -> list:
         if div_bonus >= 4:
             anti_aff += 6.0
         if drop_pct is not None and drop_pct >= 15:
-            anti_aff += 7.0
+            anti_aff += 9.0
+        if drop_pct is not None and drop_pct <= -20:
+            anti_aff -= 12.0  # Do not waste Six Up anti-upset pick on cold drifters
 
         scored.append(
             {
@@ -921,7 +988,7 @@ def rebuild_backtest_summary() -> dict:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     meetings = []
     for p in sorted(DATA_DIR.glob("*.json")):
-        if p.name in ("latest.json", "backtest_summary.json") or p.name.startswith("baseline_"):
+        if p.name in ("latest.json", "backtest_summary.json", "horse_styles.json") or p.name.startswith("baseline_"):
             continue
         try:
             obj = json.loads(p.read_text(encoding="utf-8"))
@@ -945,6 +1012,9 @@ def rebuild_backtest_summary() -> dict:
         "smartDrop20Wins": 0,
         "smartDrop20Places": 0,
         "smartDrop20WinReturn": 0.0,
+        "drifter20Count": 0,
+        "drifter20Wins": 0,
+        "drifter20Places": 0,
         "surfaceStyle": {
             "草地": {"前領/前置": 0, "居中": 0, "後上": 0},
             "泥地": {"前領/前置": 0, "居中": 0, "後上": 0},
@@ -970,7 +1040,7 @@ def rebuild_backtest_summary() -> dict:
             top1 = scored[0]
             top2 = scored[1] if len(scored) > 1 else None
             gap = round(top1["totalScore"] - (top2["totalScore"] if top2 else 0), 1)
-            close_n = sum(1 for h in scored if (top1["totalScore"] - h["totalScore"]) <= 8.0)
+            close_n = sum(1 for h in scored if (top1["totalScore"] - h["totalScore"]) <= 12.0)
             is_c5 = int(r.get("raceClass") or 4) == 5 or "五" in str(r.get("classLabel") or "")
             is_2000 = int(r.get("distance") or 1200) >= 2000
 
@@ -989,15 +1059,22 @@ def rebuild_backtest_summary() -> dict:
                 elif dr >= 9:
                     totals["drawZones"]["外檔(9-14)"] += 1
 
-            # Smart money >= 20% drop stats
+            # Smart money >= 20% drop & <= -20% drifter stats
             for h in scored:
-                if h.get("dropPct") is not None and h["dropPct"] >= 20.0 and h.get("finishPos") is not None:
-                    totals["smartDrop20Count"] += 1
-                    if h["finishPos"] == 1:
-                        totals["smartDrop20Wins"] += 1
-                        totals["smartDrop20WinReturn"] += float(h.get("officialWinDiv") or (float(h.get("winOdds") or 0) * 10.0))
-                    if h["finishPos"] <= 3:
-                        totals["smartDrop20Places"] += 1
+                if h.get("dropPct") is not None and h.get("finishPos") is not None:
+                    if h["dropPct"] >= 20.0:
+                        totals["smartDrop20Count"] += 1
+                        if h["finishPos"] == 1:
+                            totals["smartDrop20Wins"] += 1
+                            totals["smartDrop20WinReturn"] += float(h.get("officialWinDiv") or (float(h.get("winOdds") or 0) * 10.0))
+                        if h["finishPos"] <= 3:
+                            totals["smartDrop20Places"] += 1
+                    elif h["dropPct"] <= -20.0:
+                        totals["drifter20Count"] += 1
+                        if h["finishPos"] == 1:
+                            totals["drifter20Wins"] += 1
+                        if h["finishPos"] <= 3:
+                            totals["drifter20Places"] += 1
 
             # Non-Class-5 Top-1 accuracy & ROI ($10 flat stake)
             if not is_c5 and top1.get("finishPos") is not None:
@@ -1021,7 +1098,12 @@ def rebuild_backtest_summary() -> dict:
                     totals["top1PlaceReturn"] += pdiv
 
             conv = round(gap * 2.1 + top1["totalScore"] * 0.45 + (6.0 if top1["tipsRank"] == 1 else 0.0) - close_n * 2.5, 1)
-            chaos = round((18.0 - min(18.0, gap)) * 1.6 + close_n * 4.0, 1)
+            # v4.2.2 non-saturating chaosScore (captures open high-odds favourites & low top1 score)
+            has_mover = any((h.get("dropPct") is not None and h["dropPct"] >= 20.0) for h in scored[:6])
+            fav_odds_term = min(28.0, float(top1.get("winOdds") or 5.0) * 3.0)
+            low_top1_term = max(0.0, 76.0 - top1["totalScore"]) * 1.1
+            gap_term = max(0.0, 35.0 - min(35.0, gap)) * 0.7
+            chaos = round(fav_odds_term + low_top1_term + gap_term + close_n * 3.0 + (5.0 if has_mover else 0.0), 1)
             evaluated_races.append(
                 {
                     "raceNo": r["raceNo"],
@@ -1045,7 +1127,7 @@ def rebuild_backtest_summary() -> dict:
             p1 = x["scored"][0]
             picks = [p1]
             if x["raceNo"] in dbl_nos and len(x["scored"]) > 1:
-                backup = sorted(x["scored"][1:5], key=lambda h: -h["antiUpsetAffinity"])[0]
+                backup = sorted(x["scored"][1:7], key=lambda h: -h["antiUpsetAffinity"])[0]
                 picks.append(backup)
             if any((pk.get("finishPos") or 99) <= 2 for pk in picks):
                 six_hits += 1
@@ -1073,7 +1155,7 @@ def rebuild_backtest_summary() -> dict:
 
     summary = {
         "generatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "version": "v4.2.1",
+        "version": "v4.2.2",
         "disciplineReady": totals["completedMeetings"] >= 3,
         "totals": {
             **totals,
@@ -1090,10 +1172,9 @@ def rebuild_backtest_summary() -> dict:
         json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    # Also emit a human-readable Markdown report directly viewable on GitHub/iPad!
     t = summary["totals"]
     md_lines = [
-        "# 香港賽馬 AI 統一分析器 v4.2.1 · 自動累計回測覆盤報告",
+        "# 香港賽馬 AI 統一分析器 v4.2.2 · 自動累計回測覆盤報告",
         "",
         f"- 更新時間：`{summary['generatedAt']}`",
         f"- 3 個賽日樣本紀律進度：**{t['completedMeetings']} / 3 賽日（共 {t['totalRaces']} 場）**"
@@ -1103,6 +1184,7 @@ def rebuild_backtest_summary() -> dict:
         f"- 獨贏命中：**{t['top1Wins']} / {t['nonClass5Races']}（{t['top1WinRate']}%）**｜獨贏 ROI：**{t['top1WinROI']:+.1f}%**",
         f"- 位置命中：**{t['top1Places']} / {t['nonClass5Races']}（{t['top1PlaceRate']}%）**｜位置 ROI：**{t['top1PlaceROI']:+.1f}%**",
         f"- 隔夜落飛 ≥ 20% 馬匹：**{t['smartDrop20Wins']} 勝 / {t['smartDrop20Places']} 入位（共 {t['smartDrop20Count']} 匹）**｜獨贏 ROI：**{t['smartDrop20WinROI']:+.1f}%**",
+        f"- 隔夜回飛 ≤ -20% 馬匹（地雷追蹤）：**{t['drifter20Wins']} 勝 / {t['drifter20Places']} 入位（共 {t['drifter20Count']} 匹）**",
         "",
         "## 二、場地與檔位偏差客觀統計（按官方頭馬實際沿途走位）",
         f"- **草地頭馬跑法**：前領/前置 `{t['surfaceStyle']['草地']['前領/前置']}`｜居中 `{t['surfaceStyle']['草地']['居中']}`｜後上 `{t['surfaceStyle']['草地']['後上']}`",
@@ -1239,6 +1321,7 @@ def fetch_meeting_results(date_opt: str = None, venue_opt: str = None) -> tuple:
         except Exception:
             pass
 
+    update_horse_styles(meeting)
     summary = rebuild_backtest_summary()
     return meeting, summary
 
@@ -1254,16 +1337,19 @@ class AnalyzerHTTPHandler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
-    def _send_html(self, path: Path):
+    def _send_file(self, path: Path, content_type: str):
         if not path.exists():
             self.send_error(404, f"找不到檔案: {path.name}")
             return
         body = path.read_bytes()
         self.send_response(200)
-        self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def _send_html(self, path: Path):
+        self._send_file(path, "text/html; charset=utf-8")
 
     def do_OPTIONS(self):
         self.send_response(204)
@@ -1277,7 +1363,19 @@ class AnalyzerHTTPHandler(BaseHTTPRequestHandler):
         qs = urllib.parse.parse_qs(parsed.query)
 
         if parsed.path in ("/", "/index.html", "/hkjc_ai_analyzer_v4_2_1.html"):
-            return self._send_html(HTML_FILE)
+            target = BASE_DIR / "index.html" if (BASE_DIR / "index.html").exists() else HTML_FILE
+            return self._send_html(target)
+
+        static_map = {
+            "/manifest.json": ("manifest.json", "application/manifest+json; charset=utf-8"),
+            "/sw.js": ("sw.js", "application/javascript; charset=utf-8"),
+            "/apple-touch-icon.png": ("apple-touch-icon.png", "image/png"),
+            "/icon-192.png": ("icon-192.png", "image/png"),
+            "/icon-512.png": ("icon-512.png", "image/png"),
+        }
+        if parsed.path in static_map:
+            fname, ctype = static_map[parsed.path]
+            return self._send_file(BASE_DIR / fname, ctype)
 
         if parsed.path == "/api/health":
             return self._send_json(

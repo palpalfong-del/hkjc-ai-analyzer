@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>香港賽馬 AI 統一分析器 v4.2.1 · ST 統一強化版 × 聰明錢落飛追蹤</title>
-  <meta name="description" content="香港賽馬 AI 量化分析系統 v4.2.1：ST 統一強化版評分引擎、三層聰明錢落飛追蹤、過關智能風控濾網及驗證版 $40 六環彩配置工具。" />
+  <title>香港賽馬 AI 統一分析器 v4.2.2 · ST 統一強化版 × 聰明錢落飛追蹤</title>
+  <meta name="description" content="香港賽馬 AI 量化分析系統 v4.2.2：ST 統一強化版評分引擎、三層聰明錢落飛追蹤、過關智能風控濾網及驗證版 $40 六環彩配置工具。" />
   <!-- PWA & iOS Home Screen App Icon -->
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#065f46" />
@@ -690,7 +690,7 @@
         <div>
           <h1>
             香港賽馬 AI 統一分析器
-            <span class="ver-tag">v4.2.1 · ST 統一強化版</span>
+            <span class="ver-tag">v4.2.2 · ST 統一強化版</span>
           </h1>
           <div class="brand-sub" id="meeting-subtitle">2026-12-06 沙田日賽 · 混合賽道（泥地 / 草地 C+3）</div>
         </div>
@@ -1042,14 +1042,15 @@
         // Map: `${meetingId}_R${raceNo}_H${horseNo}` -> number (snapshotted earlyOdds)
         lockedBaselines: {},
         baselineMeta: {}, // meetingId -> { time, count }
-        // Risk filter toggles (ON by default per v4.2.1 spec)
+        // Risk filter toggles (ON by default per v4.2.2 spec)
         filterClass5: true,
         filterLong2000: true,
-        // Parlay simulator settings
+        // Parlay simulator settings (v4.2.2: Safe 2x1 defaults to Place P×P based on 77.8% Top-1 place stability)
         parlay2Stake: 100,
-        parlay2Modes: ['W', 'W'],
+        parlay2Modes: ['P', 'P'],
+        parlay2DefaultMigrated: true,
         parlay3Stake: 50,
-        parlay3Modes: ['W', 'W', 'P'],
+        parlay3Modes: ['W', 'P', 'P'],
         // Six Up manual overrides: meetingId -> { doubleLegs: [raceNo, raceNo] }
         sixUpOverride: {},
         theme: 'dark'
@@ -1059,6 +1060,10 @@
         const saved = SafeStorage.get(STORAGE_KEY);
         if (saved && saved.meeting && Array.isArray(saved.meeting.races)) {
           state = Object.assign(state, saved);
+          if (!saved.parlay2DefaultMigrated) {
+            state.parlay2Modes = ['P', 'P'];
+            state.parlay2DefaultMigrated = true;
+          }
         }
         document.documentElement.setAttribute('data-theme', state.theme || 'dark');
       }
@@ -1068,7 +1073,7 @@
       }
 
       /* =====================================================================
-       * 4. ST UNIFIED ENHANCED SCORING ENGINE (v4.2.1)
+       * 4. ST UNIFIED ENHANCED SCORING ENGINE (v4.2.2)
        * ===================================================================== */
       function horseKey(meetingId, raceNo, horseNo) {
         return `${meetingId}_R${raceNo}_H${horseNo}`;
@@ -1083,7 +1088,8 @@
       function analyzeMeeting(meeting) {
         const allRadarMovers = [];
         const evaluatedRaces = meeting.races.map(race => {
-          const horses = race.horses || [];
+          // v4.2.2: Automatically ignore scratched horses (SCR)
+          const horses = (race.horses || []).filter(h => !h.scratched && String(h.winOdds).toUpperCase() !== 'SCR');
           const maxTips = Math.max(1, ...horses.map(h => Number(h.tipsIndex) || 0));
           const invSum = horses.reduce((acc, h) => acc + (h.winOdds > 0 ? 1 / h.winOdds : 0), 0) || 1;
 
@@ -1166,14 +1172,15 @@
 
             const totalScore = Math.round((baseScore + tipsBonus + divergenceBonus + weightQualityBonus + drawPenalty + earlyDropBonus + liveDropBonus) * 10) / 10;
 
-            // Anti-upset affinity score (for Six Up 2nd pick selection)
+            // Anti-upset affinity score (for Six Up 2nd pick selection; penalizes cold drifters <= -20%)
             const antiUpsetReasons = [];
             let antiUpsetAffinity = totalScore;
             if (wt <= 120) { antiUpsetAffinity += 5; antiUpsetReasons.push('輕磅實力'); }
             if (isOuterCloser) { antiUpsetAffinity += 5; antiUpsetReasons.push('外檔後上'); }
             if (divergenceBonus >= 4) { antiUpsetAffinity += 6; antiUpsetReasons.push('賠率背馳'); }
-            if (dropPct != null && dropPct >= 15) { antiUpsetAffinity += 7; antiUpsetReasons.push(`落飛-${dropPct.toFixed(0)}%`); }
-            if (isLiveDrop) { antiUpsetAffinity += 8; antiUpsetReasons.push('臨場重飛'); }
+            if (dropPct != null && dropPct >= 15) { antiUpsetAffinity += 9; antiUpsetReasons.push(`落飛-${dropPct.toFixed(0)}%`); }
+            if (isLiveDrop) { antiUpsetAffinity += 10; antiUpsetReasons.push('臨場重飛'); }
+            if (dropPct != null && dropPct <= -20) { antiUpsetAffinity -= 12; }
 
             const tags = [];
             if (tipsRank === 1) tags.push({ text: '👑 貼士#1保留', cls: 'b-green' });
@@ -1181,8 +1188,16 @@
             if (wt <= 120) tags.push({ text: `🪶 輕磅 ${wt}磅`, cls: 'b-gold' });
             if (isYoungProgressive) tags.push({ text: '🌱 質新', cls: 'b-green' });
             if (isOuterCloser) tags.push({ text: '🌊 外檔後上·零懲罰', cls: 'b-blue' });
-            if (dropPct != null && dropPct >= 20) tags.push({ text: `📉 隔夜-${dropPct.toFixed(0)}%`, cls: 'b-red' });
-            else if (dropPct != null && dropPct >= 12) tags.push({ text: `📉 早盤-${dropPct.toFixed(0)}%`, cls: 'b-orange' });
+            if (dropPct != null && dropPct >= 20 && h.winOdds <= 15) {
+              tags.push({ text: `💎 落飛價值 -${dropPct.toFixed(0)}%`, cls: 'b-red' });
+            } else if (dropPct != null && dropPct >= 20) {
+              tags.push({ text: `📉 隔夜-${dropPct.toFixed(0)}%`, cls: 'b-red' });
+            } else if (dropPct != null && dropPct >= 12) {
+              tags.push({ text: `📉 早盤-${dropPct.toFixed(0)}%`, cls: 'b-orange' });
+            } else if (dropPct != null && dropPct <= -20) {
+              tags.push({ text: `⚠️ 明顯回飛 +${Math.abs(dropPct).toFixed(0)}%`, cls: 'b-red' });
+            }
+            if (h.styleSource === 'official') tags.push({ text: '📍 實戰走位', cls: 'b-gray' });
             if (isLiveDrop) tags.push({ text: '🔥 臨場+14', cls: 'b-orange' });
 
             const evaluated = {
@@ -1229,11 +1244,12 @@
           const top1 = scoredHorses[0];
           const top2 = scoredHorses[1];
           const scoreGap = top1 && top2 ? Math.round((top1.totalScore - top2.totalScore) * 10) / 10 : 0;
-          const closeContenders = top1 ? scoredHorses.filter(h => (top1.totalScore - h.totalScore) <= 8).length : 0;
+          const closeContenders = top1 ? scoredHorses.filter(h => (top1.totalScore - h.totalScore) <= 12).length : 0;
 
           // Risk control flags
           const isClass5 = Number(race.raceClass) === 5 || String(race.classLabel).includes('五');
           const isLong2000 = Number(race.distance) >= 2000;
+          const isOpenChaosRace = !!(top1 && (Number(top1.winOdds) >= 5.5 || top1.totalScore < 70));
           const excludedReasons = [];
           if (state.filterClass5 && isClass5) excludedReasons.push('五班避戰');
           if (state.filterLong2000 && isLong2000) excludedReasons.push('2000m+ 大長途濾網');
@@ -1243,9 +1259,12 @@
             ? Math.round((scoreGap * 2.1 + top1.totalScore * 0.45 + (top1.tipsRank === 1 ? 6 : 0) - closeContenders * 2.5) * 10) / 10
             : 0;
 
-          // Chaos score for Six Up anti-upset double banker selection
-          const hasBigSmartMover = scoredHorses.slice(0, 4).some(h => (h.dropPct != null && h.dropPct >= 20) || h.isLiveDrop);
-          const chaosScore = Math.round(((18 - Math.min(18, scoreGap)) * 1.6 + closeContenders * 4 + (hasBigSmartMover ? 6 : 0)) * 10) / 10;
+          // v4.2.2 Fixed non-saturating Chaos score for Six Up anti-upset double banker selection
+          const hasBigSmartMover = scoredHorses.slice(0, 6).some(h => (h.dropPct != null && h.dropPct >= 20) || h.isLiveDrop);
+          const favOddsTerm = top1 ? Math.min(28, Number(top1.winOdds || 5) * 3.0) : 15;
+          const lowTop1Term = top1 ? Math.max(0, 76 - top1.totalScore) * 1.1 : 10;
+          const gapTerm = Math.max(0, 35 - Math.min(35, scoreGap)) * 0.7;
+          const chaosScore = Math.round((favOddsTerm + lowTop1Term + gapTerm + closeContenders * 3.0 + (hasBigSmartMover ? 5 : 0)) * 10) / 10;
 
           return {
             ...race,
@@ -1256,6 +1275,7 @@
             closeContenders,
             isClass5,
             isLong2000,
+            isOpenChaosRace,
             excludedReasons,
             parlayEligible: excludedReasons.length === 0,
             conviction,
@@ -1271,7 +1291,7 @@
         if (manualDouble && Array.isArray(manualDouble)) {
           doubleLegNos = manualDouble.filter(rn => last6.some(r => r.raceNo === rn));
         } else {
-          // Auto-select top 2 most chaotic legs among last 6 (excluding clear dominant bankers)
+          // Auto-select top 2 most chaotic legs among last 6
           const sortedByChaos = [...last6].sort((a, b) => (b.chaosScore - a.chaosScore) || (a.scoreGap - b.scoreGap));
           doubleLegNos = sortedByChaos.slice(0, 2).map(r => r.raceNo);
         }
@@ -1279,8 +1299,8 @@
         const sixUpLegs = last6.map(r => {
           const isDouble = doubleLegNos.includes(r.raceNo);
           const primary = r.horses[0];
-          // Choose anti-upset 2nd pick from ranks 2..4 prioritizing light wt / outer closer / divergence / smart money
-          const candidates = r.horses.slice(1, 5);
+          // v4.2.2: Scan ranks 2..7 prioritizing Smart Money / light wt / outer closer while penalizing drifters
+          const candidates = r.horses.slice(1, 7);
           const backup = candidates.length
             ? [...candidates].sort((a, b) => b.antiUpsetAffinity - a.antiUpsetAffinity)[0]
             : null;
@@ -1568,7 +1588,9 @@
                   <span class="badge b-blue">${esc(currentRace.classLabel)} · ${currentRace.distance}m</span>
                   <span class="badge b-gray">${esc(currentRace.surface)} (${esc(currentRace.course || '-')})</span>
                   ${currentRace.excludedReasons.map(r => `<span class="badge b-red">🚫 ${esc(r)}</span>`).join('')}
+                  ${currentRace.isOpenChaosRace ? '<span class="badge b-orange">⚠️ 混戰大熱偏冷·宜防爆冷</span>' : ''}
                   ${sixLeg ? `<span class="badge ${sixLeg.isDouble ? 'b-gold' : 'b-green'}">${sixLeg.isDouble ? '六環彩：防爆冷雙膽關' : '六環彩：優勢單膽關'}</span>` : ''}
+                  ${(currentRace.scratchedHorses && currentRace.scratchedHorses.length) ? `<span class="badge b-gray">已剔除退出馬：${currentRace.scratchedHorses.map(s => `#${s.no}${esc(s.name)}`).join('、')}</span>` : ''}
                 </h2>
                 <div class="muted" style="font-size:12px;margin-top:4px;">
                   ST 統一強化版算式：貼士 #1 保留 × 賠率背馳暗飛 × 輕磅質新加權 × <strong>零外檔懲罰</strong>｜點擊獨贏賠率可即場微調，按「🔥 臨場落飛」即時 +14 分並同步重算過關與六環彩。
@@ -1722,7 +1744,7 @@
           <div class="grid-2" style="margin-bottom:14px;">
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">🛡️ 穩陣 2 串 1（最高信心雙膽）</h3>
+                <h3 class="card-title">🛡️ 穩陣 2 串 1（預設位置 P×P）</h3>
                 <div style="display:flex;align-items:center;gap:6px;font-size:12px;">
                   <span>每注 $</span>
                   <input type="number" class="input tabular" style="width:76px;padding:4px 8px;" value="${state.parlay2Stake}" min="10" step="10" data-action="set-stake" data-group="2" />
@@ -2053,6 +2075,8 @@
               winOdds: winOdds > 1 ? winOdds : 10,
               placeOdds: h.placeOdds != null && Number(h.placeOdds) > 1 ? Number(h.placeOdds) : undefined,
               runStyle: String(h.runStyle ?? h.style ?? '居中'),
+              styleSource: h.styleSource || undefined,
+              scratched: !!h.scratched,
               age: Number(h.age ?? 5),
               starts: h.starts != null ? Number(h.starts) : 12,
               form: h.form != null ? String(h.form) : '-',
@@ -2067,6 +2091,7 @@
             distance: Number(r.distance ?? 1200),
             surface: String(r.surface ?? '草地'),
             course: String(r.course ?? '-'),
+            scratchedHorses: Array.isArray(r.scratchedHorses) ? r.scratchedHorses : undefined,
             horses: runners
           };
         });

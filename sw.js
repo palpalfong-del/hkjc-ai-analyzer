@@ -1,6 +1,6 @@
 // 香港賽馬 AI 統一分析器 v4.2.1 — PWA Service Worker
 // 策略：HTML 與最新賽事 JSON 採用 Network-First（有網即取最新賠率，馬場斷線時自動退回快取）
-const CACHE_NAME = 'hkjc-ai-v421-pwa-1';
+const CACHE_NAME = 'hkjc-ai-v422-pwa-1';
 const STATIC_ASSETS = [
   './',
   './index.html',
