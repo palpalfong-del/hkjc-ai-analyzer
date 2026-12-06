@@ -1886,19 +1886,116 @@
         `;
       }
 
+      let cloudBacktest = null;
+      let reviewDayTab = 'st1206';
+
+      async function fetchBacktestSummary() {
+        if (window.location.protocol === 'file:') return;
+        try {
+          const r = await fetch(`./data/backtest_summary.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!r.ok) return;
+          const data = await r.json();
+          if (data && data.totals && Array.isArray(data.meetings)) {
+            cloudBacktest = data;
+            renderAll();
+          }
+        } catch (e) {}
+      }
+
       function renderReviewTab(analysis) {
         const container = document.getElementById('tab-review');
-        const hvResults = [
-          { r: 'R1', cls: '五班 1000m', w1: '#9 馬運高 (5/2.9)', w2: '#1 佳佳友 (2/8.4)', w3: '#5 悠然常勝 (8/12)', w4: '#3 萬眾開心 (4/11)', note: '五班賽按紀律避戰', ok: 'neutral' },
-          { r: 'R2', cls: '五班 1800m', w1: '#8 競駿勇士 (4/7.3)', w2: '#9 銳一 (2/2.7)', w3: '#6 發財金戈 (6/3.4)', w4: '#3 齊歡最樂 (11/36)', note: '五班避戰（單場分析點中前三）', ok: 'neutral' },
-          { r: 'R3', cls: '四班 1200m', w1: '#2 贏完又贏 (11/33)', w2: '#11 天寶威威 (6/8.5)', w3: '#4 智勝一籌 (4/6.1)', w4: '#10 歷勝 (9/19)', note: 'HV 過關膽 #1 第7 ❌（11檔後上爆冷）', ok: 'miss' },
-          { r: 'R4', cls: '四班 2200m', w1: '#3 幸運威龍 (3/7.4)', w2: '#10 夢照發 (12/40)', w3: '#9 先到先得 (1/9.6)', w4: '#12 北極之錶 (2/7.6)', note: '2200m 大長途斷纜 → v4.2.1 起自動過濾 2000m+', ok: 'warn' },
-          { r: 'R5', cls: '四班 1200m', w1: '#1 當家精彩 (10/8.1)', w2: '#3 創寶駒 (4/2.7)', w3: '#2 安康萬里 (7/14)', w4: '#12 焦點 (9/13)', note: '正膽 #3 亞軍 ✅｜ST 冷腳 #12 第4', ok: 'hit' },
-          { r: 'R6', cls: '四班 1200m', w1: '#7 莊家班 (6/3.1)', w2: '#1 風火猴王 (5/17)', w3: '#8 大千赤風 (12/6.5)', w4: '#10 擅搏 (7/8.5)', note: '雙模型鐵膽 #7 順利勝出 ✅', ok: 'hit' },
-          { r: 'R7', cls: '三班 1000m', w1: '#10 紅逸舍 (9/6.4)', w2: '#9 飛馬座 (11/6.9)', w3: '#4 領航君子 (5/16)', w4: '#11 馬大愛 (8/51)', note: 'ST 防爆冷腳 #10 (9檔輕磅後上) 6.4倍勝出 ✅｜HV 迷信1檔 #12 第7 ❌', ok: 'hit' },
-          { r: 'R8', cls: '三班 1200m', w1: '#1 神鵬 (6/6.2)', w2: '#3 精彩駿將 (2/6.9)', w3: '#9 香港心 (8/9.2)', w4: '#12 新力 (9/16)', note: 'HV #2 第10 ❌｜ST #11 第12 ❌', ok: 'miss' },
-          { r: 'R9', cls: '三班 1800m', w1: '#4 盈好威楓 (7/2.9)', w2: '#8 金錢遊戲 (8/3.5)', w3: '#1 好實力 (10/8.4)', w4: '#2 中國心 (6/12)', note: '雙模型鐵膽 #4 順利勝出 ✅（前三皆中、外檔）', ok: 'hit' }
+
+        const st1206Results = [
+          { r: 'R1', cls: '五班 1200m 泥', w1: '#8 勝在當下 (7/12.0)', w2: '#10 猛將兄 (9/19.0)', w3: '#5 大浪園田 (11/10.0)', w4: '#9 多彩多姿 (1/4.3)', note: '五班避戰｜隔夜落飛 -45% #8 勝出 (12倍)', ok: 'neutral' },
+          { r: 'R2', cls: '五班 1650m 泥', w1: '#11 東方魅影 (3/2.2)', w2: '#6 籐王駒 (12/51.0)', w3: '#14 上市魅力 (5/16.0)', w4: '#12 知恩圖報 (13/11.0)', note: '五班避戰｜AI #1 & 落飛 -42% #11 勝出 ✅', ok: 'neutral' },
+          { r: 'R3', cls: '四班 1200m 草', w1: '#8 烈進駒 (12/9.6)', w2: '#1 八玲瓏 (8/3.1)', w3: '#3 時尚風靡 (5/17.0)', w4: '#2 晨曦鳳凰 (6/10.0)', note: '穩陣過關膽 #1 亞軍 ✅｜AI #3 & 落飛 -20% #8 勝出 (9.6倍)', ok: 'hit' },
+          { r: 'R4', cls: '四班 1200m 泥', w1: '#11 嘉應光彩 (6/9.6)', w2: '#6 星系之錶 (12/8.4)', w3: '#4 飛來閃耀 (5/4.5)', w4: '#1 穿甲戰鷹 (4/4.8)', note: '穩陣過關膽 #4 季軍 ✅（位置派 $22.5）｜背馳 #11 後上勝出', ok: 'hit' },
+          { r: 'R5', cls: '四班 1400m 草', w1: '#7 新力好 (3/8.8)', w2: '#1 美麗大獎 (13/4.6)', w3: '#10 你知我寶 (2/3.7)', w4: '#9 好運年 (14/5.9)', note: 'AI 前三包辦三甲 ✅（#7 落飛 -37% 勝出、#1 亞、#10 季）', ok: 'hit' },
+          { r: 'R6', cls: '三班 1000m 草', w1: '#10 青驄踏浪 (7/9.8)', w2: '#1 展高昇 (14/3.2)', w3: '#4 好評如潮 (6/16.0)', w4: '#6 火尖槍 (9/33.0)', note: '六環彩單膽 #1 跑獲亞軍順利過關 ✅', ok: 'hit' },
+          { r: 'R7', cls: '四班 1650m 泥', w1: '#7 超加加 (6/12.0)', w2: '#2 量子力奇 (2/4.0)', w3: '#4 精明選擇 (3/7.9)', w4: '#12 加州星馳 (1/9.7)', note: '六環彩單膽 #2 跑獲亞軍 ✅｜AI #2 #4 跑第3（v4.2.2 已修 SCR）', ok: 'hit' },
+          { r: 'R8', cls: '四班 1400m 草', w1: '#3 手機錶能 (5/6.0)', w2: '#1 八仟好運 (13/4.5)', w3: '#14 高明豐勝 (2/23.0)', w4: '#6 機不可失 (6/10.0)', note: '六環彩單膽 #3 (落飛 -33%) 6倍勝出 ✅｜冷腳 #14 第3', ok: 'hit' },
+          { r: 'R9', cls: '二班 1200m 泥', w1: '#5 致力之城 (8/1.7)', w2: '#2 興馳千里 (10/5.4)', w3: '#1 維港智能 (3/18.0)', w4: '#10 華麗再勝 (6/22.0)', note: '六環彩鐵膽 #5 (1-1-1 一放到底) 輕鬆勝出 ✅', ok: 'hit' },
+          { r: 'R10', cls: '三班 1650m 泥', w1: '#1 滿心星 (6/9.3)', w2: '#12 哪吒 (5/15.0)', w3: '#11 暴風之子 (3/22.0)', w4: '#3 安泰 (14/37.0)', note: '混戰場（大熱 5.6倍）#5 第8 ❌｜落飛 -21% #1 勝出（v4.2.2 鎖雙膽）', ok: 'miss' },
+          { r: 'R11', cls: '三班 1400m 草', w1: '#5 同心同樂 (8/6.7)', w2: '#3 星月飛雲 (1/15.0)', w3: '#9 傑出雷霆 (6/10.0)', w4: '#7 大眾福星 (12/9.1)', note: '混戰場（大熱 6.6倍）#12 第9 ❌（v4.2.2 自動鎖定防爆冷雙膽）', ok: 'miss' }
         ];
+
+        const hvResults = [
+          { r: 'R1', cls: '五班 1000m 草', w1: '#9 馬運高 (5/2.9)', w2: '#1 佳佳友 (2/8.4)', w3: '#5 悠然常勝 (8/12)', w4: '#3 萬眾開心 (4/11)', note: '五班賽按紀律避戰', ok: 'neutral' },
+          { r: 'R2', cls: '五班 1800m 草', w1: '#8 競駿勇士 (4/7.3)', w2: '#9 銳一 (2/2.7)', w3: '#6 發財金戈 (6/3.4)', w4: '#3 齊歡最樂 (11/36)', note: '五班避戰（單場分析點中前三）', ok: 'neutral' },
+          { r: 'R3', cls: '四班 1200m 草', w1: '#2 贏完又贏 (11/33)', w2: '#11 天寶威威 (6/8.5)', w3: '#4 智勝一籌 (4/6.1)', w4: '#10 歷勝 (9/19)', note: 'HV 過關膽 #1 第7 ❌（11檔後上爆冷）', ok: 'miss' },
+          { r: 'R4', cls: '四班 2200m 草', w1: '#3 幸運威龍 (3/7.4)', w2: '#10 夢照發 (12/40)', w3: '#9 先到先得 (1/9.6)', w4: '#12 北極之錶 (2/7.6)', note: '2200m 大長途斷纜 → v4.2.1 起自動過濾 2000m+', ok: 'warn' },
+          { r: 'R5', cls: '四班 1200m 草', w1: '#1 當家精彩 (10/8.1)', w2: '#3 創寶駒 (4/2.7)', w3: '#2 安康萬里 (7/14)', w4: '#12 焦點 (9/13)', note: '正膽 #3 亞軍 ✅｜ST 冷腳 #12 第4', ok: 'hit' },
+          { r: 'R6', cls: '四班 1200m 草', w1: '#7 莊家班 (6/3.1)', w2: '#1 風火猴王 (5/17)', w3: '#8 大千赤風 (12/6.5)', w4: '#10 擅搏 (7/8.5)', note: '雙模型鐵膽 #7 順利勝出 ✅', ok: 'hit' },
+          { r: 'R7', cls: '三班 1000m 草', w1: '#10 紅逸舍 (9/6.4)', w2: '#9 飛馬座 (11/6.9)', w3: '#4 領航君子 (5/16)', w4: '#11 馬大愛 (8/51)', note: 'ST 防爆冷腳 #10 (9檔輕磅後上) 6.4倍勝出 ✅｜HV 迷信1檔 #12 第7 ❌', ok: 'hit' },
+          { r: 'R8', cls: '三班 1200m 草', w1: '#1 神鵬 (6/6.2)', w2: '#3 精彩駿將 (2/6.9)', w3: '#9 香港心 (8/9.2)', w4: '#12 新力 (9/16)', note: 'HV #2 第10 ❌｜ST #11 第12 ❌', ok: 'miss' },
+          { r: 'R9', cls: '三班 1800m 草', w1: '#4 盈好威楓 (7/2.9)', w2: '#8 金錢遊戲 (8/3.5)', w3: '#1 好實力 (10/8.4)', w4: '#2 中國心 (6/12)', note: '雙模型鐵膽 #4 順利勝出 ✅（前三皆中、外檔）', ok: 'hit' }
+        ];
+
+        // Compute discipline progress dynamically from cloudBacktest (if available) or built-in 2/3 state
+        const cbTotals = cloudBacktest && cloudBacktest.totals ? cloudBacktest.totals : null;
+        const doneDays = cbTotals ? Math.max(2, cbTotals.completedMeetings) : 2;
+        const doneRaces = cbTotals ? Math.max(20, cbTotals.totalRaces) : 20;
+        const pctProg = Math.min(100, Math.round((doneDays / 3) * 100));
+        const readyForV43 = doneDays >= 3;
+
+        const liveBacktestHtml = cbTotals ? `
+          <div class="card" style="margin-bottom:14px;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">📡 雲端自動累計回測儀表板（即時同步 data/backtest_summary.json）</h3>
+                <div class="dim" style="font-size:12px;">最後更新：${esc(cloudBacktest.generatedAt)} · 每次完場自動由 GitHub Actions 核對官方派彩與沿途走位</div>
+              </div>
+              <span class="badge ${readyForV43 ? 'b-green' : 'b-blue'}">${esc(cloudBacktest.version || 'v4.2.2')} 自動統計</span>
+            </div>
+            <div class="kpi-strip">
+              <div class="kpi-box">
+                <div class="kpi-label">非五班正選位置率 / ROI</div>
+                <div class="kpi-value tabular" style="color:var(--primary);">${cbTotals.top1PlaceRate}% <span style="font-size:12px;">(${cbTotals.top1PlaceROI >= 0 ? '+' : ''}${cbTotals.top1PlaceROI}%)</span></div>
+                <div class="dim" style="font-size:11px;">${cbTotals.top1Places} / ${cbTotals.nonClass5Races} 場入前3</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">隔夜落飛 ≥ 20% 獨贏 ROI</div>
+                <div class="kpi-value tabular" style="color:var(--gold);">${cbTotals.smartDrop20WinROI >= 0 ? '+' : ''}${cbTotals.smartDrop20WinROI}%</div>
+                <div class="dim" style="font-size:11px;">${cbTotals.smartDrop20Wins} 勝 / ${cbTotals.smartDrop20Places} 位（共 ${cbTotals.smartDrop20Count} 匹）</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">隔夜回飛 ≤ -20% 地雷統計</div>
+                <div class="kpi-value tabular" style="color:var(--danger);">${cbTotals.drifter20Wins ?? 0} 勝 / ${cbTotals.drifter20Count ?? 0} 匹</div>
+                <div class="dim" style="font-size:11px;">僅 ${cbTotals.drifter20Places ?? 0} 匹入位（極低勝率警示）</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label">泥地 vs 草地頭馬走位</div>
+                <div class="kpi-value tabular" style="font-size:14px;">泥前領 ${cbTotals.surfaceStyle?.['泥地']?.['前領/前置'] ?? 0}｜後上 ${cbTotals.surfaceStyle?.['泥地']?.['後上'] ?? 0}</div>
+                <div class="dim" style="font-size:11px;">草前領 ${cbTotals.surfaceStyle?.['草地']?.['前領/前置'] ?? 0}｜中 ${cbTotals.surfaceStyle?.['草地']?.['居中'] ?? 0}｜後 ${cbTotals.surfaceStyle?.['草地']?.['後上'] ?? 0}</div>
+              </div>
+            </div>
+            ${cloudBacktest.meetings && cloudBacktest.meetings.length ? `
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>賽日</th><th>場地</th><th>場數 (非五班)</th><th>Top-1 獨贏/位置</th><th>獨贏 ROI</th><th>位置 ROI</th><th>穩陣 2 串 1</th><th>$40 六環彩</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${cloudBacktest.meetings.map(mr => `
+                      <tr>
+                        <td class="tabular" style="font-weight:700;">${esc(mr.date)}</td>
+                        <td>${esc(mr.venue)}</td>
+                        <td class="tabular">${mr.totalRaces} (${mr.nonClass5Races})</td>
+                        <td class="tabular">${mr.top1Wins}勝 / ${mr.top1Places}位</td>
+                        <td class="tabular" style="color:${mr.winROI >= 0 ? 'var(--primary)' : 'var(--text-muted)'};font-weight:700;">${mr.winROI >= 0 ? '+' : ''}${mr.winROI}%</td>
+                        <td class="tabular" style="color:${mr.placeROI >= 0 ? 'var(--primary)' : 'var(--text-muted)'};font-weight:700;">${mr.placeROI >= 0 ? '+' : ''}${mr.placeROI}%</td>
+                        <td>${esc(mr.parlay2Summary)}</td>
+                        <td class="tabular" style="font-weight:700;color:var(--gold);">${esc(mr.sixUpHits)} 關</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>` : ''}
+          </div>` : '';
+
+        const activeRows = reviewDayTab === 'st1206' ? st1206Results : hvResults;
 
         container.innerHTML = `
           <!-- 3-Day Discipline Tracker -->
@@ -1906,61 +2003,63 @@
             <div class="card-header">
               <div>
                 <h2 class="card-title">🧭 3 個賽日樣本微調紀律追蹤</h2>
-                <div class="muted" style="font-size:12px;margin-top:2px;">嚴格以現行 ST 統一強化版執行評分，不作臨場隨意改公式；待累積滿連續 3 個賽日（約 30 場）再決定是否微調泥地前領或 C+3 檔位權重。</div>
+                <div class="muted" style="font-size:12px;margin-top:2px;">嚴格以現行 ST 統一強化版執行評分，不作臨場隨意改公式；待累積滿連續 3 個賽日（約 30 場）再正式微調泥地前領／回飛扣分權重。</div>
               </div>
-              <span class="badge b-gold tabular">進度：1 / 3 賽日（9 / 30 場）</span>
+              <span class="badge ${readyForV43 ? 'b-green' : 'b-gold'} tabular">進度：${doneDays} / 3 賽日（${doneRaces} / 30 場）${readyForV43 ? ' ✅ 已達標' : ''}</span>
             </div>
             <div class="prog-track" style="margin-bottom:12px;">
-              <div class="prog-fill" style="width:33%;"></div>
+              <div class="prog-fill" style="width:${pctProg}%;"></div>
             </div>
             <div class="grid-3">
               <div class="kpi-box">
                 <div class="kpi-label">賽日 1 · 2026-12-02 跑馬地 (草地 A)</div>
                 <div style="font-weight:700;margin-top:4px;color:var(--primary);">✅ 已完成實戰覆盤 (9 場)</div>
-                <div class="dim" style="font-size:12px;margin-top:2px;">確認廢除內檔偏重舊模型，確立 ST 統一版 + 2000m+ 風控</div>
+                <div class="dim" style="font-size:12px;margin-top:2px;">廢除內檔偏重舊模型，確立 ST 統一版 + 2000m+ 長途風控</div>
+              </div>
+              <div class="kpi-box" style="border-color:rgba(16,185,129,0.45);">
+                <div class="kpi-label">賽日 2 · 2026-12-06 沙田 (泥地 / 草地 C+3)</div>
+                <div style="font-weight:700;margin-top:4px;color:var(--primary);">✅ 已完成實戰覆盤 (11 場)</div>
+                <div class="dim" style="font-size:12px;margin-top:2px;">Top-1 位置 7/9 (+25.6% ROI)｜落飛 ≥20% 5勝/15匹 (+158% ROI)｜回飛 ≤-20% 0/50 勝</div>
               </div>
               <div class="kpi-box" style="border-color:rgba(234,179,8,0.45);">
-                <div class="kpi-label">賽日 2 · 2026-12-06 沙田 (泥地 / 草地 C+3)</div>
-                <div style="font-weight:700;margin-top:4px;color:var(--gold);">⏳ 實戰部署中 (10 場)</div>
-                <div class="dim" style="font-size:12px;margin-top:2px;">重點觀察：泥地前領表現、C+3 窄彎內外檔偏差及隔夜落飛命中率</div>
-              </div>
-              <div class="kpi-box">
-                <div class="kpi-label">賽日 3 · 下個賽日（待開跑）</div>
-                <div style="font-weight:700;margin-top:4px;color:var(--text-muted);">📋 樣本收官 (約 10 場)</div>
-                <div class="dim" style="font-size:12px;margin-top:2px;">達標 ~30 場後啟動 v4.3 系統性參數回測與微調</div>
+                <div class="kpi-label">賽日 3 · 2026-12-09 跑馬地夜賽 (HV)</div>
+                <div style="font-weight:700;margin-top:4px;color:${readyForV43 ? 'var(--primary)' : 'var(--gold)'};">${readyForV43 ? '✅ 已完成樣本收官！' : '⏳ 樣本收官戰（待開跑 · 約 9 場）'}</div>
+                <div class="dim" style="font-size:12px;margin-top:2px;">跑完即滿 3 賽日（~29 場），啟動 v4.3 系統性參數回測與定案</div>
               </div>
             </div>
           </div>
 
-          <!-- A/B Comparison -->
+          ${liveBacktestHtml}
+
+          <!-- Dec 6 Key Findings vs Dec 2 A/B Summary -->
           <div class="grid-2" style="margin-bottom:14px;">
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">🏆 12/2 跑馬地 A/B 實戰對決：ST 完勝淘汰 HV 舊模型</h3>
-                <button class="btn btn-sm" data-action="load-hv-review">🔍 載入 12/2 實戰數據驗證</button>
+                <h3 class="card-title">🔥 12/6 沙田實戰 4 大核心發現（v4.2.2 升級依據）</h3>
               </div>
               <div class="kpi-strip" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px;">
                 <div class="kpi-box">
-                  <div class="kpi-label">單場入 Q / 位置率</div>
-                  <div class="kpi-value tabular" style="color:var(--primary);">50.0% <span class="dim" style="font-size:12px;font-weight:500;">vs HV 42.9%</span></div>
-                  <div class="dim" style="font-size:11px;">ST 連同冷腳 4/6 場入 Q、3 場勝出</div>
+                  <div class="kpi-label">非五班正選位置率 / ROI</div>
+                  <div class="kpi-value tabular" style="color:var(--primary);">77.8% <span class="dim" style="font-size:12px;font-weight:600;">+25.6% ROI</span></div>
+                  <div class="dim" style="font-size:11px;">總分 ≥72 分之 7 場 100% 全入前3</div>
                 </div>
                 <div class="kpi-box">
-                  <div class="kpi-label">升級版 $40 六環彩</div>
-                  <div class="kpi-value tabular" style="color:var(--primary);">4 / 6 關 <span class="dim" style="font-size:12px;font-weight:500;">vs HV 3/6</span></div>
-                  <div class="dim" style="font-size:11px;">冷腳命中 R7 #10 紅逸舍 (6.4倍勝出)</div>
+                  <div class="kpi-label">隔夜落飛 ≥20% 獨贏 ROI</div>
+                  <div class="kpi-value tabular" style="color:var(--gold);">+158.0% <span class="dim" style="font-size:12px;font-weight:600;">5勝/15匹</span></div>
+                  <div class="dim" style="font-size:11px;">反觀回飛 ≤-20% 50 匹 0 勝 (0%)</div>
                 </div>
               </div>
-              <div style="font-size:13px;display:flex;flex-direction:column;gap:8px;">
-                <div>• <strong>破除「內檔迷信」</strong>：HV 舊模型迷信 1 檔 #12 勝萬金（乏力第 7），ST 零外檔懲罰成功鎖定 9 檔輕磅後上 #10 紅逸舍（6.4 倍勝出）。</div>
-                <div>• <strong>外檔後上韌性</strong>：R3 (11檔 33倍)、R4 (12檔 40倍亞軍)、R5 (10檔頭馬) 及 R9 前三 (7/8/10檔) 皆由中、外檔後上主導。</div>
-                <div>• <strong>長途濾網實證</strong>：ST 原本 3 串 1 兩匹頭馬皆勝出（R6 #7、R9 #4），僅斷纜於 R4 2200m；套用 v4.2.1 2000m+ 濾網後，穩陣 2 串 1 達 <strong>2/2 全中</strong>。</div>
+              <div style="font-size:13px;display:flex;flex-direction:column;gap:7px;">
+                <div>• <strong>穩陣 2 串 1 位置全中</strong>：R4 #4 飛來閃耀 (第3·$22.5) × R3 #1 八玲瓏 (第2·$12.5) = <strong>2.81 倍 (+181%)</strong>，v4.2.2 起預設為位置 P×P。</div>
+                <div>• <strong>六環彩 4 單膽全中</strong>：修復混戰度飽和 Bug 後，R6–R9 單膽 4/4 全入 Q，並精準鎖定 R10 (5.6倍) 與 R11 (6.6倍) 作防爆冷雙膽。</div>
+                <div>• <strong>泥地前領偏向</strong>：6 場泥地頭馬中有 4 場為前領／前置（如 R9 #5 致力之城 1-1-1），已建馬匹真實跑法記憶庫並留待 12/9 滿 3 賽日評估加權。</div>
               </div>
             </div>
 
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">📈 雙模型核心指標視覺對照</h3>
+                <h3 class="card-title">🏆 12/2 跑馬地 A/B 實戰對決：ST 完勝淘汰 HV 舊模型</h3>
+                <button class="btn btn-sm" data-action="load-hv-review">🔍 載入 12/2 驗證</button>
               </div>
               ${[
                 { label: '單場正選獨贏命中率', st: 33.3, hv: 28.6, stTxt: '33.3% (2/6)', hvTxt: '28.6% (2/7)' },
@@ -1968,7 +2067,7 @@
                 { label: '3 串 1 過關單關命中', st: 66.7, hv: 0, stTxt: '66.7% (2/3 皆勝出)', hvTxt: '0.0% (0/3 全炒)' },
                 { label: '$40 六環彩過關數', st: 66.7, hv: 50.0, stTxt: '4 / 6 關 (冷腳中 1/2)', hvTxt: '3 / 6 關 (冷腳 0/2)' }
               ].map(m => `
-                <div style="margin-bottom:12px;">
+                <div style="margin-bottom:11px;">
                   <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
                     <span style="font-weight:600;">${m.label}</span>
                     <span class="tabular" style="color:var(--primary);font-weight:700;">ST ${m.stTxt}</span>
@@ -1987,26 +2086,30 @@
             </div>
           </div>
 
-          <!-- Full 9-Race Official Results Table -->
+          <!-- Switchable Official Results Table (Dec 6 Sha Tin / Dec 2 Happy Valley) -->
           <div class="card">
             <div class="card-header">
-              <h3 class="card-title">🏁 2026-12-02 跑馬地夜賽 · 全晚 9 場官方賽果與雙模型對照</h3>
+              <h3 class="card-title">🏁 ${reviewDayTab === 'st1206' ? '2026-12-06 沙田日賽 · 全日 11 場官方賽果與覆盤對照' : '2026-12-02 跑馬地夜賽 · 全晚 9 場官方賽果與雙模型對照'}</h3>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm ${reviewDayTab === 'st1206' ? 'btn-primary' : ''}" data-action="switch-review-day" data-day="st1206">📅 12/6 沙田 (11場)</button>
+                <button class="btn btn-sm ${reviewDayTab === 'hv1202' ? 'btn-primary' : ''}" data-action="switch-review-day" data-day="hv1202">📅 12/2 跑馬地 (9場)</button>
+              </div>
             </div>
             <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
                     <th style="width:54px;">場次</th>
-                    <th style="width:104px;">班次 / 途程</th>
+                    <th style="width:118px;">班次 / 途程</th>
                     <th>冠軍 (檔/獨贏)</th>
                     <th>亞軍 (檔/獨贏)</th>
                     <th>季軍 (檔/獨贏)</th>
                     <th>殿軍 (檔/獨贏)</th>
-                    <th>雙模型心水實戰表現</th>
+                    <th>AI 模型與聰明錢實戰表現</th>
                   </tr>
                 </thead>
                 <tbody>
-                  ${hvResults.map(row => `
+                  ${activeRows.map(row => `
                     <tr>
                       <td class="tabular" style="font-weight:700;">${row.r}</td>
                       <td><span class="badge b-gray">${row.cls}</span></td>
@@ -2152,6 +2255,7 @@
           persist();
           renderAll();
           updateFetchButtonLabel();
+          fetchBacktestSummary();
           if (!silent) {
             const openMsg = meeting.oddsOpenRaces > 0
               ? `${meeting.oddsOpenRaces}/${meeting.totalRaces} 場已有實時賠率`
@@ -2178,6 +2282,7 @@
               serverOnline = true;
               renderAll();
               updateFetchButtonLabel();
+              fetchBacktestSummary();
               return;
             }
           }
@@ -2186,6 +2291,7 @@
         }
         // 2. Fallback to GitHub Pages / static hosting ./data/latest.json
         await loadStaticCloudLatest(true);
+        fetchBacktestSummary();
         updateFetchButtonLabel();
       }
 
@@ -2272,6 +2378,7 @@
           state.activeTab = tabBtn.dataset.tab;
           persist();
           renderAll();
+          if (state.activeTab === 'review' && !cloudBacktest) fetchBacktestSummary();
           return;
         }
 
@@ -2283,6 +2390,12 @@
         if (action === 'live-fetch-stage1') { liveFetchFromServer(1); return; }
         if (action === 'live-fetch-stage2') { liveFetchFromServer(2); return; }
         if (action === 'load-server-latest') { loadServerLatest(); return; }
+
+        if (action === 'switch-review-day') {
+          reviewDayTab = actEl.dataset.day || 'st1206';
+          renderAll();
+          return;
+        }
 
         if (action === 'select-race' || action === 'jump-race') {
           state.activeRaceNo = Number(actEl.dataset.race);
@@ -2436,7 +2549,7 @@
           const p2 = analysis.parlayPool.slice(0, 2);
           const p3 = analysis.parlayPool.slice(0, 3);
           const lines = [
-            `【香港賽馬 AI 統一分析器 v4.2.1 · ${state.meeting.date} ${state.meeting.venue}】`,
+            `【香港賽馬 AI 統一分析器 v4.2.2 · ${state.meeting.date} ${state.meeting.venue}】`,
             `🛡️ 穩陣 2 串 1：${p2.map((r, i) => `R${r.raceNo} #${r.top1.no}${r.top1.name}(${state.parlay2Modes[i]})`).join(' × ')}`,
             `🔥 進取 3 串 1：${p3.map((r, i) => `R${r.raceNo} #${r.top1.no}${r.top1.name}(${state.parlay3Modes[i]})`).join(' × ')}`,
             `🎫 六環彩（最後 6 場）：`,
@@ -2483,7 +2596,7 @@
         if (action === 'export-json') {
           const payload = JSON.stringify({
             exportedAt: new Date().toISOString(),
-            version: 'v4.2.1',
+            version: 'v4.2.2',
             meeting: state.meeting,
             lockedBaselines: state.lockedBaselines,
             liveDrops: state.liveDrops
@@ -2492,7 +2605,7 @@
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `hkjc_${state.meeting.meetingId}_v421.json`;
+          a.download = `hkjc_${state.meeting.meetingId}_v422.json`;
           a.click();
           setTimeout(() => URL.revokeObjectURL(url), 1000);
           showToast('💾 已匯出目前完整狀態 JSON');

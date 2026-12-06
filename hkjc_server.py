@@ -1372,6 +1372,9 @@ class AnalyzerHTTPHandler(BaseHTTPRequestHandler):
             "/apple-touch-icon.png": ("apple-touch-icon.png", "image/png"),
             "/icon-192.png": ("icon-192.png", "image/png"),
             "/icon-512.png": ("icon-512.png", "image/png"),
+            "/data/latest.json": ("data/latest.json", "application/json; charset=utf-8"),
+            "/data/backtest_summary.json": ("data/backtest_summary.json", "application/json; charset=utf-8"),
+            "/data/backtest_report.md": ("data/backtest_report.md", "text/markdown; charset=utf-8"),
         }
         if parsed.path in static_map:
             fname, ctype = static_map[parsed.path]
@@ -1381,9 +1384,10 @@ class AnalyzerHTTPHandler(BaseHTTPRequestHandler):
             return self._send_json(
                 {
                     "ok": True,
-                    "version": "v4.2.1",
+                    "version": "v4.2.2",
                     "server": "hkjc_server.py",
                     "hasLatest": (DATA_DIR / "latest.json").exists(),
+                    "hasBacktest": (DATA_DIR / "backtest_summary.json").exists(),
                 }
             )
 
