@@ -1,0 +1,860 @@
+{
+  "generatedAt": "2026-12-06 17:58",
+  "version": "v4.2.3",
+  "meetingsCount": 20,
+  "dateRange": {
+    "from": "2026-10-01",
+    "to": "2026-12-06"
+  },
+  "totalRaces": 200,
+  "totalRunners": 2499,
+  "uniqueHorses": 1033,
+  "meetings": [
+    {
+      "date": "2026-12-06",
+      "venue": "ST",
+      "venueZh": "沙田日賽 (ST)",
+      "races": 11
+    },
+    {
+      "date": "2026-12-02",
+      "venue": "HV",
+      "venueZh": "跑馬地夜賽 (HV)",
+      "races": 9
+    },
+    {
+      "date": "2026-11-29",
+      "venue": "ST",
+      "venueZh": "沙田日賽 (ST)",
+      "races": 11
+    },
+    {
+      "date": "2026-11-25",
+      "venue": "HV",
+      "venueZh": "跑馬地夜賽 (HV)",
+      "races": 9
+    },
+    {
+      "date": "2026-11-22",
+      "venue": "ST",
+      "venueZh": "沙田日賽 (ST)",
+      "races": 11
+    },
+    {
+      "date": "2026-11-18",
+      "venue": "HV",
+      "venueZh": "跑馬地夜賽 (HV)",
+      "races": 9
+    },
+    {
+      "date": "2026-11-14",
+      "venue": "ST",
+      "venueZh": "沙田日賽 (ST)",
+      "races": 10
+    },
+    {
+      "date": "2026-11-11",
+      "venue": "HV",
+      "venueZh": "跑馬地夜賽 (HV)",
+      "races": 9
+    },
+    {
+      "date": "2026-11-08",
+      "venue": "ST",
+      "venueZh": "沙田日賽 (ST)",
+      "races": 11
+    },
+    {
+      "date": "2026-11-04",
+      "venue": "HV",
+      "venueZh": "跑馬地夜賽 (HV)",
+      "races": 9
+    },
+    {
+      "date": "2026-11-01",
+      "venue": "HV",
+      "venueZh": "跑馬地夜賽 (HV)",
+      "races": 10
+    },
+    {
+      "date": "2026-10-28",
+      "venue": "ST",
+      "venueZh": "沙田日賽 (ST)",
+      "races": 9
+    },
+    {
+      "date": "2026-10-25",
+      "venue": "ST",
+      "venueZh": "沙田日賽 (ST)",
+      "races": 11
+    },
+    {
+      "date": "2026-10-21",
+      "venue": "HV",
+      "venueZh": "跑馬地夜賽 (HV)",
+      "races": 9
+    },
+    {
+      "date": "2026-10-19",
+      "venue": "ST",
+      "venueZh": "沙田日賽 (ST)",
+      "races": 11
+    },
+    {
+      "date": "2026-10-14",
+      "venue": "HV",
+      "venueZh": "跑馬地夜賽 (HV)",
+      "races": 9
+    },
+    {
+      "date": "2026-10-11",
+      "venue": "ST",
+      "venueZh": "沙田日賽 (ST)",
+      "races": 11
+    },
+    {
+      "date": "2026-10-07",
+      "venue": "HV",
+      "venueZh": "跑馬地夜賽 (HV)",
+      "races": 9
+    },
+    {
+      "date": "2026-10-04",
+      "venue": "ST",
+      "venueZh": "沙田日賽 (ST)",
+      "races": 11
+    },
+    {
+      "date": "2026-10-01",
+      "venue": "ST",
+      "venueZh": "沙田日賽 (ST)",
+      "races": 11
+    }
+  ],
+  "tracks": {
+    "ST_AWT": {
+      "label": "沙田 泥地 (全天候)",
+      "races": 28,
+      "frontRate": 53.6,
+      "midRate": 10.7,
+      "closerRate": 35.7,
+      "styleWins": {
+        "前領": 10,
+        "前置": 5,
+        "居中": 3,
+        "後上": 10
+      },
+      "innerDrawRate": 35.7,
+      "midDrawRate": 46.4,
+      "outerDrawRate": 17.9,
+      "drawWins": {
+        "內檔(1-5)": 10,
+        "中檔(6-8)": 13,
+        "外檔(9-14)": 5
+      },
+      "favWinRate": 21.4,
+      "favPlaceRate": 53.6,
+      "avgWinOdds": 11.2
+    },
+    "ST_TURF": {
+      "label": "沙田 草地 (全賽道)",
+      "races": 90,
+      "frontRate": 41.1,
+      "midRate": 20.0,
+      "closerRate": 38.9,
+      "styleWins": {
+        "前領": 21,
+        "前置": 16,
+        "居中": 18,
+        "後上": 35
+      },
+      "innerDrawRate": 47.8,
+      "midDrawRate": 24.4,
+      "outerDrawRate": 27.8,
+      "drawWins": {
+        "內檔(1-5)": 43,
+        "中檔(6-8)": 22,
+        "外檔(9-14)": 25
+      },
+      "favWinRate": 23.3,
+      "favPlaceRate": 64.4,
+      "avgWinOdds": 12.4
+    },
+    "HV_TURF": {
+      "label": "跑馬地 草地 (全賽道)",
+      "races": 82,
+      "frontRate": 51.2,
+      "midRate": 22.0,
+      "closerRate": 26.8,
+      "styleWins": {
+        "前領": 23,
+        "前置": 19,
+        "居中": 18,
+        "後上": 22
+      },
+      "innerDrawRate": 42.7,
+      "midDrawRate": 24.4,
+      "outerDrawRate": 32.9,
+      "drawWins": {
+        "內檔(1-5)": 35,
+        "中檔(6-8)": 20,
+        "外檔(9-14)": 27
+      },
+      "favWinRate": 25.6,
+      "favPlaceRate": 59.8,
+      "avgWinOdds": 8.7
+    }
+  },
+  "courses": [
+    {
+      "label": "沙田 草地 (A)",
+      "races": 30,
+      "frontRate": 40.0,
+      "midRate": 23.3,
+      "closerRate": 36.7,
+      "styleWins": {
+        "前領": 5,
+        "前置": 7,
+        "居中": 7,
+        "後上": 11
+      },
+      "innerDrawRate": 50.0,
+      "midDrawRate": 23.3,
+      "outerDrawRate": 26.7,
+      "drawWins": {
+        "內檔(1-5)": 15,
+        "中檔(6-8)": 7,
+        "外檔(9-14)": 8
+      },
+      "favWinRate": 26.7,
+      "favPlaceRate": 66.7,
+      "avgWinOdds": 11.9
+    },
+    {
+      "label": "沙田 泥地 (全天候)",
+      "races": 28,
+      "frontRate": 53.6,
+      "midRate": 10.7,
+      "closerRate": 35.7,
+      "styleWins": {
+        "前領": 10,
+        "前置": 5,
+        "居中": 3,
+        "後上": 10
+      },
+      "innerDrawRate": 35.7,
+      "midDrawRate": 46.4,
+      "outerDrawRate": 17.9,
+      "drawWins": {
+        "內檔(1-5)": 10,
+        "中檔(6-8)": 13,
+        "外檔(9-14)": 5
+      },
+      "favWinRate": 21.4,
+      "favPlaceRate": 53.6,
+      "avgWinOdds": 11.2
+    },
+    {
+      "label": "跑馬地 草地 (C+3)",
+      "races": 28,
+      "frontRate": 60.7,
+      "midRate": 10.7,
+      "closerRate": 28.6,
+      "styleWins": {
+        "前領": 8,
+        "前置": 9,
+        "居中": 3,
+        "後上": 8
+      },
+      "innerDrawRate": 42.9,
+      "midDrawRate": 32.1,
+      "outerDrawRate": 25.0,
+      "drawWins": {
+        "內檔(1-5)": 12,
+        "中檔(6-8)": 9,
+        "外檔(9-14)": 7
+      },
+      "favWinRate": 25.0,
+      "favPlaceRate": 60.7,
+      "avgWinOdds": 8.1
+    },
+    {
+      "label": "跑馬地 草地 (A)",
+      "races": 27,
+      "frontRate": 44.4,
+      "midRate": 29.6,
+      "closerRate": 25.9,
+      "styleWins": {
+        "前領": 8,
+        "前置": 4,
+        "居中": 8,
+        "後上": 7
+      },
+      "innerDrawRate": 40.7,
+      "midDrawRate": 22.2,
+      "outerDrawRate": 37.0,
+      "drawWins": {
+        "內檔(1-5)": 11,
+        "中檔(6-8)": 6,
+        "外檔(9-14)": 10
+      },
+      "favWinRate": 25.9,
+      "favPlaceRate": 55.6,
+      "avgWinOdds": 9.0
+    },
+    {
+      "label": "沙田 草地 (C+3)",
+      "races": 25,
+      "frontRate": 44.0,
+      "midRate": 20.0,
+      "closerRate": 36.0,
+      "styleWins": {
+        "前領": 7,
+        "前置": 4,
+        "居中": 5,
+        "後上": 9
+      },
+      "innerDrawRate": 44.0,
+      "midDrawRate": 32.0,
+      "outerDrawRate": 24.0,
+      "drawWins": {
+        "內檔(1-5)": 11,
+        "中檔(6-8)": 8,
+        "外檔(9-14)": 6
+      },
+      "favWinRate": 16.0,
+      "favPlaceRate": 60.0,
+      "avgWinOdds": 14.7
+    },
+    {
+      "label": "跑馬地 草地 (B)",
+      "races": 18,
+      "frontRate": 50.0,
+      "midRate": 27.8,
+      "closerRate": 22.2,
+      "styleWins": {
+        "前領": 5,
+        "前置": 4,
+        "居中": 5,
+        "後上": 4
+      },
+      "innerDrawRate": 44.4,
+      "midDrawRate": 16.7,
+      "outerDrawRate": 38.9,
+      "drawWins": {
+        "內檔(1-5)": 8,
+        "中檔(6-8)": 3,
+        "外檔(9-14)": 7
+      },
+      "favWinRate": 16.7,
+      "favPlaceRate": 50.0,
+      "avgWinOdds": 10.2
+    },
+    {
+      "label": "沙田 草地 (C)",
+      "races": 17,
+      "frontRate": 41.2,
+      "midRate": 5.9,
+      "closerRate": 52.9,
+      "styleWins": {
+        "前領": 6,
+        "前置": 1,
+        "居中": 1,
+        "後上": 9
+      },
+      "innerDrawRate": 41.2,
+      "midDrawRate": 11.8,
+      "outerDrawRate": 47.1,
+      "drawWins": {
+        "內檔(1-5)": 7,
+        "中檔(6-8)": 2,
+        "外檔(9-14)": 8
+      },
+      "favWinRate": 29.4,
+      "favPlaceRate": 64.7,
+      "avgWinOdds": 13.5
+    },
+    {
+      "label": "沙田 草地 (B+2)",
+      "races": 11,
+      "frontRate": 36.4,
+      "midRate": 27.3,
+      "closerRate": 36.4,
+      "styleWins": {
+        "前領": 3,
+        "前置": 1,
+        "居中": 3,
+        "後上": 4
+      },
+      "innerDrawRate": 36.4,
+      "midDrawRate": 36.4,
+      "outerDrawRate": 27.3,
+      "drawWins": {
+        "內檔(1-5)": 4,
+        "中檔(6-8)": 4,
+        "外檔(9-14)": 3
+      },
+      "favWinRate": 27.3,
+      "favPlaceRate": 63.6,
+      "avgWinOdds": 7.1
+    },
+    {
+      "label": "跑馬地 草地 (C)",
+      "races": 9,
+      "frontRate": 44.4,
+      "midRate": 22.2,
+      "closerRate": 33.3,
+      "styleWins": {
+        "前領": 2,
+        "前置": 2,
+        "居中": 2,
+        "後上": 3
+      },
+      "innerDrawRate": 44.4,
+      "midDrawRate": 22.2,
+      "outerDrawRate": 33.3,
+      "drawWins": {
+        "內檔(1-5)": 4,
+        "中檔(6-8)": 2,
+        "外檔(9-14)": 3
+      },
+      "favWinRate": 44.4,
+      "favPlaceRate": 88.9,
+      "avgWinOdds": 6.9
+    },
+    {
+      "label": "沙田 草地 (B)",
+      "races": 7,
+      "frontRate": 42.9,
+      "midRate": 28.6,
+      "closerRate": 28.6,
+      "styleWins": {
+        "前領": 0,
+        "前置": 3,
+        "居中": 2,
+        "後上": 2
+      },
+      "innerDrawRate": 85.7,
+      "midDrawRate": 14.3,
+      "outerDrawRate": 0.0,
+      "drawWins": {
+        "內檔(1-5)": 6,
+        "中檔(6-8)": 1,
+        "外檔(9-14)": 0
+      },
+      "favWinRate": 14.3,
+      "favPlaceRate": 71.4,
+      "avgWinOdds": 11.7
+    }
+  ],
+  "paceStats": {
+    "slow": {
+      "label": "偏慢步速 (≤2 匹早段前4)",
+      "races": 43,
+      "frontWinRate": 46.5,
+      "closerWinRate": 30.2,
+      "frontWins": 20,
+      "closerWins": 13
+    },
+    "normal": {
+      "label": "正常步速 (3–4 匹)",
+      "races": 62,
+      "frontWinRate": 41.9,
+      "closerWinRate": 45.2,
+      "frontWins": 26,
+      "closerWins": 28
+    },
+    "fast": {
+      "label": "偏快搶放 (≥5 匹早段搶前)",
+      "races": 30,
+      "frontWinRate": 50.0,
+      "closerWinRate": 26.7,
+      "frontWins": 15,
+      "closerWins": 8
+    }
+  },
+  "sectionalValidation": {
+    "top2CloseAll": {
+      "label": "上仗末段400m全場前2快（所有馬）",
+      "runs": 251,
+      "wins": 31,
+      "places": 99,
+      "winRate": 12.4,
+      "placeRate": 39.4,
+      "winROI": -6.3,
+      "placeROI": 4.4
+    },
+    "hiddenClosers": {
+      "label": "隱藏黑馬：上仗跑第4–9名但末段前2快",
+      "runs": 118,
+      "wins": 15,
+      "places": 44,
+      "winRate": 12.7,
+      "placeRate": 37.3,
+      "winROI": 42.1,
+      "placeROI": 37.8
+    },
+    "posGain3": {
+      "label": "上仗最後400m連過≥3匹（追勢強）",
+      "runs": 466,
+      "wins": 52,
+      "places": 162,
+      "winRate": 11.2,
+      "placeRate": 34.8,
+      "winROI": -6.7,
+      "placeROI": -2.1
+    },
+    "baseline": {
+      "label": "對照組：其餘有分段紀錄之再出馬",
+      "runs": 966,
+      "wins": 66,
+      "places": 202,
+      "winRate": 6.8,
+      "placeRate": 20.9,
+      "winROI": -5.5,
+      "placeROI": -21.8
+    }
+  },
+  "blackbookClosers": [
+    {
+      "name": "川河煌駒",
+      "date": "2026-12-06",
+      "venue": "ST",
+      "raceNo": 11,
+      "classLabel": "三班",
+      "distance": 1400,
+      "surface": "草地",
+      "finishPos": 6,
+      "runningPos": "14 14 14 6",
+      "last400": 23.29,
+      "last200": 11.9,
+      "closeRank": 1,
+      "posGain": 8,
+      "odds": 41.0,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/06&Racecourse=ST&RaceNo=11"
+    },
+    {
+      "name": "大眾福星",
+      "date": "2026-12-06",
+      "venue": "ST",
+      "raceNo": 11,
+      "classLabel": "三班",
+      "distance": 1400,
+      "surface": "草地",
+      "finishPos": 4,
+      "runningPos": "11 11 12 4",
+      "last400": 23.4,
+      "last200": 12.05,
+      "closeRank": 2,
+      "posGain": 8,
+      "odds": 9.1,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/06&Racecourse=ST&RaceNo=11"
+    },
+    {
+      "name": "安泰",
+      "date": "2026-12-06",
+      "venue": "ST",
+      "raceNo": 10,
+      "classLabel": "三班",
+      "distance": 1650,
+      "surface": "泥地",
+      "finishPos": 4,
+      "runningPos": "12 12 11 4",
+      "last400": 22.77,
+      "last200": 11.51,
+      "closeRank": 1,
+      "posGain": 7,
+      "odds": 37.0,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/06&Racecourse=ST&RaceNo=10"
+    },
+    {
+      "name": "競駿輝煌",
+      "date": "2026-12-06",
+      "venue": "ST",
+      "raceNo": 9,
+      "classLabel": "二班",
+      "distance": 1200,
+      "surface": "泥地",
+      "finishPos": 5,
+      "runningPos": "7 7 5",
+      "last400": 22.41,
+      "last200": 11.59,
+      "closeRank": 2,
+      "posGain": 2,
+      "odds": 15.0,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/06&Racecourse=ST&RaceNo=9"
+    },
+    {
+      "name": "華麗再勝",
+      "date": "2026-12-06",
+      "venue": "ST",
+      "raceNo": 9,
+      "classLabel": "二班",
+      "distance": 1200,
+      "surface": "泥地",
+      "finishPos": 4,
+      "runningPos": "9 9 4",
+      "last400": 22.11,
+      "last200": 11.37,
+      "closeRank": 1,
+      "posGain": 5,
+      "odds": 22.0,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/06&Racecourse=ST&RaceNo=9"
+    },
+    {
+      "name": "閃光燈",
+      "date": "2026-12-06",
+      "venue": "ST",
+      "raceNo": 8,
+      "classLabel": "四班",
+      "distance": 1400,
+      "surface": "草地",
+      "finishPos": 6,
+      "runningPos": "14 14 14 6",
+      "last400": 22.76,
+      "last200": 11.69,
+      "closeRank": 2,
+      "posGain": 8,
+      "odds": 11.0,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/06&Racecourse=ST&RaceNo=8"
+    },
+    {
+      "name": "手機錶勁",
+      "date": "2026-12-06",
+      "venue": "ST",
+      "raceNo": 6,
+      "classLabel": "三班",
+      "distance": 1000,
+      "surface": "草地",
+      "finishPos": 5,
+      "runningPos": "10 10 5",
+      "last400": 22.18,
+      "last200": 11.38,
+      "closeRank": 1,
+      "posGain": 5,
+      "odds": 13.0,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/06&Racecourse=ST&RaceNo=6"
+    },
+    {
+      "name": "好運年",
+      "date": "2026-12-06",
+      "venue": "ST",
+      "raceNo": 5,
+      "classLabel": "四班",
+      "distance": 1400,
+      "surface": "草地",
+      "finishPos": 4,
+      "runningPos": "14 13 11 4",
+      "last400": 23.16,
+      "last200": 11.97,
+      "closeRank": 2,
+      "posGain": 7,
+      "odds": 5.9,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/06&Racecourse=ST&RaceNo=5"
+    },
+    {
+      "name": "穿甲戰鷹",
+      "date": "2026-12-06",
+      "venue": "ST",
+      "raceNo": 4,
+      "classLabel": "四班",
+      "distance": 1200,
+      "surface": "泥地",
+      "finishPos": 4,
+      "runningPos": "8 9 4",
+      "last400": 23.01,
+      "last200": 11.75,
+      "closeRank": 2,
+      "posGain": 5,
+      "odds": 4.8,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/06&Racecourse=ST&RaceNo=4"
+    },
+    {
+      "name": "晨曦鳳凰",
+      "date": "2026-12-06",
+      "venue": "ST",
+      "raceNo": 3,
+      "classLabel": "四班",
+      "distance": 1200,
+      "surface": "草地",
+      "finishPos": 4,
+      "runningPos": "10 12 4",
+      "last400": 23.01,
+      "last200": 11.82,
+      "closeRank": 1,
+      "posGain": 8,
+      "odds": 10.0,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/06&Racecourse=ST&RaceNo=3"
+    },
+    {
+      "name": "怪獸叉燒",
+      "date": "2026-12-06",
+      "venue": "ST",
+      "raceNo": 2,
+      "classLabel": "五班",
+      "distance": 1650,
+      "surface": "泥地",
+      "finishPos": 6,
+      "runningPos": "13 12 12 6",
+      "last400": 23.44,
+      "last200": 11.76,
+      "closeRank": 2,
+      "posGain": 6,
+      "odds": 25.0,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/06&Racecourse=ST&RaceNo=2"
+    },
+    {
+      "name": "安定神駒",
+      "date": "2026-12-06",
+      "venue": "ST",
+      "raceNo": 1,
+      "classLabel": "五班",
+      "distance": 1200,
+      "surface": "泥地",
+      "finishPos": 8,
+      "runningPos": "12 11 8",
+      "last400": 22.92,
+      "last200": 11.75,
+      "closeRank": 2,
+      "posGain": 3,
+      "odds": 14.0,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/06&Racecourse=ST&RaceNo=1"
+    },
+    {
+      "name": "輝煌猛將",
+      "date": "2026-12-02",
+      "venue": "HV",
+      "raceNo": 8,
+      "classLabel": "三班",
+      "distance": 1200,
+      "surface": "草地",
+      "finishPos": 5,
+      "runningPos": "12 12 5",
+      "last400": 23.0,
+      "last200": 11.59,
+      "closeRank": 1,
+      "posGain": 7,
+      "odds": 9.8,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/02&Racecourse=HV&RaceNo=8"
+    },
+    {
+      "name": "擅搏",
+      "date": "2026-12-02",
+      "venue": "HV",
+      "raceNo": 6,
+      "classLabel": "四班",
+      "distance": 1200,
+      "surface": "草地",
+      "finishPos": 4,
+      "runningPos": "9 9 4",
+      "last400": 23.34,
+      "last200": 11.99,
+      "closeRank": 2,
+      "posGain": 5,
+      "odds": 8.5,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/02&Racecourse=HV&RaceNo=6"
+    },
+    {
+      "name": "順勢而行",
+      "date": "2026-12-02",
+      "venue": "HV",
+      "raceNo": 5,
+      "classLabel": "四班",
+      "distance": 1200,
+      "surface": "草地",
+      "finishPos": 5,
+      "runningPos": "11 12 5",
+      "last400": 23.19,
+      "last200": 11.73,
+      "closeRank": 1,
+      "posGain": 7,
+      "odds": 6.9,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/02&Racecourse=HV&RaceNo=5"
+    },
+    {
+      "name": "焦點",
+      "date": "2026-12-02",
+      "venue": "HV",
+      "raceNo": 5,
+      "classLabel": "四班",
+      "distance": 1200,
+      "surface": "草地",
+      "finishPos": 4,
+      "runningPos": "10 9 4",
+      "last400": 23.5,
+      "last200": 11.8,
+      "closeRank": 2,
+      "posGain": 5,
+      "odds": 13.0,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/02&Racecourse=HV&RaceNo=5"
+    },
+    {
+      "name": "鼓浪好友",
+      "date": "2026-12-02",
+      "venue": "HV",
+      "raceNo": 3,
+      "classLabel": "四班",
+      "distance": 1200,
+      "surface": "草地",
+      "finishPos": 8,
+      "runningPos": "11 11 8",
+      "last400": 23.24,
+      "last200": 11.61,
+      "closeRank": 2,
+      "posGain": 3,
+      "odds": 18.0,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/02&Racecourse=HV&RaceNo=3"
+    },
+    {
+      "name": "無極勇將",
+      "date": "2026-12-02",
+      "venue": "HV",
+      "raceNo": 2,
+      "classLabel": "五班",
+      "distance": 1800,
+      "surface": "草地",
+      "finishPos": 8,
+      "runningPos": "11 11 11 12 8",
+      "last400": 24.09,
+      "last200": 12.14,
+      "closeRank": 2,
+      "posGain": 4,
+      "odds": 49.0,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/02&Racecourse=HV&RaceNo=2"
+    },
+    {
+      "name": "快樂寶寶",
+      "date": "2026-12-02",
+      "venue": "HV",
+      "raceNo": 1,
+      "classLabel": "五班",
+      "distance": 1000,
+      "surface": "草地",
+      "finishPos": 5,
+      "runningPos": "11 8 5",
+      "last400": 23.07,
+      "last200": 11.65,
+      "closeRank": 2,
+      "posGain": 3,
+      "odds": 13.0,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/02&Racecourse=HV&RaceNo=1"
+    },
+    {
+      "name": "賀長勝",
+      "date": "2026-11-29",
+      "venue": "ST",
+      "raceNo": 11,
+      "classLabel": "三班",
+      "distance": 1200,
+      "surface": "草地",
+      "finishPos": 8,
+      "runningPos": "12 12 8",
+      "last400": 22.58,
+      "last200": 11.75,
+      "closeRank": 2,
+      "posGain": 4,
+      "odds": 17.0,
+      "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/29&Racecourse=ST&RaceNo=11"
+    }
+  ]
+}
