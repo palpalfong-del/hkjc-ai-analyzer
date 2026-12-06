@@ -36,6 +36,8 @@ HTML_FILE = BASE_DIR / "hkjc_ai_analyzer_v4_2_1.html"
 RACECARD_BASE = "https://racing.hkjc.com/racing/information/Chinese/Racing/RaceCard.aspx"
 RACECARD_ZH_ENTRY = "https://racing.hkjc.com/zh-hk/local/information/racecard"
 LOCALRESULTS_BASE = "https://racing.hkjc.com/racing/information/Chinese/Racing/LocalResults.aspx"
+LOCALRESULTS_ZH_BASE = "https://racing.hkjc.com/zh-hk/local/information/localresults"
+SECTIONAL_ZH_BASE = "https://racing.hkjc.com/zh-hk/local/information/displaysectionaltime"
 GQL_ENDPOINT = "https://info.cld.hkjc.com/graphql/base/"
 
 WEB_HEADERS = {
@@ -314,12 +316,20 @@ def load_horse_styles() -> dict:
     return {}
 
 
-def update_horse_styles(meeting: dict) -> int:
-    """Update data/horse_styles.json from a completed meeting's official running positions."""
-    styles = load_horse_styles()
+def _merge_meeting_into_styles(styles: dict, meeting: dict) -> int:
+    """Merge a completed meeting's running positions & sectional times into an in-memory styles dict."""
     updated = 0
-    mdate = meeting.get("date", "")
+    mdate = str(meeting.get("date") or "").strip()
+    mdate_slash = mdate.replace("-", "/")
+    venue_code = str(meeting.get("venueCode") or ("HV" if "跑馬地" in str(meeting.get("venue") or "") else "ST"))
+
     for r in meeting.get("races") or []:
+        rno = int(r.get("raceNo") or 0)
+        res_url = (
+            f"{LOCALRESULTS_ZH_BASE}?racedate={mdate_slash}&Racecourse={venue_code}&RaceNo={rno}"
+            if mdate_slash and rno
+            else ""
+        )
         for h in r.get("horses") or []:
             name = str(h.get("name") or "").strip()
             act = h.get("actualRunStyle")
@@ -328,16 +338,65 @@ def update_horse_styles(meeting: dict) -> int:
                 continue
             entry = styles.get(name) or {"style": act, "history": []}
             hist = [x for x in entry.get("history", []) if x.get("date") != mdate]
-            hist.insert(0, {"date": mdate, "style": act, "pos": rpos, "surface": r.get("surface", ""), "dist": r.get("distance", 0)})
+            rec = {
+                "date": mdate,
+                "venue": venue_code,
+                "raceNo": rno,
+                "style": act,
+                "pos": rpos,
+                "finishPos": h.get("finishPos"),
+                "surface": r.get("surface", ""),
+                "course": r.get("course", ""),
+                "dist": r.get("distance", 0),
+                "odds": h.get("officialWinOdds") or h.get("winOdds"),
+            }
+            if h.get("last400") is not None:
+                rec["last400"] = h["last400"]
+            if h.get("last200") is not None:
+                rec["last200"] = h["last200"]
+            if h.get("closeRank") is not None:
+                rec["closeRank"] = h["closeRank"]
+            if h.get("posGain") is not None:
+                rec["posGain"] = h["posGain"]
+            if res_url:
+                rec["resultUrl"] = res_url
+
+            hist.append(rec)
+            # Sort strictly newest-first by ISO date string
+            hist.sort(key=lambda x: str(x.get("date") or ""), reverse=True)
             hist = hist[:6]
-            # Majority / latest style weighted toward recent runs
+
+            # Recency-weighted dominant running style
             counts = {}
             for idx, item in enumerate(hist):
                 st = item["style"]
-                counts[st] = counts.get(st, 0.0) + (1.4 if idx == 0 else (1.0 if idx == 1 else 0.7))
+                w = 1.4 if idx == 0 else (1.0 if idx == 1 else 0.7)
+                counts[st] = counts.get(st, 0.0) + w
             best_style = max(counts.items(), key=lambda kv: kv[1])[0]
-            styles[name] = {"style": best_style, "lastPos": rpos, "lastDate": mdate, "history": hist}
+            latest = hist[0]
+            styles[name] = {
+                "style": best_style,
+                "runs": len(hist),
+                "lastPos": latest.get("pos", rpos),
+                "lastDate": latest.get("date", mdate),
+                "lastVenue": latest.get("venue", venue_code),
+                "lastRaceNo": latest.get("raceNo", rno),
+                "lastFinishPos": latest.get("finishPos"),
+                "last400": latest.get("last400"),
+                "last200": latest.get("last200"),
+                "lastCloseRank": latest.get("closeRank"),
+                "lastPosGain": latest.get("posGain"),
+                "resultUrl": latest.get("resultUrl", res_url),
+                "history": hist,
+            }
             updated += 1
+    return updated
+
+
+def update_horse_styles(meeting: dict) -> int:
+    """Update data/horse_styles.json from a completed meeting's official running positions & sectionals."""
+    styles = load_horse_styles()
+    updated = _merge_meeting_into_styles(styles, meeting)
     if updated > 0:
         DATA_DIR.mkdir(parents=True, exist_ok=True)
         (DATA_DIR / "horse_styles.json").write_text(
@@ -614,11 +673,26 @@ def fetch_full_meeting(
                 scratched_horses.append({"no": hno, "name": h["name"]})
                 continue
 
-            # Apply real historical running style from horse_styles.json if available
+            # Apply real historical running style & sectional profile from horse_styles.json if available
             st_info = horse_styles.get(str(h.get("name") or "").strip())
             if st_info and st_info.get("style"):
                 h["runStyle"] = st_info["style"]
                 h["styleSource"] = "official"
+                h["styleRuns"] = int(st_info.get("runs") or len(st_info.get("history") or []) or 1)
+                if st_info.get("last400") is not None:
+                    h["lastClose400"] = st_info["last400"]
+                if st_info.get("last200") is not None:
+                    h["lastClose200"] = st_info["last200"]
+                if st_info.get("lastCloseRank") is not None:
+                    h["lastCloseRank"] = st_info["lastCloseRank"]
+                if st_info.get("lastPosGain") is not None:
+                    h["lastPosGain"] = st_info["lastPosGain"]
+                if st_info.get("lastFinishPos") is not None:
+                    h["lastFinishPos"] = st_info["lastFinishPos"]
+                if st_info.get("lastDate"):
+                    h["lastRaceDate"] = st_info["lastDate"]
+                if st_info.get("resultUrl"):
+                    h["lastRaceUrl"] = st_info["resultUrl"]
             else:
                 h["styleSource"] = "estimated"
 
@@ -651,6 +725,28 @@ def fetch_full_meeting(
         r["horses"] = active_horses
         if scratched_horses:
             r["scratchedHorses"] = scratched_horses
+        # Compute race Pace Map summary from real/estimated running styles
+        n_lead = sum(1 for hh in active_horses if hh.get("runStyle") == "前領")
+        n_pace = sum(1 for hh in active_horses if hh.get("runStyle") == "前置")
+        n_closer = sum(1 for hh in active_horses if hh.get("runStyle") == "後上")
+        n_official = sum(1 for hh in active_horses if hh.get("styleSource") == "official")
+        if n_lead <= 1 and (n_lead + n_pace) <= 3:
+            pace_label = "單箭頭偏慢（利前領／前置）"
+            pace_code = "slow"
+        elif n_lead >= 3 or (n_lead + n_pace) >= 6:
+            pace_label = "多馬搶放偏快（利後上追馬）"
+            pace_code = "fast"
+        else:
+            pace_label = "步速預計正常"
+            pace_code = "normal"
+        r["paceSummary"] = {
+            "code": pace_code,
+            "label": pace_label,
+            "leaders": n_lead,
+            "onPace": n_pace,
+            "closers": n_closer,
+            "officialCount": n_official,
+        }
 
     if ((stage == 1 or lock_baseline or not saved_baseline) and baseline_to_save):
         save_baseline_map(meeting_id, baseline_to_save, {"stage": stage or 1})
@@ -878,10 +974,21 @@ def parse_race_result(date_slash: str, venue: str, race_no: int) -> dict:
                 elif "六環彩" in current_pool:
                     dividends["sixUp"] = {"comb": comb, "dividend": div_val}
 
-    # Re-classify running style using exact field size
+    # Re-classify running style using exact field size & optionally attach HKJC official sectional times
     fsize = len(runners) or 12
+    sec_map = parse_sectional_times(date_slash, race_no)
     for rn in runners:
         rn["actualRunStyle"] = classify_actual_run_style(rn["runningPos"], fsize)
+        s = sec_map.get(rn["no"])
+        if s:
+            if s.get("last400") is not None:
+                rn["last400"] = s["last400"]
+            if s.get("last200") is not None:
+                rn["last200"] = s["last200"]
+            if s.get("closeRank") is not None:
+                rn["closeRank"] = s["closeRank"]
+            if s.get("posGain") is not None:
+                rn["posGain"] = s["posGain"]
 
     return {
         "raceNo": race_no,
@@ -894,6 +1001,84 @@ def parse_race_result(date_slash: str, venue: str, race_no: int) -> dict:
         "runners": runners,
         "dividends": dividends,
     }
+
+
+def parse_sectional_times(date_slash: str, race_no: int) -> dict:
+    """
+    Scrape HKJC official displaysectionaltime page for one race and compute
+    each horse's final 400m time (last400), final 200m split (last200),
+    race-relative closing rank (closeRank: 1 = fastest final 400m), and
+    final-stage position gain (posGain).
+    """
+    parts = date_slash.split("/")
+    if len(parts) != 3:
+        return {}
+    ddmmyyyy = f"{parts[2]}/{parts[1]}/{parts[0]}"
+    url = f"{SECTIONAL_ZH_BASE}?racedate={ddmmyyyy}&RaceNo={race_no}"
+    try:
+        page = http_get_text(url, timeout=18, retries=2)
+    except Exception:
+        return {}
+
+    target_tbl = None
+    for m in re.finditer(r"<table[^>]*>([\s\S]*?)</table>", page, re.IGNORECASE):
+        if "沿途走位及頭馬距離" in m.group(1) or "過終點" in m.group(1):
+            target_tbl = m.group(1)
+            break
+    if not target_tbl:
+        return {}
+
+    out = {}
+    for row in re.findall(r"<tr[^>]*>([\s\S]*?)</tr>", target_tbl, re.IGNORECASE):
+        cells = [
+            html_lib.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", c))).strip()
+            for c in re.findall(r"<t[hd][^>]*>([\s\S]*?)</t[hd]>", row, re.IGNORECASE)
+        ]
+        if len(cells) < 5 or not re.match(r"^\d+$", cells[1]):
+            continue
+        hno = int(cells[1])
+        pos_m = re.match(r"^(\d+)", cells[0])
+        fin_pos = int(pos_m.group(1)) if pos_m else None
+
+        # Sectional cells sit between col 3 (第 1 段) and the final column (完成時間)
+        seg_cells = [c for c in cells[3:-1] if c and re.search(r"\d+\.\d{2}", c)]
+        if not seg_cells:
+            continue
+
+        last_seg = seg_cells[-1]
+        floats = [float(x) for x in re.findall(r"\b(\d{1,2}\.\d{2})\b", last_seg)]
+        if not floats:
+            continue
+
+        # In HKJC displaysectionaltime, the last segment typically looks like:
+        # "1 NOSE 23.20 11.14 12.06" -> floats[0] = final 400m (23.20), floats[2] = final 200m (12.06)
+        last400 = floats[0]
+        last200 = floats[-1] if len(floats) >= 3 and 9.0 <= floats[-1] <= 17.5 else None
+
+        # Compute positions gained from penultimate call to finish (sanity-bounded 1..14)
+        pos_gain = None
+        if len(seg_cells) >= 2 and fin_pos is not None:
+            prev_m = re.match(r"^(\d{1,2})\b", seg_cells[-2])
+            if prev_m:
+                prev_pos = int(prev_m.group(1))
+                if 1 <= prev_pos <= 14:
+                    pos_gain = prev_pos - fin_pos
+
+        out[hno] = {
+            "last400": round(last400, 2),
+            "last200": round(last200, 2) if last200 is not None else None,
+            "posGain": pos_gain,
+            "finishPos": fin_pos,
+        }
+
+    # Rank horses by final 400m time ascending (1 = fastest closer)
+    ranked = sorted(
+        [(hno, d["last400"]) for hno, d in out.items() if d.get("last400") and 18.0 <= d["last400"] <= 35.0],
+        key=lambda x: x[1],
+    )
+    for idx, (hno, _) in enumerate(ranked):
+        out[hno]["closeRank"] = idx + 1
+    return out
 
 
 def score_race_v421(race: dict) -> list:
@@ -988,7 +1173,10 @@ def rebuild_backtest_summary() -> dict:
     DATA_DIR.mkdir(parents=True, exist_ok=True)
     meetings = []
     for p in sorted(DATA_DIR.glob("*.json")):
-        if p.name in ("latest.json", "backtest_summary.json", "horse_styles.json") or p.name.startswith("baseline_"):
+        if (
+            p.name in ("latest.json", "backtest_summary.json", "horse_styles.json", "track_bias.json", "season_history.json")
+            or p.name.startswith("baseline_")
+        ):
             continue
         try:
             obj = json.loads(p.read_text(encoding="utf-8"))
@@ -1107,45 +1295,153 @@ def rebuild_backtest_summary() -> dict:
             evaluated_races.append(
                 {
                     "raceNo": r["raceNo"],
+                    "classLabel": r.get("classLabel", ""),
+                    "distance": int(r.get("distance") or 0),
+                    "surface": r.get("surface", ""),
+                    "course": r.get("course", ""),
+                    "isClass5": is_c5,
+                    "is2000m": is_2000,
                     "eligible": (not is_c5) and (not is_2000),
+                    "gap": gap,
                     "conv": conv,
                     "chaos": chaos,
                     "scored": scored,
                 }
             )
 
-        # Parlay Safe 2x1 & Six Up 4+2 check
+        # Parlay Safe 2x1, Aggressive 3x1 & Six Up 4+2 check
         elig = sorted([x for x in evaluated_races if x["eligible"]], key=lambda x: -x["conv"])
         p2 = elig[:2]
+        p3 = elig[:3]
+        p2_nos = set(x["raceNo"] for x in p2)
+        p3_nos = set(x["raceNo"] for x in p3)
         p2_hits = sum(1 for x in p2 if (x["scored"][0].get("finishPos") or 99) <= 3)
         p2_wins = sum(1 for x in p2 if x["scored"][0].get("finishPos") == 1)
 
         last6 = evaluated_races[-6:]
         dbl_nos = set(x["raceNo"] for x in sorted(last6, key=lambda x: -x["chaos"])[:2])
         six_hits = 0
+        six_by_rno = {}
         for x in last6:
             p1 = x["scored"][0]
+            backup = None
             picks = [p1]
-            if x["raceNo"] in dbl_nos and len(x["scored"]) > 1:
+            is_dbl = x["raceNo"] in dbl_nos and len(x["scored"]) > 1
+            if is_dbl:
                 backup = sorted(x["scored"][1:7], key=lambda h: -h["antiUpsetAffinity"])[0]
                 picks.append(backup)
-            if any((pk.get("finishPos") or 99) <= 2 for pk in picks):
+            leg_hit = any((pk.get("finishPos") or 99) <= 2 for pk in picks)
+            if leg_hit:
                 six_hits += 1
+            six_by_rno[x["raceNo"]] = {
+                "isDouble": is_dbl,
+                "primary": {"no": p1["no"], "name": p1["name"], "finishPos": p1.get("finishPos")},
+                "backup": (
+                    {"no": backup["no"], "name": backup["name"], "finishPos": backup.get("finishPos")}
+                    if backup
+                    else None
+                ),
+                "hit": leg_hit,
+            }
+
+        # Build detailed race-by-race Pre-Race AI vs Official Results comparisons
+        m_date_slash = str(m.get("date") or "").replace("-", "/")
+        m_venue_code = str(m.get("venueCode") or ("HV" if "跑馬地" in str(m.get("venue") or "") else "ST"))
+        race_comparisons = []
+        top3_winner_hits = 0
+        for x in evaluated_races:
+            sc = x["scored"]
+            rank_by_no = {h["no"]: idx + 1 for idx, h in enumerate(sc)}
+            ai_top3 = [
+                {
+                    "rank": idx + 1,
+                    "no": h["no"],
+                    "name": h["name"],
+                    "score": h["totalScore"],
+                    "odds": round(float(h.get("winOdds") or 0), 1),
+                    "dropPct": round(h["dropPct"], 1) if h.get("dropPct") is not None else None,
+                    "finishPos": h.get("finishPos"),
+                    "winDiv": h.get("officialWinDiv"),
+                    "placeDiv": h.get("officialPlaceDiv"),
+                }
+                for idx, h in enumerate(sc[:3])
+            ]
+            off_top3_raw = sorted(
+                [h for h in sc if h.get("finishPos") in (1, 2, 3)],
+                key=lambda h: h["finishPos"],
+            )
+            off_top3 = [
+                {
+                    "pos": h["finishPos"],
+                    "no": h["no"],
+                    "name": h["name"],
+                    "draw": h.get("draw"),
+                    "odds": round(float(h.get("officialWinOdds") or h.get("winOdds") or 0), 1),
+                    "style": h.get("actualRunStyle") or h.get("runStyle") or "",
+                    "aiRank": rank_by_no.get(h["no"]),
+                    "dropPct": round(h["dropPct"], 1) if h.get("dropPct") is not None else None,
+                    "winDiv": h.get("officialWinDiv"),
+                    "placeDiv": h.get("officialPlaceDiv"),
+                }
+                for h in off_top3_raw
+            ]
+            ai_top3_nos = set(item["no"] for item in ai_top3)
+            off_top3_nos = set(item["no"] for item in off_top3)
+            winner_no = next((item["no"] for item in off_top3 if item["pos"] == 1), None)
+            t3_hit_win = winner_no in ai_top3_nos if winner_no is not None else False
+            if t3_hit_win:
+                top3_winner_hits += 1
+
+            if x["isClass5"]:
+                prole = "五班避戰"
+            elif x["is2000m"]:
+                prole = "2000m+避戰"
+            elif x["raceNo"] in p2_nos:
+                prole = "穩陣2串1膽"
+            elif x["raceNo"] in p3_nos:
+                prole = "進取3串1膽"
+            else:
+                prole = ""
+
+            race_comparisons.append(
+                {
+                    "raceNo": x["raceNo"],
+                    "classLabel": x["classLabel"],
+                    "distance": x["distance"],
+                    "surface": x["surface"],
+                    "course": x["course"],
+                    "isClass5": x["isClass5"],
+                    "is2000m": x["is2000m"],
+                    "scoreGap": x["gap"],
+                    "parlayRole": prole,
+                    "sixUp": six_by_rno.get(x["raceNo"]),
+                    "aiTop3": ai_top3,
+                    "officialTop3": off_top3,
+                    "top1Win": sc[0].get("finishPos") == 1,
+                    "top1Place": (sc[0].get("finishPos") or 99) <= 3,
+                    "top3HitWinner": t3_hit_win,
+                    "top3HitCount": len(ai_top3_nos & off_top3_nos),
+                    "resultUrl": f"{LOCALRESULTS_ZH_BASE}?racedate={m_date_slash}&Racecourse={m_venue_code}&RaceNo={x['raceNo']}",
+                }
+            )
 
         meeting_rows.append(
             {
                 "meetingId": m["meetingId"],
                 "date": m["date"],
                 "venue": m["venue"],
+                "venueCode": m_venue_code,
                 "track": m.get("track", ""),
                 "totalRaces": len(m_races),
                 "nonClass5Races": m_nc5,
                 "top1Wins": m_w,
                 "top1Places": m_p,
+                "top3WinnerHits": top3_winner_hits,
                 "winROI": round(((m_w_ret - m_nc5 * 10.0) / (m_nc5 * 10.0) * 100.0), 1) if m_nc5 else 0.0,
                 "placeROI": round(((m_p_ret - m_nc5 * 10.0) / (m_nc5 * 10.0) * 100.0), 1) if m_nc5 else 0.0,
                 "parlay2Summary": f"{p2_wins}勝/{p2_hits}入位 (共{len(p2)}關)",
                 "sixUpHits": f"{six_hits}/{len(last6)}",
+                "raceComparisons": race_comparisons,
             }
         )
 
@@ -1155,7 +1451,7 @@ def rebuild_backtest_summary() -> dict:
 
     summary = {
         "generatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "version": "v4.2.2",
+        "version": "v4.2.3",
         "disciplineReady": totals["completedMeetings"] >= 3,
         "totals": {
             **totals,
@@ -1241,6 +1537,9 @@ def fetch_meeting_results(date_opt: str = None, venue_opt: str = None) -> tuple:
                 h["runningPos"] = rn["runningPos"]
                 h["actualRunStyle"] = rn["actualRunStyle"]
                 h["finishTime"] = rn["finishTime"]
+                for sk in ("last400", "last200", "closeRank", "posGain"):
+                    if rn.get(sk) is not None:
+                        h[sk] = rn[sk]
                 if rn["officialWinOdds"]:
                     h["officialWinOdds"] = rn["officialWinOdds"]
                     if float(h.get("winOdds") or 10.0) == 10.0:
@@ -1260,29 +1559,31 @@ def fetch_meeting_results(date_opt: str = None, venue_opt: str = None) -> tuple:
             horses = []
             for rn in rr["runners"]:
                 sp = rn["officialWinOdds"] or 10.0
-                horses.append(
-                    {
-                        "no": rn["no"],
-                        "name": rn["name"],
-                        "draw": rn["draw"],
-                        "weight": rn["weight"],
-                        "jockey": rn["jockey"],
-                        "trainer": rn["trainer"],
-                        "runStyle": rn["actualRunStyle"],
-                        "actualRunStyle": rn["actualRunStyle"],
-                        "runningPos": rn["runningPos"],
-                        "finishPos": rn["finishPos"],
-                        "finishTime": rn["finishTime"],
-                        "winOdds": sp,
-                        "officialWinOdds": sp,
-                        "officialWinDiv": rr["dividends"]["win"].get(rn["no"]),
-                        "officialPlaceDiv": rr["dividends"]["place"].get(rn["no"]),
-                        "placeOdds": round(rr["dividends"]["place"][rn["no"]] / 10.0, 2)
-                        if rn["no"] in rr["dividends"]["place"]
-                        else None,
-                        "tipsIndex": compute_initial_tips_index("", 0, 0, rn["weight"], 5, sp, all_sp),
-                    }
-                )
+                h_obj = {
+                    "no": rn["no"],
+                    "name": rn["name"],
+                    "draw": rn["draw"],
+                    "weight": rn["weight"],
+                    "jockey": rn["jockey"],
+                    "trainer": rn["trainer"],
+                    "runStyle": rn["actualRunStyle"],
+                    "actualRunStyle": rn["actualRunStyle"],
+                    "runningPos": rn["runningPos"],
+                    "finishPos": rn["finishPos"],
+                    "finishTime": rn["finishTime"],
+                    "winOdds": sp,
+                    "officialWinOdds": sp,
+                    "officialWinDiv": rr["dividends"]["win"].get(rn["no"]),
+                    "officialPlaceDiv": rr["dividends"]["place"].get(rn["no"]),
+                    "placeOdds": round(rr["dividends"]["place"][rn["no"]] / 10.0, 2)
+                    if rn["no"] in rr["dividends"]["place"]
+                    else None,
+                    "tipsIndex": compute_initial_tips_index("", 0, 0, rn["weight"], 5, sp, all_sp),
+                }
+                for sk in ("last400", "last200", "closeRank", "posGain"):
+                    if rn.get(sk) is not None:
+                        h_obj[sk] = rn[sk]
+                horses.append(h_obj)
             races.append(
                 {
                     "raceNo": rr["raceNo"],
@@ -1324,6 +1625,451 @@ def fetch_meeting_results(date_opt: str = None, venue_opt: str = None) -> tuple:
     update_horse_styles(meeting)
     summary = rebuild_backtest_summary()
     return meeting, summary
+
+
+# =============================================================================
+# SEASON HISTORICAL BACKFILL (LocalResults + DisplaySectionalTime -> Track Bias)
+# =============================================================================
+def discover_season_result_meetings(max_meetings: int = 20) -> list:
+    """
+    Walk HKJC localresults date dropdown backwards from the most recent meeting,
+    skipping simulcast-only dates, and return up to `max_meetings` local HK
+    meetings as [(date_slash, venue_code, race_nos), ...].
+    """
+    entry_html = http_get_text(LOCALRESULTS_ZH_BASE)
+    raw_dates = re.findall(r'"date"\s*:\s*"(\d{2}/\d{2}/\d{4})"', entry_html)
+    if not raw_dates:
+        raw_dates = re.findall(r"\b(\d{2}/\d{2}/20\d{2})\b", entry_html)
+    # Deduplicate preserving chronological newest-first order
+    cand_dates = list(dict.fromkeys(raw_dates))
+
+    found = []
+    for ddmmyyyy in cand_dates:
+        if len(found) >= max_meetings:
+            break
+        dd, mm, yyyy = ddmmyyyy.split("/")
+        date_slash = f"{yyyy}/{mm}/{dd}"
+        try:
+            page = http_get_text(f"{LOCALRESULTS_ZH_BASE}?racedate={date_slash}", timeout=18, retries=2)
+        except Exception:
+            continue
+        txt = strip_tags(page)
+        dm = re.search(r"賽事日期\s*[:：]\s*(\d{2})/(\d{2})/(\d{4})\s*(沙田|跑馬地)", txt)
+        if not dm:
+            continue
+        p_dd, p_mm, p_yyyy, v_zh = dm.groups()
+        if f"{p_yyyy}/{p_mm}/{p_dd}" != date_slash:
+            continue
+        venue = "ST" if "沙田" in v_zh else "HV"
+        rnos = sorted(set(int(x) for x in re.findall(r"RaceNo=(\d+)", page, re.IGNORECASE)))
+        if not rnos:
+            continue
+        if 1 not in rnos:
+            rnos = sorted(set([1] + rnos))
+        found.append((date_slash, venue, rnos))
+        print(f"  🔎 發現本地賽日 {len(found):02d}/{max_meetings}：{date_slash} {v_zh} ({venue}) · {len(rnos)} 場", flush=True)
+    return found
+
+
+def _new_track_bucket(label: str) -> dict:
+    return {
+        "label": label,
+        "races": 0,
+        "styleWins": {"前領": 0, "前置": 0, "居中": 0, "後上": 0},
+        "frontWins": 0,
+        "drawWins": {"內檔(1-5)": 0, "中檔(6-8)": 0, "外檔(9-14)": 0},
+        "favWins": 0,
+        "favPlaces": 0,
+        "avgWinOdds": 0.0,
+        "_oddsSum": 0.0,
+        "_oddsCnt": 0,
+    }
+
+
+def _record_track_bucket(b: dict, winner: dict, runners: list):
+    b["races"] += 1
+    st = winner.get("actualRunStyle") or "居中"
+    if st in b["styleWins"]:
+        b["styleWins"][st] += 1
+    if st in ("前領", "前置"):
+        b["frontWins"] += 1
+    dr = int(winner.get("draw") or 0)
+    if 1 <= dr <= 5:
+        b["drawWins"]["內檔(1-5)"] += 1
+    elif 6 <= dr <= 8:
+        b["drawWins"]["中檔(6-8)"] += 1
+    elif dr >= 9:
+        b["drawWins"]["外檔(9-14)"] += 1
+    sp = winner.get("officialWinOdds")
+    if sp and sp > 1:
+        b["_oddsSum"] += float(sp)
+        b["_oddsCnt"] += 1
+    priced = [rn for rn in runners if rn.get("officialWinOdds") and rn["officialWinOdds"] > 1]
+    if priced:
+        fav = min(priced, key=lambda x: x["officialWinOdds"])
+        if fav.get("finishPos") == 1:
+            b["favWins"] += 1
+        if fav.get("finishPos") in (1, 2, 3):
+            b["favPlaces"] += 1
+
+
+def _finalize_track_bucket(b: dict) -> dict:
+    n = b["races"] or 1
+    return {
+        "label": b["label"],
+        "races": b["races"],
+        "frontRate": round(b["frontWins"] / n * 100.0, 1),
+        "midRate": round(b["styleWins"]["居中"] / n * 100.0, 1),
+        "closerRate": round(b["styleWins"]["後上"] / n * 100.0, 1),
+        "styleWins": b["styleWins"],
+        "innerDrawRate": round(b["drawWins"]["內檔(1-5)"] / n * 100.0, 1),
+        "midDrawRate": round(b["drawWins"]["中檔(6-8)"] / n * 100.0, 1),
+        "outerDrawRate": round(b["drawWins"]["外檔(9-14)"] / n * 100.0, 1),
+        "drawWins": b["drawWins"],
+        "favWinRate": round(b["favWins"] / n * 100.0, 1),
+        "favPlaceRate": round(b["favPlaces"] / n * 100.0, 1),
+        "avgWinOdds": round(b["_oddsSum"] / b["_oddsCnt"], 1) if b["_oddsCnt"] else 0.0,
+    }
+
+
+def backfill_season_history(max_meetings: int = 20) -> dict:
+    """
+    Scrape up to `max_meetings` recent HKJC local racedays (LocalResults + DisplaySectionalTime),
+    rebuild a comprehensive data/horse_styles.json (active horses running style + sectional memory),
+    and compute empirical Season Track Bias & Next-Start Sectional Closing Speed validation
+    into data/track_bias.json and data/season_history_report.md.
+    """
+    print(f"🚀 開始回溯抓取今季最近 {max_meetings} 個香港本地賽日（含官方沿途走位與分段時間）...", flush=True)
+    discovered = discover_season_result_meetings(max_meetings=max_meetings)
+    if not discovered:
+        raise RuntimeError("未能從馬會網站偵測到任何過往本地賽日。")
+
+    # Fetch all races across discovered meetings concurrently (polite 6 workers)
+    jobs = []
+    for date_slash, venue, rnos in discovered:
+        for rno in rnos:
+            jobs.append((date_slash, venue, rno))
+
+    print(f"📥 共需抓取 {len(discovered)} 個賽日 / {len(jobs)} 場賽事（每場含賽果 + 分段時間）...", flush=True)
+    race_results_by_meeting = {}
+    done_cnt = 0
+    with concurrent.futures.ThreadPoolExecutor(max_workers=8) as pool:
+        futs = {
+            pool.submit(parse_race_result, d, v, rno): (d, v, rno)
+            for (d, v, rno) in jobs
+        }
+        for fut in concurrent.futures.as_completed(futs):
+            d, v, rno = futs[fut]
+            done_cnt += 1
+            try:
+                res = fut.result()
+                race_results_by_meeting.setdefault((d, v), []).append(res)
+            except Exception as e:
+                print(f"  ⚠️ 略過 {d} {v} R{rno}: {e}", flush=True)
+            if done_cnt % 40 == 0 or done_cnt == len(jobs):
+                print(f"  ⏳ 進度：{done_cnt}/{len(jobs)} 場...", flush=True)
+
+    # Sort meetings chronologically oldest -> newest so next-start validation is strictly leak-free
+    ordered_keys = sorted(race_results_by_meeting.keys(), key=lambda kv: kv[0])
+
+    # Build clean horse_styles memory across the full historical window
+    styles = {}
+    track_groups = {
+        "ST_AWT": _new_track_bucket("沙田 泥地 (全天候)"),
+        "ST_TURF": _new_track_bucket("沙田 草地 (全賽道)"),
+        "HV_TURF": _new_track_bucket("跑馬地 草地 (全賽道)"),
+    }
+    course_buckets = {}
+    pace_buckets = {
+        "slow": {"label": "偏慢步速 (≤2 匹早段前4)", "races": 0, "frontWins": 0, "closerWins": 0},
+        "normal": {"label": "正常步速 (3–4 匹)", "races": 0, "frontWins": 0, "closerWins": 0},
+        "fast": {"label": "偏快搶放 (≥5 匹早段搶前)", "races": 0, "frontWins": 0, "closerWins": 0},
+    }
+
+    # Chronological next-start sectional closing-speed tracker (zero lookahead!)
+    prev_run_by_horse = {}
+    sec_eval = {
+        "top2CloseAll": {"label": "上仗末段400m全場前2快（所有馬）", "runs": 0, "wins": 0, "places": 0, "winRet": 0.0, "plaRet": 0.0},
+        "hiddenClosers": {"label": "隱藏黑馬：上仗跑第4–9名但末段前2快", "runs": 0, "wins": 0, "places": 0, "winRet": 0.0, "plaRet": 0.0},
+        "posGain3": {"label": "上仗最後400m連過≥3匹（追勢強）", "runs": 0, "wins": 0, "places": 0, "winRet": 0.0, "plaRet": 0.0},
+        "baseline": {"label": "對照組：其餘有分段紀錄之再出馬", "runs": 0, "wins": 0, "places": 0, "winRet": 0.0, "plaRet": 0.0},
+    }
+
+    total_races = 0
+    total_runners = 0
+    meeting_list_meta = []
+    recent_blackbook = []
+
+    for m_idx, (date_slash, venue) in enumerate(ordered_keys):
+        races_raw = sorted(race_results_by_meeting[(date_slash, venue)], key=lambda x: x["raceNo"])
+        date_iso = date_slash.replace("/", "-")
+        venue_zh = "沙田日賽 (ST)" if venue == "ST" else "跑馬地夜賽 (HV)"
+        is_recent_window = m_idx >= max(0, len(ordered_keys) - 4)
+
+        meeting_obj = {
+            "meetingId": f"{venue}_{date_iso.replace('-', '')}",
+            "date": date_iso,
+            "venue": venue_zh,
+            "venueCode": venue,
+            "races": [],
+        }
+
+        for rr in races_raw:
+            runners = rr.get("runners") or []
+            if not runners:
+                continue
+            total_races += 1
+            total_runners += len(runners)
+
+            # Build meeting race object for horse_styles update
+            meeting_obj["races"].append(
+                {
+                    "raceNo": rr["raceNo"],
+                    "raceClass": rr["raceClass"],
+                    "classLabel": rr["classLabel"],
+                    "distance": rr["distance"],
+                    "surface": rr["surface"],
+                    "course": rr["course"],
+                    "going": rr["going"],
+                    "horses": runners,
+                }
+            )
+
+            winner = next((rn for rn in runners if rn.get("finishPos") == 1), None)
+            if winner:
+                is_awt = rr["surface"] == "泥地"
+                gkey = "ST_AWT" if is_awt else ("ST_TURF" if venue == "ST" else "HV_TURF")
+                _record_track_bucket(track_groups[gkey], winner, runners)
+
+                ckey = f"{venue}_{rr['surface']}_{rr['course']}"
+                clabel = f"{'沙田' if venue == 'ST' else '跑馬地'} {rr['surface']} ({rr['course']})"
+                if ckey not in course_buckets:
+                    course_buckets[ckey] = _new_track_bucket(clabel)
+                _record_track_bucket(course_buckets[ckey], winner, runners)
+
+                # Pace scenario based on runners' known PRIOR style (leak-free when >=4 horses known)
+                prior_front = sum(
+                    1
+                    for rn in runners
+                    if prev_run_by_horse.get(rn["name"], {}).get("style") in ("前領", "前置")
+                )
+                prior_known = sum(1 for rn in runners if rn["name"] in prev_run_by_horse)
+                if prior_known >= max(5, len(runners) // 2):
+                    pk = "slow" if prior_front <= 2 else ("fast" if prior_front >= 5 else "normal")
+                    pace_buckets[pk]["races"] += 1
+                    w_st = winner.get("actualRunStyle")
+                    if w_st in ("前領", "前置"):
+                        pace_buckets[pk]["frontWins"] += 1
+                    elif w_st == "後上":
+                        pace_buckets[pk]["closerWins"] += 1
+
+            # Evaluate next-start sectional closing-speed ROI (strictly using prior race!)
+            win_divs = rr.get("dividends", {}).get("win", {})
+            pla_divs = rr.get("dividends", {}).get("place", {})
+            for rn in runners:
+                name = rn["name"]
+                prev = prev_run_by_horse.get(name)
+                if prev and prev.get("closeRank") is not None and rn.get("finishPos") is not None:
+                    is_win = rn["finishPos"] == 1
+                    is_pla = rn["finishPos"] <= 3
+                    w_ret = float(win_divs.get(rn["no"]) or ((rn.get("officialWinOdds") or 0) * 10.0)) if is_win else 0.0
+                    p_ret = float(pla_divs.get(rn["no"]) or 0.0) if is_pla else 0.0
+
+                    matched_any = False
+                    if prev["closeRank"] <= 2:
+                        matched_any = True
+                        b = sec_eval["top2CloseAll"]
+                        b["runs"] += 1
+                        b["wins"] += int(is_win)
+                        b["places"] += int(is_pla)
+                        b["winRet"] += w_ret
+                        b["plaRet"] += p_ret
+                        if prev.get("finishPos") and 4 <= prev["finishPos"] <= 9:
+                            hb = sec_eval["hiddenClosers"]
+                            hb["runs"] += 1
+                            hb["wins"] += int(is_win)
+                            hb["places"] += int(is_pla)
+                            hb["winRet"] += w_ret
+                            hb["plaRet"] += p_ret
+                    if prev.get("posGain") is not None and prev["posGain"] >= 3:
+                        matched_any = True
+                        gb = sec_eval["posGain3"]
+                        gb["runs"] += 1
+                        gb["wins"] += int(is_win)
+                        gb["places"] += int(is_pla)
+                        gb["winRet"] += w_ret
+                        gb["plaRet"] += p_ret
+                    if not matched_any:
+                        bb = sec_eval["baseline"]
+                        bb["runs"] += 1
+                        bb["wins"] += int(is_win)
+                        bb["places"] += int(is_pla)
+                        bb["winRet"] += w_ret
+                        bb["plaRet"] += p_ret
+
+                # Record this race into prior-run state for future starts
+                prev_run_by_horse[name] = {
+                    "date": date_iso,
+                    "style": rn.get("actualRunStyle"),
+                    "finishPos": rn.get("finishPos"),
+                    "closeRank": rn.get("closeRank"),
+                    "last400": rn.get("last400"),
+                    "posGain": rn.get("posGain"),
+                }
+
+                # Collect recent Blackbook hidden closers from most recent 4 racedays
+                if (
+                    is_recent_window
+                    and rn.get("finishPos") is not None
+                    and 4 <= rn["finishPos"] <= 8
+                    and rn.get("closeRank") is not None
+                    and rn["closeRank"] <= 2
+                ):
+                    recent_blackbook.append(
+                        {
+                            "name": name,
+                            "date": date_iso,
+                            "venue": venue,
+                            "raceNo": rr["raceNo"],
+                            "classLabel": rr["classLabel"],
+                            "distance": rr["distance"],
+                            "surface": rr["surface"],
+                            "finishPos": rn["finishPos"],
+                            "runningPos": rn["runningPos"],
+                            "last400": rn.get("last400"),
+                            "last200": rn.get("last200"),
+                            "closeRank": rn.get("closeRank"),
+                            "posGain": rn.get("posGain"),
+                            "odds": rn.get("officialWinOdds"),
+                            "resultUrl": f"{LOCALRESULTS_ZH_BASE}?racedate={date_slash}&Racecourse={venue}&RaceNo={rr['raceNo']}",
+                        }
+                    )
+
+        _merge_meeting_into_styles(styles, meeting_obj)
+        meeting_list_meta.append(
+            {"date": date_iso, "venue": venue, "venueZh": venue_zh, "races": len(meeting_obj["races"])}
+        )
+
+    # Deduplicate blackbook keeping most recent run per horse (newest first)
+    seen_bb = set()
+    blackbook_clean = []
+    for item in reversed(recent_blackbook):
+        if item["name"] not in seen_bb:
+            seen_bb.add(item["name"])
+            blackbook_clean.append(item)
+    blackbook_clean = blackbook_clean[:20]
+
+    # Finalize sectional ROI stats
+    sec_final = {}
+    for k, b in sec_eval.items():
+        n = b["runs"] or 1
+        stake = b["runs"] * 10.0
+        sec_final[k] = {
+            "label": b["label"],
+            "runs": b["runs"],
+            "wins": b["wins"],
+            "places": b["places"],
+            "winRate": round(b["wins"] / n * 100.0, 1),
+            "placeRate": round(b["places"] / n * 100.0, 1),
+            "winROI": round((b["winRet"] - stake) / stake * 100.0, 1) if stake > 0 else 0.0,
+            "placeROI": round((b["plaRet"] - stake) / stake * 100.0, 1) if stake > 0 else 0.0,
+        }
+
+    pace_final = {}
+    for k, b in pace_buckets.items():
+        n = b["races"] or 1
+        pace_final[k] = {
+            "label": b["label"],
+            "races": b["races"],
+            "frontWinRate": round(b["frontWins"] / n * 100.0, 1),
+            "closerWinRate": round(b["closerWins"] / n * 100.0, 1),
+            "frontWins": b["frontWins"],
+            "closerWins": b["closerWins"],
+        }
+
+    now_str = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
+    track_bias = {
+        "generatedAt": now_str,
+        "version": "v4.2.3",
+        "meetingsCount": len(ordered_keys),
+        "dateRange": {
+            "from": ordered_keys[0][0].replace("/", "-"),
+            "to": ordered_keys[-1][0].replace("/", "-"),
+        },
+        "totalRaces": total_races,
+        "totalRunners": total_runners,
+        "uniqueHorses": len(styles),
+        "meetings": list(reversed(meeting_list_meta)),
+        "tracks": {k: _finalize_track_bucket(v) for k, v in track_groups.items()},
+        "courses": [
+            _finalize_track_bucket(v)
+            for _, v in sorted(course_buckets.items(), key=lambda kv: -kv[1]["races"])
+            if v["races"] >= 5
+        ],
+        "paceStats": pace_final,
+        "sectionalValidation": sec_final,
+        "blackbookClosers": blackbook_clean,
+    }
+
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    (DATA_DIR / "horse_styles.json").write_text(
+        json.dumps(styles, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+    (DATA_DIR / "track_bias.json").write_text(
+        json.dumps(track_bias, ensure_ascii=False, indent=2), encoding="utf-8"
+    )
+
+    # Write human-readable Markdown summary
+    md = [
+        "# 香港賽馬 AI · 今季過往賽日大數據實戰統計（沿途走位 × 分段時間）",
+        "",
+        f"- 更新時間：`{now_str}`",
+        f"- 統計範圍：**{track_bias['dateRange']['from']} ～ {track_bias['dateRange']['to']}**（共 **{track_bias['meetingsCount']} 個賽日 / {total_races} 場賽事 / {len(styles)} 匹現役馬記憶庫**）",
+        "",
+        "## 一、主要場地偏向（頭馬真實跑法 & 檔位勝率）",
+        "| 場地 | 場數 | 前領/前置頭馬 | 居中頭馬 | 後上頭馬 | 內檔(1-5) | 中檔(6-8) | 外檔(9-14) | 大熱勝率 / 位置率 |",
+        "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
+    ]
+    for k in ("ST_AWT", "ST_TURF", "HV_TURF"):
+        t = track_bias["tracks"][k]
+        md.append(
+            f"| {t['label']} | {t['races']} | **{t['frontRate']}%** | {t['midRate']}% | {t['closerRate']}% "
+            f"| {t['innerDrawRate']}% | {t['midDrawRate']}% | {t['outerDrawRate']}% | {t['favWinRate']}% / {t['favPlaceRate']}% |"
+        )
+    md += [
+        "",
+        "## 二、各跑道欄次細分（≥5 場）",
+        "| 賽道欄次 | 場數 | 前領/前置 | 後上 | 內檔(1-5) | 外檔(9-14) | 大熱位置率 |",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for c in track_bias["courses"]:
+        md.append(
+            f"| {c['label']} | {c['races']} | {c['frontRate']}% | {c['closerRate']}% | {c['innerDrawRate']}% | {c['outerDrawRate']}% | {c['favPlaceRate']}% |"
+        )
+    md += [
+        "",
+        "## 三、分段末段時間「再出實戰」客觀驗證（零未來函數）",
+        "| 訊號組別 | 樣本數 | 獨贏勝率 | 位置率 | 獨贏平注 ROI | 位置平注 ROI |",
+        "|---|---:|---:|---:|---:|---:|",
+    ]
+    for k in ("top2CloseAll", "hiddenClosers", "posGain3", "baseline"):
+        s = sec_final[k]
+        md.append(
+            f"| {s['label']} | {s['runs']} | {s['winRate']}% | {s['placeRate']}% | **{s['winROI']:+.1f}%** | **{s['placeROI']:+.1f}%** |"
+        )
+    md += [
+        "",
+        "## 四、近期「隱藏末段追馬」黑名單追蹤（近 4 賽日跑第 4–8 名但最後 400m 全場前 2 快）",
+        "| 馬名 | 上仗日期 | 場次 | 班次/途程 | 名次 | 沿途走位 | 最後400m (全場排名) | 最後200m |",
+        "|---|---|---|---|---:|---|---:|---:|",
+    ]
+    for bb in blackbook_clean[:15]:
+        md.append(
+            f"| {bb['name']} | {bb['date']} | {bb['venue']} R{bb['raceNo']} | {bb['classLabel']} {bb['distance']}m {bb['surface']} "
+            f"| 第{bb['finishPos']} | {bb['runningPos']} | `{bb['last400']}s` (#{bb['closeRank']}) | `{bb['last200'] or '-'}s` |"
+        )
+    (DATA_DIR / "season_history_report.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    return track_bias
 
 
 class AnalyzerHTTPHandler(BaseHTTPRequestHandler):
@@ -1375,6 +2121,9 @@ class AnalyzerHTTPHandler(BaseHTTPRequestHandler):
             "/data/latest.json": ("data/latest.json", "application/json; charset=utf-8"),
             "/data/backtest_summary.json": ("data/backtest_summary.json", "application/json; charset=utf-8"),
             "/data/backtest_report.md": ("data/backtest_report.md", "text/markdown; charset=utf-8"),
+            "/data/track_bias.json": ("data/track_bias.json", "application/json; charset=utf-8"),
+            "/data/horse_styles.json": ("data/horse_styles.json", "application/json; charset=utf-8"),
+            "/data/season_history_report.md": ("data/season_history_report.md", "text/markdown; charset=utf-8"),
         }
         if parsed.path in static_map:
             fname, ctype = static_map[parsed.path]
@@ -1384,10 +2133,11 @@ class AnalyzerHTTPHandler(BaseHTTPRequestHandler):
             return self._send_json(
                 {
                     "ok": True,
-                    "version": "v4.2.2",
+                    "version": "v4.2.3",
                     "server": "hkjc_server.py",
                     "hasLatest": (DATA_DIR / "latest.json").exists(),
                     "hasBacktest": (DATA_DIR / "backtest_summary.json").exists(),
+                    "hasTrackBias": (DATA_DIR / "track_bias.json").exists(),
                 }
             )
 
@@ -1457,9 +2207,11 @@ def print_cli_summary(meeting: dict):
     print("-" * 66)
     movers = []
     for r in meeting["races"]:
+        pace = r.get("paceSummary") or {}
+        pace_tag = f"｜{pace.get('label', '')}" if pace else ""
         print(
             f"  R{r['raceNo']:02d} {r.get('postTime',''):5s} {r['classLabel']} {r['distance']}m "
-            f"{r['surface']}({r['course']}) — {r['name']}（{len(r['horses'])} 駒）"
+            f"{r['surface']}({r['course']}) — {r['name']}（{len(r['horses'])} 駒{pace_tag}）"
         )
         for h in r["horses"]:
             if h.get("earlyOdds") and h.get("winOdds") and h["earlyOdds"] > 0:
@@ -1502,10 +2254,39 @@ def print_results_summary(meeting: dict, summary: dict):
     print("=" * 66)
 
 
+def print_backfill_summary(tb: dict):
+    print("=" * 72)
+    print(
+        f"📚 今季歷史回溯完成：{tb['dateRange']['from']} ～ {tb['dateRange']['to']} "
+        f"（{tb['meetingsCount']} 個賽日 / {tb['totalRaces']} 場 / {tb['uniqueHorses']} 匹馬記憶庫）"
+    )
+    print("-" * 72)
+    for k in ("ST_AWT", "ST_TURF", "HV_TURF"):
+        t = tb["tracks"][k]
+        print(
+            f"  🏟️ {t['label']:14s} ({t['races']:3d}場)："
+            f"前領/前置 {t['frontRate']:4.1f}%｜居中 {t['midRate']:4.1f}%｜後上 {t['closerRate']:4.1f}% ｜ "
+            f"內檔 {t['innerDrawRate']:4.1f}% / 外檔 {t['outerDrawRate']:4.1f}% ｜ 大熱位率 {t['favPlaceRate']:4.1f}%"
+        )
+    print("-" * 72)
+    print("⚡ 上仗末段 400m 分段「再出實戰」驗證（零未來函數）：")
+    for k in ("top2CloseAll", "hiddenClosers", "posGain3", "baseline"):
+        s = tb["sectionalValidation"][k]
+        print(
+            f"  • {s['label']}（{s['runs']}匹）："
+            f"勝率 {s['winRate']:4.1f}%｜位置 {s['placeRate']:4.1f}%｜獨贏 ROI {s['winROI']:+6.1f}%｜位置 ROI {s['placeROI']:+6.1f}%"
+        )
+    print("=" * 72)
+    print(f"💾 已儲存：{DATA_DIR / 'horse_styles.json'}")
+    print(f"💾 已儲存：{DATA_DIR / 'track_bias.json'}")
+    print(f"📄 已輸出：{DATA_DIR / 'season_history_report.md'}")
+
+
 def main():
-    parser = argparse.ArgumentParser(description="香港賽馬 AI 統一分析器 v4.2.1 本機自動抓取與伺服器")
+    parser = argparse.ArgumentParser(description="香港賽馬 AI 統一分析器 v4.2.3 本機自動抓取與伺服器")
     parser.add_argument("--fetch", action="store_true", help="抓取賽前官方排位與實時賠率（供排程使用）")
     parser.add_argument("--results", action="store_true", help="抓取賽後馬會官方賽果、沿途走位、派彩並更新累計回測報告")
+    parser.add_argument("--backfill", type=int, default=0, metavar="N", help="回溯抓取今季最近 N 個香港本地賽日（含分段時間）並生成 horse_styles.json 與 track_bias.json")
     parser.add_argument("--allow-pending", action="store_true", help="若目標賽日尚未完場／未公佈賽果，優雅結束（exit 0，供定時排程用）")
     parser.add_argument("--stage", type=int, choices=[0, 1, 2], default=0, help="1=階段一鎖定早盤基準, 2=階段二比對臨場賠率")
     parser.add_argument("--date", type=str, default=None, help="指定賽事日期 (YYYY-MM-DD)，預設自動偵測最新本地賽日")
@@ -1513,6 +2294,11 @@ def main():
     parser.add_argument("--host", type=str, default="127.0.0.1", help="伺服器監聽位址 (預設 127.0.0.1)")
     parser.add_argument("--port", type=int, default=8787, help="伺服器埠號 (預設 8787)")
     args = parser.parse_args()
+
+    if args.backfill and args.backfill > 0:
+        tb = backfill_season_history(max_meetings=args.backfill)
+        print_backfill_summary(tb)
+        return
 
     if args.results:
         try:
@@ -1532,7 +2318,7 @@ def main():
 
     server = ThreadingHTTPServer((args.host, args.port), AnalyzerHTTPHandler)
     print("=" * 66)
-    print("🏇 香港賽馬 AI 統一分析器 v4.2.1 本機自動抓取伺服器已啟動")
+    print("🏇 香港賽馬 AI 統一分析器 v4.2.3 本機自動抓取伺服器已啟動")
     print(f"🌐 請用瀏覽器開啟： http://{args.host}:{args.port}/")
     print(f"📂 數據儲存目錄：   {DATA_DIR}")
     print("按 Ctrl+C 停止伺服器")

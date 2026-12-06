@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>香港賽馬 AI 統一分析器 v4.2.2 · ST 統一強化版 × 聰明錢落飛追蹤</title>
-  <meta name="description" content="香港賽馬 AI 量化分析系統 v4.2.2：ST 統一強化版評分引擎、三層聰明錢落飛追蹤、過關智能風控濾網及驗證版 $40 六環彩配置工具。" />
+  <title>香港賽馬 AI 統一分析器 v4.2.3 · ST 統一強化版 × 聰明錢落飛 × 分段步速</title>
+  <meta name="description" content="香港賽馬 AI 量化分析系統 v4.2.3：ST 統一強化版評分引擎、三層聰明錢落飛追蹤、今季分段步速大數據、過關智能風控濾網及驗證版 $40 六環彩配置工具。" />
   <!-- PWA & iOS Home Screen App Icon -->
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#065f46" />
@@ -408,6 +408,7 @@
     .b-red { background: var(--danger-soft); color: var(--danger); }
     .b-orange { background: var(--warning-soft); color: var(--warning); }
     .b-blue { background: var(--info-soft); color: var(--info); }
+    .b-purple { background: rgba(168, 85, 247, 0.16); color: #c084fc; }
     .b-gray { background: rgba(142, 163, 183, 0.14); color: var(--text-muted); }
 
     /* Table */
@@ -690,7 +691,7 @@
         <div>
           <h1>
             香港賽馬 AI 統一分析器
-            <span class="ver-tag">v4.2.2 · ST 統一強化版</span>
+            <span class="ver-tag">v4.2.3 · ST 統一強化版</span>
           </h1>
           <div class="brand-sub" id="meeting-subtitle">2026-12-06 沙田日賽 · 混合賽道（泥地 / 草地 C+3）</div>
         </div>
@@ -1524,6 +1525,14 @@
 
           const rowCls = h.isLiveDrop ? 'live-active' : (h.aiRank === 1 ? 'rank-1' : (h.aiRank === 2 ? 'rank-2' : ''));
           const pctBar = Math.min(100, Math.round((h.totalScore / Math.max(95, maxScore)) * 100));
+          const secBadge = (h.lastCloseRank != null && h.lastCloseRank <= 2)
+            ? `<span class="badge b-purple" title="上仗最後400米全場第${h.lastCloseRank}快 (${h.lastClose400 || '-'}s)">⚡ 上仗末段#${h.lastCloseRank} (${h.lastClose400 ? h.lastClose400.toFixed(2) + 's' : ''})</span>`
+            : (h.lastPosGain != null && h.lastPosGain >= 3
+              ? `<span class="badge b-blue" title="上仗最後400米連過${h.lastPosGain}匹">🚀 上仗追+${h.lastPosGain}位</span>`
+              : '');
+          const replayLink = h.lastRaceUrl
+            ? ` · <a href="${esc(h.lastRaceUrl)}" target="_blank" rel="noopener" style="color:var(--info);text-decoration:none;font-weight:600;" title="開啟馬會官方上仗賽果／鳥瞰重溫頁">🎬 上仗重溫</a>`
+            : '';
 
           return `
             <tr class="${rowCls}">
@@ -1536,14 +1545,15 @@
                   <span>${esc(h.name)}</span>
                   ${finishBadge}
                 </div>
-                <div class="horse-sub">${esc(h.jockey)} / ${esc(h.trainer)} · ${h.age || '-'}歲 · 近績 <span class="tabular">${esc(h.form || '-')}</span></div>
+                <div class="horse-sub">${esc(h.jockey)} / ${esc(h.trainer)} · ${h.age || '-'}歲 · 近績 <span class="tabular">${esc(h.form || '-')}</span>${replayLink}</div>
                 <div class="tag-row">
+                  ${secBadge}
                   ${h.tags.map(t => `<span class="badge ${t.cls}">${esc(t.text)}</span>`).join('')}
                 </div>
               </td>
               <td>
                 <div class="tabular" style="font-weight:700;">${h.draw} 檔</div>
-                <div class="muted" style="font-size:12px;">${esc(h.runStyle || '居中')}</div>
+                <div class="muted" style="font-size:12px;">${esc(h.runStyle || '居中')}${h.styleSource === 'official' ? ' <span style="color:var(--primary);font-size:10px;" title="來自今季馬會官方沿途走位紀錄">✓實</span>' : ''}</div>
               </td>
               <td>
                 <div class="tabular" style="font-weight:700;color:${h.weight <= 120 ? 'var(--gold)' : 'var(--text)'}">${h.weight} 磅</div>
@@ -1578,6 +1588,34 @@
             </tr>`;
         }).join('');
 
+        const paceBadge = currentRace.paceSummary
+          ? `<span class="badge ${currentRace.paceSummary.code === 'slow' ? 'b-gold' : (currentRace.paceSummary.code === 'fast' ? 'b-purple' : 'b-gray')}" title="前領${currentRace.paceSummary.leaders}匹 / 前置${currentRace.paceSummary.onPace}匹 / 後上${currentRace.paceSummary.closers}匹（官方真實跑法覆蓋 ${currentRace.paceSummary.officialCount} 駒）">${currentRace.paceSummary.code === 'slow' ? '🐢' : (currentRace.paceSummary.code === 'fast' ? '⚡' : '⏱️')} ${esc(currentRace.paceSummary.label)}</span>`
+          : '';
+
+        const finishedRunners = (currentRace.horses || []).filter(h => h.finishPos != null && h.finishPos <= 3).sort((a, b) => a.finishPos - b.finishPos);
+        const raceCompareBanner = finishedRunners.length ? (() => {
+          const ai3 = (currentRace.horses || []).slice(0, 3);
+          const ai3Nos = new Set(ai3.map(x => x.no));
+          const offNos = new Set(finishedRunners.map(x => x.no));
+          const hitCnt = [...ai3Nos].filter(n => offNos.has(n)).length;
+          const medal = (p) => p === 1 ? '🥇' : (p === 2 ? '🥈' : (p === 3 ? '🥉' : `第${p}`));
+          return `
+            <div style="margin-bottom:12px;padding:10px 14px;border-radius:10px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.06);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--primary);margin-bottom:4px;">⚔️ 賽前 AI Top 3 預測（三甲命中 ${hitCnt}/3）</div>
+                <div style="font-size:12px;display:flex;flex-direction:column;gap:3px;">
+                  ${ai3.map(x => `<div><strong>AI #${x.aiRank}</strong> #${x.no} ${esc(x.name)} <span class="dim tabular">(${x.totalScore.toFixed(1)}分 / ${x.winOdds}倍)</span> → <strong style="color:${x.finishPos <= 3 ? 'var(--gold)' : 'var(--text-muted)'};">${x.finishPos != null ? medal(x.finishPos) : '-'}</strong></div>`).join('')}
+                </div>
+              </div>
+              <div>
+                <div style="font-size:11px;font-weight:700;color:var(--gold);margin-bottom:4px;">🏁 官方三甲賽果（標註賽前 AI 排名）</div>
+                <div style="font-size:12px;display:flex;flex-direction:column;gap:3px;">
+                  ${finishedRunners.map(x => `<div><strong>${medal(x.finishPos)}</strong> #${x.no} ${esc(x.name)} <span class="dim tabular">(${x.draw}檔 / ${x.winOdds}倍)</span> · <span class="badge ${x.aiRank <= 3 ? 'b-green' : 'b-gray'}" style="padding:1px 6px;font-size:11px;">賽前 AI #${x.aiRank}${x.aiRank === 1 ? ' ✅' : ''}</span></div>`).join('')}
+                </div>
+              </div>
+            </div>`;
+        })() : '';
+
         container.innerHTML = `
           ${stripHtml}
           <div class="card">
@@ -1587,6 +1625,7 @@
                   R${currentRace.raceNo} · ${esc(currentRace.name)}
                   <span class="badge b-blue">${esc(currentRace.classLabel)} · ${currentRace.distance}m</span>
                   <span class="badge b-gray">${esc(currentRace.surface)} (${esc(currentRace.course || '-')})</span>
+                  ${paceBadge}
                   ${currentRace.excludedReasons.map(r => `<span class="badge b-red">🚫 ${esc(r)}</span>`).join('')}
                   ${currentRace.isOpenChaosRace ? '<span class="badge b-orange">⚠️ 混戰大熱偏冷·宜防爆冷</span>' : ''}
                   ${sixLeg ? `<span class="badge ${sixLeg.isDouble ? 'b-gold' : 'b-green'}">${sixLeg.isDouble ? '六環彩：防爆冷雙膽關' : '六環彩：優勢單膽關'}</span>` : ''}
@@ -1607,6 +1646,8 @@
                 </div>
               </div>
             </div>
+
+            ${raceCompareBanner}
 
             <div class="table-wrap">
               <table>
@@ -1887,19 +1928,33 @@
       }
 
       let cloudBacktest = null;
+      let cloudTrackBias = null;
       let reviewDayTab = 'st1206';
 
       async function fetchBacktestSummary() {
         if (window.location.protocol === 'file:') return;
+        let updated = false;
         try {
           const r = await fetch(`./data/backtest_summary.json?t=${Date.now()}`, { cache: 'no-store' });
-          if (!r.ok) return;
-          const data = await r.json();
-          if (data && data.totals && Array.isArray(data.meetings)) {
-            cloudBacktest = data;
-            renderAll();
+          if (r.ok) {
+            const data = await r.json();
+            if (data && data.totals && Array.isArray(data.meetings)) {
+              cloudBacktest = data;
+              updated = true;
+            }
           }
         } catch (e) {}
+        try {
+          const r2 = await fetch(`./data/track_bias.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (r2.ok) {
+            const tb = await r2.json();
+            if (tb && tb.tracks && tb.totalRaces) {
+              cloudTrackBias = tb;
+              updated = true;
+            }
+          }
+        } catch (e) {}
+        if (updated) renderAll();
       }
 
       function renderReviewTab(analysis) {
@@ -1995,6 +2050,85 @@
               </div>` : ''}
           </div>` : '';
 
+        const tb = cloudTrackBias;
+        const seasonTrackBiasHtml = tb ? `
+          <div class="card" style="margin-bottom:14px;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">🏟️ 今季 ${tb.meetingsCount} 個賽日大數據：場地偏向 × 官方分段末段驗證</h3>
+                <div class="dim" style="font-size:12px;">統計區間：${esc(tb.dateRange?.from)} ～ ${esc(tb.dateRange?.to)}（共 ${tb.totalRaces} 場 / ${tb.uniqueHorses} 匹現役馬真實跑法記憶庫 · 自動同步 data/track_bias.json）</div>
+              </div>
+              <span class="badge b-purple">${tb.totalRaces} 場歷史樣本</span>
+            </div>
+            <div class="table-wrap" style="margin-bottom:14px;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>場地類型</th><th>場數</th><th>前領/前置頭馬</th><th>居中頭馬</th><th>後上頭馬</th><th>內檔 (1-5)</th><th>中檔 (6-8)</th><th>外檔 (9-14)</th><th>大熱勝 / 位率</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${['ST_AWT', 'ST_TURF', 'HV_TURF'].map(k => tb.tracks[k]).filter(Boolean).map(t => `
+                    <tr>
+                      <td style="font-weight:700;">${esc(t.label)}</td>
+                      <td class="tabular">${t.races}</td>
+                      <td class="tabular" style="color:${t.frontRate >= 50 ? 'var(--gold)' : 'var(--text)'};font-weight:700;">${t.frontRate}%</td>
+                      <td class="tabular">${t.midRate}%</td>
+                      <td class="tabular" style="color:${t.closerRate >= 35 ? 'var(--primary)' : 'var(--text)'};font-weight:600;">${t.closerRate}%</td>
+                      <td class="tabular">${t.innerDrawRate}%</td>
+                      <td class="tabular">${t.midDrawRate}%</td>
+                      <td class="tabular">${t.outerDrawRate}%</td>
+                      <td class="tabular">${t.favWinRate}% / <strong>${t.favPlaceRate}%</strong></td>
+                    </tr>
+                  `).join('')}
+                </tbody>
+              </table>
+            </div>
+            ${tb.sectionalValidation ? `
+              <div style="font-weight:700;font-size:13px;margin-bottom:8px;">⚡ 官方分段末段 400m「再出實戰」客觀驗證（零未來函數）</div>
+              <div class="table-wrap" style="margin-bottom:14px;">
+                <table>
+                  <thead>
+                    <tr><th>末段分段訊號</th><th>再出樣本</th><th>獨贏勝率</th><th>位置率</th><th>獨贏平注 ROI</th><th>位置平注 ROI</th></tr>
+                  </thead>
+                  <tbody>
+                    ${['top2CloseAll', 'hiddenClosers', 'posGain3', 'baseline'].map(k => tb.sectionalValidation[k]).filter(Boolean).map(s => `
+                      <tr>
+                        <td style="font-weight:600;">${esc(s.label)}</td>
+                        <td class="tabular">${s.runs} 匹</td>
+                        <td class="tabular">${s.winRate}%</td>
+                        <td class="tabular">${s.placeRate}%</td>
+                        <td class="tabular" style="color:${s.winROI >= 0 ? 'var(--primary)' : 'var(--text-muted)'};font-weight:700;">${s.winROI >= 0 ? '+' : ''}${s.winROI}%</td>
+                        <td class="tabular" style="color:${s.placeROI >= 0 ? 'var(--primary)' : 'var(--text-muted)'};font-weight:700;">${s.placeROI >= 0 ? '+' : ''}${s.placeROI}%</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>` : ''}
+            ${tb.blackbookClosers && tb.blackbookClosers.length ? `
+              <div style="font-weight:700;font-size:13px;margin-bottom:8px;">🎯 近期「隱藏末段追馬」黑名單（近 4 賽日跑第 4–8 名但最後 400m 全場前 2 快）</div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th>馬名</th><th>上仗賽日</th><th>班次 / 途程</th><th>名次 / 走位</th><th>最後 400m</th><th>最後 200m</th><th>馬會重溫</th></tr>
+                  </thead>
+                  <tbody>
+                    ${tb.blackbookClosers.slice(0, 10).map(bb => `
+                      <tr>
+                        <td style="font-weight:700;">${esc(bb.name)}</td>
+                        <td class="tabular">${esc(bb.date)} ${esc(bb.venue)} R${bb.raceNo}</td>
+                        <td><span class="badge b-gray">${esc(bb.classLabel)} ${bb.distance}m ${esc(bb.surface)}</span></td>
+                        <td class="tabular">第${bb.finishPos} (${esc(bb.runningPos)})</td>
+                        <td class="tabular" style="color:#c084fc;font-weight:700;">${bb.last400}s (#${bb.closeRank})</td>
+                        <td class="tabular">${bb.last200 ? bb.last200 + 's' : '-'}</td>
+                        <td><a href="${esc(bb.resultUrl)}" target="_blank" rel="noopener" class="btn btn-sm" style="text-decoration:none;">🎬 重溫</a></td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>` : ''}
+          </div>` : '';
+
         const activeRows = reviewDayTab === 'st1206' ? st1206Results : hvResults;
 
         container.innerHTML = `
@@ -2030,6 +2164,7 @@
           </div>
 
           ${liveBacktestHtml}
+          ${seasonTrackBiasHtml}
 
           <!-- Dec 6 Key Findings vs Dec 2 A/B Summary -->
           <div class="grid-2" style="margin-bottom:14px;">
@@ -2086,44 +2221,168 @@
             </div>
           </div>
 
-          <!-- Switchable Official Results Table (Dec 6 Sha Tin / Dec 2 Happy Valley) -->
-          <div class="card">
-            <div class="card-header">
-              <h3 class="card-title">🏁 ${reviewDayTab === 'st1206' ? '2026-12-06 沙田日賽 · 全日 11 場官方賽果與覆盤對照' : '2026-12-02 跑馬地夜賽 · 全晚 9 場官方賽果與雙模型對照'}</h3>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button class="btn btn-sm ${reviewDayTab === 'st1206' ? 'btn-primary' : ''}" data-action="switch-review-day" data-day="st1206">📅 12/6 沙田 (11場)</button>
-                <button class="btn btn-sm ${reviewDayTab === 'hv1202' ? 'btn-primary' : ''}" data-action="switch-review-day" data-day="hv1202">📅 12/2 跑馬地 (9場)</button>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th style="width:54px;">場次</th>
-                    <th style="width:118px;">班次 / 途程</th>
-                    <th>冠軍 (檔/獨贏)</th>
-                    <th>亞軍 (檔/獨贏)</th>
-                    <th>季軍 (檔/獨贏)</th>
-                    <th>殿軍 (檔/獨贏)</th>
-                    <th>AI 模型與聰明錢實戰表現</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${activeRows.map(row => `
-                    <tr>
-                      <td class="tabular" style="font-weight:700;">${row.r}</td>
-                      <td><span class="badge b-gray">${row.cls}</span></td>
-                      <td style="font-weight:600;">${row.w1}</td>
-                      <td>${row.w2}</td>
-                      <td>${row.w3}</td>
-                      <td class="muted">${row.w4}</td>
-                      <td style="color:${row.ok === 'hit' ? 'var(--primary)' : (row.ok === 'warn' ? 'var(--gold)' : (row.ok === 'miss' ? 'var(--danger)' : 'var(--text-muted)'))};font-weight:600;">${row.note}</td>
-                    </tr>
-                  `).join('')}
-                </tbody>
-              </table>
-            </div>
-          </div>
+          <!-- Automatic Pre-Race AI Analysis vs Official Results Race-by-Race Comparison -->
+          ${(() => {
+            const cbMeetings = (cloudBacktest && Array.isArray(cloudBacktest.meetings))
+              ? [...cloudBacktest.meetings].filter(m => Array.isArray(m.raceComparisons) && m.raceComparisons.length).sort((a, b) => String(b.date).localeCompare(String(a.date)))
+              : [];
+
+            if (cbMeetings.length) {
+              const selectedMeeting = cbMeetings.find(m => m.meetingId === reviewDayTab) || cbMeetings[0];
+              const medal = (p) => p === 1 ? '🥇' : (p === 2 ? '🥈' : (p === 3 ? '🥉' : (p != null ? `第${p}` : '-')));
+              const fmtDrop = (d) => (d != null && d >= 15) ? ` <span class="badge b-orange" style="padding:1px 5px;font-size:10px;">🔥-${d}%</span>` : ((d != null && d <= -20) ? ` <span class="badge b-red" style="padding:1px 5px;font-size:10px;">🧊+${Math.abs(d)}%</span>` : '');
+
+              return `
+                <div class="card">
+                  <div class="card-header">
+                    <div>
+                      <h3 class="card-title">⚔️ 賽前 AI 分析 vs 官方賽果 · 逐場對比（${esc(selectedMeeting.date)} ${esc(selectedMeeting.venue)}）</h3>
+                      <div class="dim" style="font-size:12px;">每次完場自動由 data/backtest_summary.json 更新 · 直接對照賽前 AI Top 3、過關/六環彩角色與官方三甲派彩</div>
+                    </div>
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      ${cbMeetings.map(m => `
+                        <button class="btn btn-sm ${m.meetingId === selectedMeeting.meetingId ? 'btn-primary' : ''}" data-action="switch-review-day" data-day="${esc(m.meetingId)}">
+                          📅 ${esc(m.date.slice(5))} ${m.venueCode === 'HV' ? '跑馬地' : '沙田'} (${m.totalRaces}場)
+                        </button>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <div class="kpi-strip" style="margin-bottom:12px;">
+                    <div class="kpi-box">
+                      <div class="kpi-label">非五班正選獨贏 / 位置</div>
+                      <div class="kpi-value tabular" style="color:var(--primary);">${selectedMeeting.top1Wins} 勝 / ${selectedMeeting.top1Places} 位</div>
+                      <div class="dim" style="font-size:11px;">共 ${selectedMeeting.nonClass5Races} 場 · 位置 ROI ${selectedMeeting.placeROI >= 0 ? '+' : ''}${selectedMeeting.placeROI}%</div>
+                    </div>
+                    <div class="kpi-box">
+                      <div class="kpi-label">AI Top 3 捉中頭馬</div>
+                      <div class="kpi-value tabular" style="color:var(--gold);">${selectedMeeting.top3WinnerHits ?? '-'} / ${selectedMeeting.totalRaces} 場</div>
+                      <div class="dim" style="font-size:11px;">頭馬落入賽前 AI 前三名之場數</div>
+                    </div>
+                    <div class="kpi-box">
+                      <div class="kpi-label">穩陣 2 串 1 過關</div>
+                      <div class="kpi-value tabular" style="font-size:15px;">${esc(selectedMeeting.parlay2Summary)}</div>
+                      <div class="dim" style="font-size:11px;">自動過濾五班及 2000m+</div>
+                    </div>
+                    <div class="kpi-box">
+                      <div class="kpi-label">$40 六環彩 (4單+2雙)</div>
+                      <div class="kpi-value tabular" style="color:var(--gold);">${esc(selectedMeeting.sixUpHits)} 關</div>
+                      <div class="dim" style="font-size:11px;">最後 6 場正膽／防爆冷雙膽</div>
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table>
+                      <thead>
+                        <tr>
+                          <th style="width:128px;">場次 / 賽前角色</th>
+                          <th>🤖 賽前 AI Top 3 預測（分數 / 賠率 → 結果）</th>
+                          <th>🏁 官方三甲賽果（標註賽前 AI 排名）</th>
+                          <th style="width:170px;">對比結算 & 重溫</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        ${selectedMeeting.raceComparisons.map(rc => {
+                          const roleBadge = rc.parlayRole === '穩陣2串1膽'
+                            ? '<span class="badge b-green">🛡️ 穩陣2串1膽</span>'
+                            : (rc.parlayRole === '進取3串1膽'
+                              ? '<span class="badge b-blue">🔥 進取3串1膽</span>'
+                              : (rc.parlayRole ? `<span class="badge b-gray">🚫 ${esc(rc.parlayRole)}</span>` : ''));
+                          const sixBadge = rc.sixUp
+                            ? `<span class="badge ${rc.sixUp.hit ? 'b-gold' : 'b-red'}">${rc.sixUp.isDouble ? '六環雙膽' : '六環單膽'} ${rc.sixUp.hit ? '✅' : '❌'}</span>`
+                            : '';
+                          const t1 = rc.aiTop3[0];
+                          const verdictTxt = rc.isClass5
+                            ? `<span class="muted">五班避戰</span>`
+                            : (rc.top1Win
+                              ? `<span style="color:var(--gold);font-weight:700;">✅ 正選勝出${t1?.winDiv ? ' ($' + t1.winDiv + ')' : ''}</span>`
+                              : (rc.top1Place
+                                ? `<span style="color:var(--primary);font-weight:700;">✅ 正選入位${t1?.placeDiv ? ' ($' + t1.placeDiv + ')' : ''}</span>`
+                                : `<span style="color:var(--danger);font-weight:600;">❌ 正選未入三甲 (第${t1?.finishPos ?? '-'})</span>`));
+                          return `
+                            <tr>
+                              <td>
+                                <div class="tabular" style="font-weight:700;">R${rc.raceNo} · ${esc(rc.classLabel)}</div>
+                                <div class="dim" style="font-size:11px;">${rc.distance}m ${esc(rc.surface)} (${esc(rc.course || '-')})</div>
+                                <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">${roleBadge}${sixBadge}</div>
+                              </td>
+                              <td>
+                                <div style="display:flex;flex-direction:column;gap:4px;font-size:12px;">
+                                  ${rc.aiTop3.map(h => `
+                                    <div>
+                                      <span class="badge ${h.rank === 1 ? 'b-green' : 'b-gray'}" style="padding:1px 5px;font-size:10px;">AI #${h.rank}</span>
+                                      <strong>#${h.no} ${esc(h.name)}</strong>
+                                      <span class="dim tabular">(${h.score}分 / ${h.odds}倍)</span>${fmtDrop(h.dropPct)}
+                                      → <strong style="color:${h.finishPos <= 3 ? 'var(--gold)' : 'var(--text-muted)'};">${medal(h.finishPos)}</strong>
+                                    </div>
+                                  `).join('')}
+                                  ${rc.sixUp && rc.sixUp.isDouble && rc.sixUp.backup ? `<div class="dim" style="font-size:11px;">🛡️ 六環防冷腳：#${rc.sixUp.backup.no} ${esc(rc.sixUp.backup.name)} → ${medal(rc.sixUp.backup.finishPos)}</div>` : ''}
+                                </div>
+                              </td>
+                              <td>
+                                <div style="display:flex;flex-direction:column;gap:4px;font-size:12px;">
+                                  ${rc.officialTop3.map(h => `
+                                    <div>
+                                      <strong>${medal(h.pos)} #${h.no} ${esc(h.name)}</strong>
+                                      <span class="dim tabular">(${h.draw}檔/${esc(h.style)}/${h.odds}倍)</span>
+                                      <span class="badge ${h.aiRank <= 3 ? 'b-green' : 'b-gray'}" style="padding:1px 5px;font-size:10px;">賽前AI #${h.aiRank ?? '-'}</span>${fmtDrop(h.dropPct)}
+                                    </div>
+                                  `).join('')}
+                                </div>
+                              </td>
+                              <td>
+                                <div style="font-size:12px;margin-bottom:4px;">${verdictTxt}</div>
+                                <div class="dim" style="font-size:11px;margin-bottom:6px;">
+                                  AI前三中三甲：<strong>${rc.top3HitCount}/3</strong>${rc.top3HitWinner ? ' · 🎯捉中頭馬' : ''}
+                                </div>
+                                ${rc.resultUrl ? `<a href="${esc(rc.resultUrl)}" target="_blank" rel="noopener" class="btn btn-sm" style="text-decoration:none;">🎬 馬會重溫</a>` : ''}
+                              </td>
+                            </tr>`;
+                        }).join('')}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>`;
+            }
+
+            // Offline file:// fallback
+            return `
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">⚔️ ${reviewDayTab === 'hv1202' ? '2026-12-02 跑馬地夜賽 · 全晚 9 場官方賽果與雙模型對照' : '2026-12-06 沙田日賽 · 全日 11 場官方賽果與覆盤對照'}</h3>
+                  <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                    <button class="btn btn-sm ${reviewDayTab !== 'hv1202' ? 'btn-primary' : ''}" data-action="switch-review-day" data-day="st1206">📅 12/6 沙田 (11場)</button>
+                    <button class="btn btn-sm ${reviewDayTab === 'hv1202' ? 'btn-primary' : ''}" data-action="switch-review-day" data-day="hv1202">📅 12/2 跑馬地 (9場)</button>
+                  </div>
+                </div>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th style="width:54px;">場次</th>
+                        <th style="width:118px;">班次 / 途程</th>
+                        <th>冠軍 (檔/獨贏)</th>
+                        <th>亞軍 (檔/獨贏)</th>
+                        <th>季軍 (檔/獨贏)</th>
+                        <th>殿軍 (檔/獨贏)</th>
+                        <th>AI 模型與聰明錢實戰表現</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      ${activeRows.map(row => `
+                        <tr>
+                          <td class="tabular" style="font-weight:700;">${row.r}</td>
+                          <td><span class="badge b-gray">${row.cls}</span></td>
+                          <td style="font-weight:600;">${row.w1}</td>
+                          <td>${row.w2}</td>
+                          <td>${row.w3}</td>
+                          <td class="muted">${row.w4}</td>
+                          <td style="color:${row.ok === 'hit' ? 'var(--primary)' : (row.ok === 'warn' ? 'var(--gold)' : (row.ok === 'miss' ? 'var(--danger)' : 'var(--text-muted)'))};font-weight:600;">${row.note}</td>
+                        </tr>
+                      `).join('')}
+                    </tbody>
+                  </table>
+                </div>
+              </div>`;
+          })()}
         `;
       }
 
@@ -2179,6 +2438,13 @@
               placeOdds: h.placeOdds != null && Number(h.placeOdds) > 1 ? Number(h.placeOdds) : undefined,
               runStyle: String(h.runStyle ?? h.style ?? '居中'),
               styleSource: h.styleSource || undefined,
+              styleRuns: h.styleRuns != null ? Number(h.styleRuns) : undefined,
+              lastClose400: h.lastClose400 != null ? Number(h.lastClose400) : undefined,
+              lastClose200: h.lastClose200 != null ? Number(h.lastClose200) : undefined,
+              lastCloseRank: h.lastCloseRank != null ? Number(h.lastCloseRank) : undefined,
+              lastPosGain: h.lastPosGain != null ? Number(h.lastPosGain) : undefined,
+              lastRaceDate: h.lastRaceDate || undefined,
+              lastRaceUrl: h.lastRaceUrl || undefined,
               scratched: !!h.scratched,
               age: Number(h.age ?? 5),
               starts: h.starts != null ? Number(h.starts) : 12,
@@ -2194,6 +2460,7 @@
             distance: Number(r.distance ?? 1200),
             surface: String(r.surface ?? '草地'),
             course: String(r.course ?? '-'),
+            paceSummary: r.paceSummary || undefined,
             scratchedHorses: Array.isArray(r.scratchedHorses) ? r.scratchedHorses : undefined,
             horses: runners
           };
