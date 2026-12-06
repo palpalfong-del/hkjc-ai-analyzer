@@ -1,0 +1,59 @@
+{
+  "generatedAt": "2026-12-06 14:13",
+  "version": "v4.2.1",
+  "disciplineReady": false,
+  "totals": {
+    "completedMeetings": 1,
+    "targetMeetings": 3,
+    "totalRaces": 11,
+    "nonClass5Races": 9,
+    "top1Wins": 2,
+    "top1Places": 7,
+    "top1WinStake": 90.0,
+    "top1WinReturn": 77.5,
+    "top1PlaceStake": 90.0,
+    "top1PlaceReturn": 113.0,
+    "smartDrop20Count": 15,
+    "smartDrop20Wins": 5,
+    "smartDrop20Places": 7,
+    "smartDrop20WinReturn": 387.0,
+    "surfaceStyle": {
+      "草地": {
+        "前領/前置": 2,
+        "居中": 2,
+        "後上": 1
+      },
+      "泥地": {
+        "前領/前置": 4,
+        "居中": 0,
+        "後上": 2
+      }
+    },
+    "drawZones": {
+      "內檔(1-5)": 3,
+      "中檔(6-8)": 7,
+      "外檔(9-14)": 1
+    },
+    "top1WinRate": 22.2,
+    "top1PlaceRate": 77.8,
+    "top1WinROI": -13.9,
+    "top1PlaceROI": 25.6,
+    "smartDrop20WinROI": 158.0
+  },
+  "meetings": [
+    {
+      "meetingId": "ST_20261206",
+      "date": "2026-12-06",
+      "venue": "沙田日賽 (ST)",
+      "track": "泥草混合（全天候泥地 / 草地 C+3）",
+      "totalRaces": 11,
+      "nonClass5Races": 9,
+      "top1Wins": 2,
+      "top1Places": 7,
+      "winROI": -13.9,
+      "placeROI": 25.6,
+      "parlay2Summary": "0勝/2入位 (共2關)",
+      "sixUpHits": "4/6"
+    }
+  ]
+}

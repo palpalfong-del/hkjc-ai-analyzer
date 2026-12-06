@@ -4,7 +4,7 @@
   "venue": "沙田日賽 (ST)",
   "venueCode": "ST",
   "track": "泥草混合（全天候泥地 / 草地 C+3）",
-  "stageLabel": "階段二 · 官方實時賠率已更新並對比早盤基準（2026-12-06 05:19）",
+  "stageLabel": "✅ 官方賽果已核對（2026-12-06 14:13 · 含沿途走位與實際派彩）",
   "oddsOpenRaces": 11,
   "totalRaces": 11,
   "fetchedAt": "2026-12-06 05:19",
@@ -37,7 +37,12 @@
           "winOdds": 6.4,
           "placeOdds": 2.0,
           "tipsIndex": 60.3,
-          "earlyOdds": 5.0
+          "earlyOdds": 5.0,
+          "finishPos": 7,
+          "runningPos": "3 3 7",
+          "actualRunStyle": "前置",
+          "finishTime": "1:09.79",
+          "officialWinOdds": 6.4
         },
         {
           "no": 2,
@@ -55,7 +60,12 @@
           "winOdds": 24.0,
           "placeOdds": 7.7,
           "tipsIndex": 44.4,
-          "earlyOdds": 11.0
+          "earlyOdds": 11.0,
+          "finishPos": 9,
+          "runningPos": "9 10 9",
+          "actualRunStyle": "後上",
+          "finishTime": "1:09.89",
+          "officialWinOdds": 24.0
         },
         {
           "no": 3,
@@ -73,7 +83,12 @@
           "winOdds": 16.0,
           "placeOdds": 4.6,
           "tipsIndex": 47.8,
-          "earlyOdds": 13.0
+          "earlyOdds": 13.0,
+          "finishPos": 11,
+          "runningPos": "11 9 11",
+          "actualRunStyle": "後上",
+          "finishTime": "1:09.95",
+          "officialWinOdds": 16.0
         },
         {
           "no": 4,
@@ -91,7 +106,12 @@
           "winOdds": 14.0,
           "placeOdds": 4.6,
           "tipsIndex": 49.0,
-          "earlyOdds": 9.7
+          "earlyOdds": 9.7,
+          "finishPos": 8,
+          "runningPos": "12 11 8",
+          "actualRunStyle": "後上",
+          "finishTime": "1:09.86",
+          "officialWinOdds": 14.0
         },
         {
           "no": 5,
@@ -109,7 +129,13 @@
           "winOdds": 10.0,
           "placeOdds": 3.3,
           "tipsIndex": 49.0,
-          "earlyOdds": 9.3
+          "earlyOdds": 9.3,
+          "finishPos": 3,
+          "runningPos": "6 6 3",
+          "actualRunStyle": "居中",
+          "finishTime": "1:09.36",
+          "officialWinOdds": 10.0,
+          "officialPlaceDiv": 33.5
         },
         {
           "no": 6,
@@ -127,7 +153,12 @@
           "winOdds": 12.0,
           "placeOdds": 3.7,
           "tipsIndex": 48.4,
-          "earlyOdds": 7.3
+          "earlyOdds": 7.3,
+          "finishPos": 10,
+          "runningPos": "7 8 10",
+          "actualRunStyle": "後上",
+          "finishTime": "1:09.95",
+          "officialWinOdds": 12.0
         },
         {
           "no": 7,
@@ -145,7 +176,12 @@
           "winOdds": 3.9,
           "placeOdds": 1.7,
           "tipsIndex": 71.4,
-          "earlyOdds": 9.7
+          "earlyOdds": 9.7,
+          "finishPos": 6,
+          "runningPos": "4 4 6",
+          "actualRunStyle": "前置",
+          "finishTime": "1:09.77",
+          "officialWinOdds": 3.9
         },
         {
           "no": 8,
@@ -163,7 +199,14 @@
           "winOdds": 12.0,
           "placeOdds": 4.0,
           "tipsIndex": 50.4,
-          "earlyOdds": 22.0
+          "earlyOdds": 22.0,
+          "finishPos": 1,
+          "runningPos": "1 1 1",
+          "actualRunStyle": "前領",
+          "finishTime": "1:08.99",
+          "officialWinOdds": 12.0,
+          "officialWinDiv": 123.0,
+          "officialPlaceDiv": 40.0
         },
         {
           "no": 9,
@@ -181,7 +224,12 @@
           "winOdds": 4.3,
           "placeOdds": 1.6,
           "tipsIndex": 64.2,
-          "earlyOdds": 5.0
+          "earlyOdds": 5.0,
+          "finishPos": 4,
+          "runningPos": "5 5 4",
+          "actualRunStyle": "居中",
+          "finishTime": "1:09.59",
+          "officialWinOdds": 4.3
         },
         {
           "no": 10,
@@ -199,7 +247,13 @@
           "winOdds": 19.0,
           "placeOdds": 4.5,
           "tipsIndex": 48.0,
-          "earlyOdds": 11.0
+          "earlyOdds": 11.0,
+          "finishPos": 2,
+          "runningPos": "8 7 2",
+          "actualRunStyle": "後上",
+          "finishTime": "1:09.22",
+          "officialWinOdds": 19.0,
+          "officialPlaceDiv": 45.5
         },
         {
           "no": 11,
@@ -217,7 +271,12 @@
           "winOdds": 20.0,
           "placeOdds": 5.8,
           "tipsIndex": 45.7,
-          "earlyOdds": 31.0
+          "earlyOdds": 31.0,
+          "finishPos": 12,
+          "runningPos": "10 12 12",
+          "actualRunStyle": "後上",
+          "finishTime": "1:10.78",
+          "officialWinOdds": 20.0
         },
         {
           "no": 12,
@@ -235,9 +294,30 @@
           "winOdds": 26.0,
           "placeOdds": 5.8,
           "tipsIndex": 48.4,
-          "earlyOdds": 23.0
+          "earlyOdds": 23.0,
+          "finishPos": 5,
+          "runningPos": "2 2 5",
+          "actualRunStyle": "前領",
+          "finishTime": "1:09.61",
+          "officialWinOdds": 26.0
         }
-      ]
+      ],
+      "going": "好地",
+      "dividends": {
+        "win": {
+          "8": 123.0
+        },
+        "place": {
+          "8": 40.0,
+          "10": 45.5,
+          "5": 33.5
+        },
+        "qin": {
+          "comb": "8,10",
+          "dividend": 1169.5
+        },
+        "sixUp": null
+      }
     },
     {
       "raceNo": 2,
@@ -265,7 +345,12 @@
           "winOdds": 61.0,
           "placeOdds": 18.0,
           "tipsIndex": 44.5,
-          "earlyOdds": 24.0
+          "earlyOdds": 24.0,
+          "finishPos": 8,
+          "runningPos": "4 6 4 8",
+          "actualRunStyle": "前置",
+          "finishTime": "1:39.37",
+          "officialWinOdds": 61.0
         },
         {
           "no": 2,
@@ -283,7 +368,12 @@
           "winOdds": 13.0,
           "placeOdds": 4.3,
           "tipsIndex": 49.2,
-          "earlyOdds": 10.0
+          "earlyOdds": 10.0,
+          "finishPos": 11,
+          "runningPos": "11 10 11 11",
+          "actualRunStyle": "後上",
+          "finishTime": "1:39.58",
+          "officialWinOdds": 13.0
         },
         {
           "no": 3,
@@ -301,7 +391,12 @@
           "winOdds": 7.6,
           "placeOdds": 2.5,
           "tipsIndex": 57.1,
-          "earlyOdds": 11.0
+          "earlyOdds": 11.0,
+          "finishPos": 10,
+          "runningPos": "14 14 14 10",
+          "actualRunStyle": "後上",
+          "finishTime": "1:39.56",
+          "officialWinOdds": 7.6
         },
         {
           "no": 4,
@@ -319,7 +414,12 @@
           "winOdds": 11.0,
           "placeOdds": 2.8,
           "tipsIndex": 52.4,
-          "earlyOdds": 13.0
+          "earlyOdds": 13.0,
+          "finishPos": 5,
+          "runningPos": "1 1 1 5",
+          "actualRunStyle": "前領",
+          "finishTime": "1:39.26",
+          "officialWinOdds": 11.0
         },
         {
           "no": 5,
@@ -337,7 +437,12 @@
           "winOdds": 50.0,
           "placeOdds": 14.0,
           "tipsIndex": 52.8,
-          "earlyOdds": 27.0
+          "earlyOdds": 27.0,
+          "finishPos": 13,
+          "runningPos": "12 13 13 13",
+          "actualRunStyle": "後上",
+          "finishTime": "1:39.61",
+          "officialWinOdds": 50.0
         },
         {
           "no": 6,
@@ -355,7 +460,13 @@
           "winOdds": 51.0,
           "placeOdds": 14.0,
           "tipsIndex": 46.5,
-          "earlyOdds": 38.0
+          "earlyOdds": 38.0,
+          "finishPos": 2,
+          "runningPos": "3 2 2 2",
+          "actualRunStyle": "前置",
+          "finishTime": "1:39.09",
+          "officialWinOdds": 51.0,
+          "officialPlaceDiv": 148.0
         },
         {
           "no": 7,
@@ -373,7 +484,12 @@
           "winOdds": 18.0,
           "placeOdds": 5.0,
           "tipsIndex": 55.5,
-          "earlyOdds": 14.0
+          "earlyOdds": 14.0,
+          "finishPos": 9,
+          "runningPos": "9 8 7 9",
+          "actualRunStyle": "後上",
+          "finishTime": "1:39.56",
+          "officialWinOdds": 18.0
         },
         {
           "no": 8,
@@ -391,7 +507,12 @@
           "winOdds": 28.0,
           "placeOdds": 7.0,
           "tipsIndex": 44.8,
-          "earlyOdds": 20.0
+          "earlyOdds": 20.0,
+          "finishPos": 14,
+          "runningPos": "5 4 10 14",
+          "actualRunStyle": "居中",
+          "finishTime": "1:43.19",
+          "officialWinOdds": 28.0
         },
         {
           "no": 9,
@@ -409,7 +530,12 @@
           "winOdds": 15.0,
           "placeOdds": 4.2,
           "tipsIndex": 46.9,
-          "earlyOdds": 8.9
+          "earlyOdds": 8.9,
+          "finishPos": 7,
+          "runningPos": "10 11 6 7",
+          "actualRunStyle": "後上",
+          "finishTime": "1:39.29",
+          "officialWinOdds": 15.0
         },
         {
           "no": 10,
@@ -427,7 +553,12 @@
           "winOdds": 15.0,
           "placeOdds": 3.2,
           "tipsIndex": 48.3,
-          "earlyOdds": 11.0
+          "earlyOdds": 11.0,
+          "finishPos": 12,
+          "runningPos": "8 9 8 12",
+          "actualRunStyle": "後上",
+          "finishTime": "1:39.59",
+          "officialWinOdds": 15.0
         },
         {
           "no": 11,
@@ -445,7 +576,14 @@
           "winOdds": 2.2,
           "placeOdds": 1.1,
           "tipsIndex": 84.6,
-          "earlyOdds": 3.8
+          "earlyOdds": 3.8,
+          "finishPos": 1,
+          "runningPos": "2 3 3 1",
+          "actualRunStyle": "前領",
+          "finishTime": "1:38.24",
+          "officialWinOdds": 2.2,
+          "officialWinDiv": 22.0,
+          "officialPlaceDiv": 11.5
         },
         {
           "no": 12,
@@ -463,7 +601,12 @@
           "winOdds": 11.0,
           "placeOdds": 3.2,
           "tipsIndex": 52.2,
-          "earlyOdds": 10.0
+          "earlyOdds": 10.0,
+          "finishPos": 4,
+          "runningPos": "7 7 9 4",
+          "actualRunStyle": "居中",
+          "finishTime": "1:39.26",
+          "officialWinOdds": 11.0
         },
         {
           "no": 13,
@@ -481,7 +624,12 @@
           "winOdds": 25.0,
           "placeOdds": 6.0,
           "tipsIndex": 45.6,
-          "earlyOdds": 10.0
+          "earlyOdds": 10.0,
+          "finishPos": 6,
+          "runningPos": "13 12 12 6",
+          "actualRunStyle": "後上",
+          "finishTime": "1:39.26",
+          "officialWinOdds": 25.0
         },
         {
           "no": 14,
@@ -499,9 +647,31 @@
           "winOdds": 16.0,
           "placeOdds": 4.0,
           "tipsIndex": 51.4,
-          "earlyOdds": 11.0
+          "earlyOdds": 11.0,
+          "finishPos": 3,
+          "runningPos": "6 5 5 3",
+          "actualRunStyle": "居中",
+          "finishTime": "1:39.14",
+          "officialWinOdds": 16.0,
+          "officialPlaceDiv": 40.5
         }
-      ]
+      ],
+      "going": "好地",
+      "dividends": {
+        "win": {
+          "11": 22.0
+        },
+        "place": {
+          "11": 11.5,
+          "6": 148.0,
+          "14": 40.5
+        },
+        "qin": {
+          "comb": "6,11",
+          "dividend": 654.5
+        },
+        "sixUp": null
+      }
     },
     {
       "raceNo": 3,
@@ -529,7 +699,13 @@
           "winOdds": 2.2,
           "placeOdds": 1.4,
           "tipsIndex": 82.8,
-          "earlyOdds": 2.3
+          "earlyOdds": 2.3,
+          "finishPos": 2,
+          "runningPos": "7 7 2",
+          "actualRunStyle": "後上",
+          "finishTime": "1:09.85",
+          "officialWinOdds": 3.1,
+          "officialPlaceDiv": 12.5
         },
         {
           "no": 2,
@@ -547,7 +723,12 @@
           "winOdds": 9.6,
           "placeOdds": 2.7,
           "tipsIndex": 57.3,
-          "earlyOdds": 8.9
+          "earlyOdds": 8.9,
+          "finishPos": 4,
+          "runningPos": "10 12 4",
+          "actualRunStyle": "後上",
+          "finishTime": "1:10.10",
+          "officialWinOdds": 10.0
         },
         {
           "no": 3,
@@ -565,7 +746,13 @@
           "winOdds": 13.0,
           "placeOdds": 4.0,
           "tipsIndex": 51.5,
-          "earlyOdds": 12.0
+          "earlyOdds": 12.0,
+          "finishPos": 3,
+          "runningPos": "11 11 3",
+          "actualRunStyle": "後上",
+          "finishTime": "1:10.07",
+          "officialWinOdds": 17.0,
+          "officialPlaceDiv": 55.0
         },
         {
           "no": 4,
@@ -583,7 +770,12 @@
           "winOdds": 62.0,
           "placeOdds": 11.0,
           "tipsIndex": 46.3,
-          "earlyOdds": 45.0
+          "earlyOdds": 45.0,
+          "finishPos": 11,
+          "runningPos": "9 8 11",
+          "actualRunStyle": "後上",
+          "finishTime": "1:11.31",
+          "officialWinOdds": 83.0
         },
         {
           "no": 5,
@@ -601,7 +793,12 @@
           "winOdds": 22.0,
           "placeOdds": 5.1,
           "tipsIndex": 49.3,
-          "earlyOdds": 17.0
+          "earlyOdds": 17.0,
+          "finishPos": 10,
+          "runningPos": "8 9 10",
+          "actualRunStyle": "後上",
+          "finishTime": "1:11.20",
+          "officialWinOdds": 30.0
         },
         {
           "no": 6,
@@ -619,7 +816,12 @@
           "winOdds": 14.0,
           "placeOdds": 4.2,
           "tipsIndex": 50.0,
-          "earlyOdds": 14.0
+          "earlyOdds": 14.0,
+          "finishPos": 5,
+          "runningPos": "5 5 5",
+          "actualRunStyle": "居中",
+          "finishTime": "1:10.17",
+          "officialWinOdds": 12.0
         },
         {
           "no": 7,
@@ -637,7 +839,12 @@
           "winOdds": 15.0,
           "placeOdds": 3.7,
           "tipsIndex": 52.0,
-          "earlyOdds": 12.0
+          "earlyOdds": 12.0,
+          "finishPos": 9,
+          "runningPos": "3 4 9",
+          "actualRunStyle": "前置",
+          "finishTime": "1:10.69",
+          "officialWinOdds": 8.9
         },
         {
           "no": 8,
@@ -655,7 +862,14 @@
           "winOdds": 7.0,
           "placeOdds": 2.4,
           "tipsIndex": 55.3,
-          "earlyOdds": 8.7
+          "earlyOdds": 8.7,
+          "finishPos": 1,
+          "runningPos": "6 6 1",
+          "actualRunStyle": "居中",
+          "finishTime": "1:09.79",
+          "officialWinOdds": 9.6,
+          "officialWinDiv": 96.5,
+          "officialPlaceDiv": 30.0
         },
         {
           "no": 9,
@@ -673,7 +887,12 @@
           "winOdds": 37.0,
           "placeOdds": 8.4,
           "tipsIndex": 45.5,
-          "earlyOdds": 22.0
+          "earlyOdds": 22.0,
+          "finishPos": 12,
+          "runningPos": "1 1 12",
+          "actualRunStyle": "前領",
+          "finishTime": "1:12.67",
+          "officialWinOdds": 70.0
         },
         {
           "no": 10,
@@ -691,7 +910,12 @@
           "winOdds": 11.0,
           "placeOdds": 2.4,
           "tipsIndex": 49.8,
-          "earlyOdds": 13.0
+          "earlyOdds": 13.0,
+          "finishPos": 6,
+          "runningPos": "4 3 6",
+          "actualRunStyle": "前置",
+          "finishTime": "1:10.25",
+          "officialWinOdds": 12.0
         },
         {
           "no": 11,
@@ -709,7 +933,12 @@
           "winOdds": 9.2,
           "placeOdds": 2.4,
           "tipsIndex": 52.6,
-          "earlyOdds": 9.3
+          "earlyOdds": 9.3,
+          "finishPos": 7,
+          "runningPos": "2 2 7",
+          "actualRunStyle": "前領",
+          "finishTime": "1:10.29",
+          "officialWinOdds": 3.4
         },
         {
           "no": 12,
@@ -727,9 +956,30 @@
           "winOdds": 33.0,
           "placeOdds": 5.9,
           "tipsIndex": 46.5,
-          "earlyOdds": 32.0
+          "earlyOdds": 32.0,
+          "finishPos": 8,
+          "runningPos": "12 10 8",
+          "actualRunStyle": "後上",
+          "finishTime": "1:10.53",
+          "officialWinOdds": 55.0
         }
-      ]
+      ],
+      "going": "好地",
+      "dividends": {
+        "win": {
+          "8": 96.5
+        },
+        "place": {
+          "8": 30.0,
+          "1": 12.5,
+          "3": 55.0
+        },
+        "qin": {
+          "comb": "1,8",
+          "dividend": 159.0
+        },
+        "sixUp": null
+      }
     },
     {
       "raceNo": 4,
@@ -757,7 +1007,12 @@
           "winOdds": 5.9,
           "placeOdds": 1.8,
           "tipsIndex": 55.5,
-          "earlyOdds": 6.1
+          "earlyOdds": 6.1,
+          "finishPos": 4,
+          "runningPos": "8 9 4",
+          "actualRunStyle": "後上",
+          "finishTime": "1:08.70",
+          "officialWinOdds": 4.8
         },
         {
           "no": 2,
@@ -775,7 +1030,12 @@
           "winOdds": 8.7,
           "placeOdds": 2.4,
           "tipsIndex": 58.5,
-          "earlyOdds": 8.2
+          "earlyOdds": 8.2,
+          "finishPos": 11,
+          "runningPos": "4 6 11",
+          "actualRunStyle": "前置",
+          "finishTime": "1:09.49",
+          "officialWinOdds": 8.1
         },
         {
           "no": 3,
@@ -793,7 +1053,12 @@
           "winOdds": 49.0,
           "placeOdds": 10.0,
           "tipsIndex": 43.1,
-          "earlyOdds": 42.0
+          "earlyOdds": 42.0,
+          "finishPos": 10,
+          "runningPos": "12 12 10",
+          "actualRunStyle": "後上",
+          "finishTime": "1:09.46",
+          "officialWinOdds": 88.0
         },
         {
           "no": 4,
@@ -811,7 +1076,13 @@
           "winOdds": 3.1,
           "placeOdds": 1.6,
           "tipsIndex": 68.6,
-          "earlyOdds": 4.6
+          "earlyOdds": 4.6,
+          "finishPos": 3,
+          "runningPos": "9 4 3",
+          "actualRunStyle": "後上",
+          "finishTime": "1:08.46",
+          "officialWinOdds": 4.5,
+          "officialPlaceDiv": 22.5
         },
         {
           "no": 5,
@@ -829,7 +1100,12 @@
           "winOdds": 14.0,
           "placeOdds": 4.2,
           "tipsIndex": 50.0,
-          "earlyOdds": 13.0
+          "earlyOdds": 13.0,
+          "finishPos": 7,
+          "runningPos": "2 3 7",
+          "actualRunStyle": "前領",
+          "finishTime": "1:09.12",
+          "officialWinOdds": 9.2
         },
         {
           "no": 6,
@@ -847,7 +1123,13 @@
           "winOdds": 15.0,
           "placeOdds": 5.4,
           "tipsIndex": 55.8,
-          "earlyOdds": 14.0
+          "earlyOdds": 14.0,
+          "finishPos": 2,
+          "runningPos": "1 1 2",
+          "actualRunStyle": "前領",
+          "finishTime": "1:08.31",
+          "officialWinOdds": 8.4,
+          "officialPlaceDiv": 29.0
         },
         {
           "no": 7,
@@ -865,7 +1147,12 @@
           "winOdds": 19.0,
           "placeOdds": 5.9,
           "tipsIndex": 45.3,
-          "earlyOdds": 11.0
+          "earlyOdds": 11.0,
+          "finishPos": 12,
+          "runningPos": "7 8 12",
+          "actualRunStyle": "後上",
+          "finishTime": "1:09.91",
+          "officialWinOdds": 33.0
         },
         {
           "no": 8,
@@ -883,7 +1170,12 @@
           "winOdds": 16.0,
           "placeOdds": 4.5,
           "tipsIndex": 50.4,
-          "earlyOdds": 12.0
+          "earlyOdds": 12.0,
+          "finishPos": 5,
+          "runningPos": "3 5 5",
+          "actualRunStyle": "前置",
+          "finishTime": "1:08.77",
+          "officialWinOdds": 15.0
         },
         {
           "no": 9,
@@ -901,7 +1193,12 @@
           "winOdds": 15.0,
           "placeOdds": 4.1,
           "tipsIndex": 49.5,
-          "earlyOdds": 15.0
+          "earlyOdds": 15.0,
+          "finishPos": 6,
+          "runningPos": "5 10 6",
+          "actualRunStyle": "居中",
+          "finishTime": "1:08.94",
+          "officialWinOdds": 13.0
         },
         {
           "no": 10,
@@ -919,7 +1216,12 @@
           "winOdds": 11.0,
           "placeOdds": 3.7,
           "tipsIndex": 49.6,
-          "earlyOdds": 10.0
+          "earlyOdds": 10.0,
+          "finishPos": 8,
+          "runningPos": "11 11 8",
+          "actualRunStyle": "後上",
+          "finishTime": "1:09.13",
+          "officialWinOdds": 15.0
         },
         {
           "no": 11,
@@ -937,7 +1239,14 @@
           "winOdds": 8.0,
           "placeOdds": 2.3,
           "tipsIndex": 55.4,
-          "earlyOdds": 8.1
+          "earlyOdds": 8.1,
+          "finishPos": 1,
+          "runningPos": "10 7 1",
+          "actualRunStyle": "後上",
+          "finishTime": "1:08.22",
+          "officialWinOdds": 9.6,
+          "officialWinDiv": 96.5,
+          "officialPlaceDiv": 27.0
         },
         {
           "no": 12,
@@ -955,9 +1264,30 @@
           "winOdds": 15.0,
           "placeOdds": 4.6,
           "tipsIndex": 49.3,
-          "earlyOdds": 11.0
+          "earlyOdds": 11.0,
+          "finishPos": 9,
+          "runningPos": "6 2 9",
+          "actualRunStyle": "居中",
+          "finishTime": "1:09.18",
+          "officialWinOdds": 12.0
         }
-      ]
+      ],
+      "going": "好地",
+      "dividends": {
+        "win": {
+          "11": 96.5
+        },
+        "place": {
+          "11": 27.0,
+          "6": 29.0,
+          "4": 22.5
+        },
+        "qin": {
+          "comb": "6,11",
+          "dividend": 417.5
+        },
+        "sixUp": null
+      }
     },
     {
       "raceNo": 5,
@@ -985,7 +1315,13 @@
           "winOdds": 3.7,
           "placeOdds": 1.9,
           "tipsIndex": 73.5,
-          "earlyOdds": 3.8
+          "earlyOdds": 3.8,
+          "finishPos": 2,
+          "runningPos": "10 11 12 2",
+          "actualRunStyle": "後上",
+          "finishTime": "1:22.72",
+          "officialWinOdds": 4.6,
+          "officialPlaceDiv": 17.0
         },
         {
           "no": 2,
@@ -1003,7 +1339,12 @@
           "winOdds": 31.0,
           "placeOdds": 6.7,
           "tipsIndex": 43.9,
-          "earlyOdds": 33.0
+          "earlyOdds": 33.0,
+          "finishPos": 11,
+          "runningPos": "5 5 5 11",
+          "actualRunStyle": "居中",
+          "finishTime": "1:23.78",
+          "officialWinOdds": 72.0
         },
         {
           "no": 3,
@@ -1021,7 +1362,12 @@
           "winOdds": 38.0,
           "placeOdds": 9.3,
           "tipsIndex": 47.1,
-          "earlyOdds": 30.0
+          "earlyOdds": 30.0,
+          "finishPos": 13,
+          "runningPos": "7 8 10 13",
+          "actualRunStyle": "居中",
+          "finishTime": "1:25.12",
+          "officialWinOdds": 19.0
         },
         {
           "no": 4,
@@ -1039,7 +1385,12 @@
           "winOdds": 48.0,
           "placeOdds": 10.0,
           "tipsIndex": 47.7,
-          "earlyOdds": 30.0
+          "earlyOdds": 30.0,
+          "finishPos": 12,
+          "runningPos": "12 12 13 12",
+          "actualRunStyle": "後上",
+          "finishTime": "1:24.70",
+          "officialWinOdds": 101.0
         },
         {
           "no": 5,
@@ -1057,7 +1408,12 @@
           "winOdds": 7.8,
           "placeOdds": 2.8,
           "tipsIndex": 53.8,
-          "earlyOdds": 8.2
+          "earlyOdds": 8.2,
+          "finishPos": 7,
+          "runningPos": "9 10 9 7",
+          "actualRunStyle": "後上",
+          "finishTime": "1:23.15",
+          "officialWinOdds": 6.9
         },
         {
           "no": 6,
@@ -1075,7 +1431,12 @@
           "winOdds": 57.0,
           "placeOdds": 13.0,
           "tipsIndex": 46.4,
-          "earlyOdds": 50.0
+          "earlyOdds": 50.0,
+          "finishPos": 14,
+          "runningPos": "13 14 14 14",
+          "actualRunStyle": "後上",
+          "finishTime": "1:25.49",
+          "officialWinOdds": 130.0
         },
         {
           "no": 7,
@@ -1090,10 +1451,17 @@
           "rating": 51,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 10.0,
+          "winOdds": 8.8,
           "placeOdds": 2.6,
           "tipsIndex": 53.9,
-          "earlyOdds": 14.0
+          "earlyOdds": 14.0,
+          "finishPos": 1,
+          "runningPos": "8 7 7 1",
+          "actualRunStyle": "後上",
+          "finishTime": "1:22.57",
+          "officialWinOdds": 8.8,
+          "officialWinDiv": 88.5,
+          "officialPlaceDiv": 29.5
         },
         {
           "no": 8,
@@ -1111,7 +1479,12 @@
           "winOdds": 26.0,
           "placeOdds": 5.7,
           "tipsIndex": 55.5,
-          "earlyOdds": 21.0
+          "earlyOdds": 21.0,
+          "finishPos": 10,
+          "runningPos": "2 2 2 10",
+          "actualRunStyle": "前領",
+          "finishTime": "1:23.57",
+          "officialWinOdds": 27.0
         },
         {
           "no": 9,
@@ -1129,7 +1502,12 @@
           "winOdds": 16.0,
           "placeOdds": 4.4,
           "tipsIndex": 54.7,
-          "earlyOdds": 15.0
+          "earlyOdds": 15.0,
+          "finishPos": 4,
+          "runningPos": "14 13 11 4",
+          "actualRunStyle": "後上",
+          "finishTime": "1:22.80",
+          "officialWinOdds": 5.9
         },
         {
           "no": 10,
@@ -1147,7 +1525,13 @@
           "winOdds": 2.7,
           "placeOdds": 1.3,
           "tipsIndex": 76.5,
-          "earlyOdds": 2.9
+          "earlyOdds": 2.9,
+          "finishPos": 3,
+          "runningPos": "6 6 6 3",
+          "actualRunStyle": "居中",
+          "finishTime": "1:22.77",
+          "officialWinOdds": 3.7,
+          "officialPlaceDiv": 14.5
         },
         {
           "no": 11,
@@ -1165,7 +1549,12 @@
           "winOdds": 13.0,
           "placeOdds": 3.5,
           "tipsIndex": 51.0,
-          "earlyOdds": 10.0
+          "earlyOdds": 10.0,
+          "finishPos": 5,
+          "runningPos": "4 4 4 5",
+          "actualRunStyle": "前置",
+          "finishTime": "1:22.85",
+          "officialWinOdds": 11.0
         },
         {
           "no": 12,
@@ -1183,7 +1572,12 @@
           "winOdds": 44.0,
           "placeOdds": 6.8,
           "tipsIndex": 45.4,
-          "earlyOdds": 36.0
+          "earlyOdds": 36.0,
+          "finishPos": 9,
+          "runningPos": "3 3 3 9",
+          "actualRunStyle": "前置",
+          "finishTime": "1:23.25",
+          "officialWinOdds": 61.0
         },
         {
           "no": 13,
@@ -1201,7 +1595,12 @@
           "winOdds": 43.0,
           "placeOdds": 8.0,
           "tipsIndex": 46.4,
-          "earlyOdds": 38.0
+          "earlyOdds": 38.0,
+          "finishPos": 6,
+          "runningPos": "1 1 1 6",
+          "actualRunStyle": "前領",
+          "finishTime": "1:22.99",
+          "officialWinOdds": 57.0
         },
         {
           "no": 14,
@@ -1219,9 +1618,30 @@
           "winOdds": 24.0,
           "placeOdds": 4.3,
           "tipsIndex": 46.3,
-          "earlyOdds": 21.0
+          "earlyOdds": 21.0,
+          "finishPos": 8,
+          "runningPos": "11 9 8 8",
+          "actualRunStyle": "後上",
+          "finishTime": "1:23.19",
+          "officialWinOdds": 16.0
         }
-      ]
+      ],
+      "going": "好地",
+      "dividends": {
+        "win": {
+          "7": 88.5
+        },
+        "place": {
+          "7": 29.5,
+          "1": 17.0,
+          "10": 14.5
+        },
+        "qin": {
+          "comb": "1,7",
+          "dividend": 225.5
+        },
+        "sixUp": null
+      }
     },
     {
       "raceNo": 6,
@@ -1249,7 +1669,13 @@
           "winOdds": 3.0,
           "placeOdds": 2.0,
           "tipsIndex": 71.7,
-          "earlyOdds": 3.7
+          "earlyOdds": 3.7,
+          "finishPos": 2,
+          "runningPos": "2 2 2",
+          "actualRunStyle": "前領",
+          "finishTime": "0:56.47",
+          "officialWinOdds": 3.2,
+          "officialPlaceDiv": 16.0
         },
         {
           "no": 2,
@@ -1267,7 +1693,12 @@
           "winOdds": 6.0,
           "placeOdds": 2.2,
           "tipsIndex": 57.6,
-          "earlyOdds": 5.7
+          "earlyOdds": 5.7,
+          "finishPos": 10,
+          "runningPos": "4 3 10",
+          "actualRunStyle": "前置",
+          "finishTime": "0:57.07",
+          "officialWinOdds": 7.7
         },
         {
           "no": 3,
@@ -1285,7 +1716,12 @@
           "winOdds": 7.4,
           "placeOdds": 2.8,
           "tipsIndex": 63.4,
-          "earlyOdds": 7.7
+          "earlyOdds": 7.7,
+          "finishPos": 6,
+          "runningPos": "7 9 6",
+          "actualRunStyle": "居中",
+          "finishTime": "0:56.78",
+          "officialWinOdds": 10.0
         },
         {
           "no": 4,
@@ -1303,7 +1739,13 @@
           "winOdds": 12.0,
           "placeOdds": 3.4,
           "tipsIndex": 48.0,
-          "earlyOdds": 11.0
+          "earlyOdds": 11.0,
+          "finishPos": 3,
+          "runningPos": "5 6 3",
+          "actualRunStyle": "居中",
+          "finishTime": "0:56.51",
+          "officialWinOdds": 16.0,
+          "officialPlaceDiv": 44.0
         },
         {
           "no": 5,
@@ -1321,7 +1763,12 @@
           "winOdds": 24.0,
           "placeOdds": 6.5,
           "tipsIndex": 60.6,
-          "earlyOdds": 15.0
+          "earlyOdds": 15.0,
+          "finishPos": 5,
+          "runningPos": "10 10 5",
+          "actualRunStyle": "後上",
+          "finishTime": "0:56.70",
+          "officialWinOdds": 13.0
         },
         {
           "no": 6,
@@ -1339,7 +1786,12 @@
           "winOdds": 18.0,
           "placeOdds": 4.9,
           "tipsIndex": 50.0,
-          "earlyOdds": 15.0
+          "earlyOdds": 15.0,
+          "finishPos": 4,
+          "runningPos": "9 7 4",
+          "actualRunStyle": "後上",
+          "finishTime": "0:56.66",
+          "officialWinOdds": 33.0
         },
         {
           "no": 7,
@@ -1357,7 +1809,12 @@
           "winOdds": 12.0,
           "placeOdds": 3.3,
           "tipsIndex": 56.6,
-          "earlyOdds": 10.0
+          "earlyOdds": 10.0,
+          "finishPos": 11,
+          "runningPos": "3 4 11",
+          "actualRunStyle": "前置",
+          "finishTime": "0:57.39",
+          "officialWinOdds": 21.0
         },
         {
           "no": 8,
@@ -1375,7 +1832,12 @@
           "winOdds": 56.0,
           "placeOdds": 11.0,
           "tipsIndex": 45.3,
-          "earlyOdds": 42.0
+          "earlyOdds": 42.0,
+          "finishPos": 14,
+          "runningPos": "14 14 14",
+          "actualRunStyle": "後上",
+          "finishTime": "0:57.56",
+          "officialWinOdds": 127.0
         },
         {
           "no": 9,
@@ -1393,7 +1855,12 @@
           "winOdds": 25.0,
           "placeOdds": 6.0,
           "tipsIndex": 48.4,
-          "earlyOdds": 22.0
+          "earlyOdds": 22.0,
+          "finishPos": 9,
+          "runningPos": "12 12 9",
+          "actualRunStyle": "後上",
+          "finishTime": "0:57.05",
+          "officialWinOdds": 13.0
         },
         {
           "no": 10,
@@ -1411,7 +1878,14 @@
           "winOdds": 13.0,
           "placeOdds": 2.6,
           "tipsIndex": 52.6,
-          "earlyOdds": 12.0
+          "earlyOdds": 12.0,
+          "finishPos": 1,
+          "runningPos": "1 1 1",
+          "actualRunStyle": "前領",
+          "finishTime": "0:56.04",
+          "officialWinOdds": 9.8,
+          "officialWinDiv": 98.0,
+          "officialPlaceDiv": 30.5
         },
         {
           "no": 11,
@@ -1429,7 +1903,12 @@
           "winOdds": 8.7,
           "placeOdds": 2.6,
           "tipsIndex": 55.1,
-          "earlyOdds": 18.0
+          "earlyOdds": 18.0,
+          "finishPos": 7,
+          "runningPos": "6 5 7",
+          "actualRunStyle": "居中",
+          "finishTime": "0:56.90",
+          "officialWinOdds": 5.2
         },
         {
           "no": 12,
@@ -1447,7 +1926,12 @@
           "winOdds": 45.0,
           "placeOdds": 10.0,
           "tipsIndex": 48.9,
-          "earlyOdds": 32.0
+          "earlyOdds": 32.0,
+          "finishPos": 13,
+          "runningPos": "13 13 13",
+          "actualRunStyle": "後上",
+          "finishTime": "0:57.49",
+          "officialWinOdds": 100.0
         },
         {
           "no": 13,
@@ -1465,7 +1949,12 @@
           "winOdds": 42.0,
           "placeOdds": 8.8,
           "tipsIndex": 51.5,
-          "earlyOdds": 26.0
+          "earlyOdds": 26.0,
+          "finishPos": 12,
+          "runningPos": "8 8 12",
+          "actualRunStyle": "後上",
+          "finishTime": "0:57.45",
+          "officialWinOdds": 15.0
         },
         {
           "no": 14,
@@ -1483,9 +1972,33 @@
           "winOdds": 25.0,
           "placeOdds": 6.3,
           "tipsIndex": 48.5,
-          "earlyOdds": 19.0
+          "earlyOdds": 19.0,
+          "finishPos": 8,
+          "runningPos": "11 11 8",
+          "actualRunStyle": "後上",
+          "finishTime": "0:57.03",
+          "officialWinOdds": 57.0
         }
-      ]
+      ],
+      "going": "好地",
+      "dividends": {
+        "win": {
+          "10": 98.0
+        },
+        "place": {
+          "10": 30.5,
+          "1": 16.0,
+          "4": 44.0
+        },
+        "qin": {
+          "comb": "1,10",
+          "dividend": 173.5
+        },
+        "sixUp": {
+          "comb": "8,10/6,11/1,8/6,11/1,7/1,10",
+          "dividend": 15947.0
+        }
+      }
     },
     {
       "raceNo": 7,
@@ -1513,7 +2026,12 @@
           "winOdds": 39.0,
           "placeOdds": 9.3,
           "tipsIndex": 45.4,
-          "earlyOdds": 31.0
+          "earlyOdds": 31.0,
+          "finishPos": 8,
+          "runningPos": "6 7 8 8",
+          "actualRunStyle": "居中",
+          "finishTime": "1:39.51",
+          "officialWinOdds": 77.0
         },
         {
           "no": 2,
@@ -1531,7 +2049,13 @@
           "winOdds": 4.6,
           "placeOdds": 2.3,
           "tipsIndex": 62.8,
-          "earlyOdds": 6.1
+          "earlyOdds": 6.1,
+          "finishPos": 2,
+          "runningPos": "7 5 4 2",
+          "actualRunStyle": "居中",
+          "finishTime": "1:38.16",
+          "officialWinOdds": 4.0,
+          "officialPlaceDiv": 18.5
         },
         {
           "no": 3,
@@ -1549,7 +2073,12 @@
           "winOdds": 20.0,
           "placeOdds": 6.2,
           "tipsIndex": 50.9,
-          "earlyOdds": 23.0
+          "earlyOdds": 23.0,
+          "finishPos": 12,
+          "runningPos": "12 10 9 12",
+          "actualRunStyle": "後上",
+          "finishTime": "1:40.39",
+          "officialWinOdds": 28.0
         },
         {
           "no": 4,
@@ -1567,7 +2096,13 @@
           "winOdds": 6.9,
           "placeOdds": 2.5,
           "tipsIndex": 62.8,
-          "earlyOdds": 7.8
+          "earlyOdds": 7.8,
+          "finishPos": 3,
+          "runningPos": "1 1 1 3",
+          "actualRunStyle": "前領",
+          "finishTime": "1:38.29",
+          "officialWinOdds": 7.9,
+          "officialPlaceDiv": 25.5
         },
         {
           "no": 5,
@@ -1585,7 +2120,12 @@
           "winOdds": 31.0,
           "placeOdds": 7.4,
           "tipsIndex": 47.5,
-          "earlyOdds": 26.0
+          "earlyOdds": 26.0,
+          "finishPos": 9,
+          "runningPos": "11 14 11 9",
+          "actualRunStyle": "後上",
+          "finishTime": "1:39.52",
+          "officialWinOdds": 46.0
         },
         {
           "no": 6,
@@ -1603,7 +2143,12 @@
           "winOdds": 6.3,
           "placeOdds": 2.1,
           "tipsIndex": 52.5,
-          "earlyOdds": 6.3
+          "earlyOdds": 6.3,
+          "finishPos": null,
+          "runningPos": "9 11 14",
+          "actualRunStyle": "後上",
+          "finishTime": "---",
+          "officialWinOdds": 6.4
         },
         {
           "no": 7,
@@ -1621,7 +2166,14 @@
           "winOdds": 7.5,
           "placeOdds": 2.6,
           "tipsIndex": 55.8,
-          "earlyOdds": 7.0
+          "earlyOdds": 7.0,
+          "finishPos": 1,
+          "runningPos": "4 3 3 1",
+          "actualRunStyle": "前置",
+          "finishTime": "1:37.48",
+          "officialWinOdds": 12.0,
+          "officialWinDiv": 122.0,
+          "officialPlaceDiv": 35.0
         },
         {
           "no": 8,
@@ -1639,7 +2191,12 @@
           "winOdds": 25.0,
           "placeOdds": 6.8,
           "tipsIndex": 46.8,
-          "earlyOdds": 19.0
+          "earlyOdds": 19.0,
+          "finishPos": 13,
+          "runningPos": "2 2 13 13",
+          "actualRunStyle": "前領",
+          "finishTime": "1:47.17",
+          "officialWinOdds": 59.0
         },
         {
           "no": 9,
@@ -1657,7 +2214,12 @@
           "winOdds": 14.0,
           "placeOdds": 4.2,
           "tipsIndex": 52.7,
-          "earlyOdds": 15.0
+          "earlyOdds": 15.0,
+          "finishPos": 10,
+          "runningPos": "3 4 2 10",
+          "actualRunStyle": "前置",
+          "finishTime": "1:39.65",
+          "officialWinOdds": 7.3
         },
         {
           "no": 10,
@@ -1675,7 +2237,12 @@
           "winOdds": 19.0,
           "placeOdds": 5.2,
           "tipsIndex": 49.9,
-          "earlyOdds": 13.0
+          "earlyOdds": 13.0,
+          "finishPos": 5,
+          "runningPos": "13 12 7 5",
+          "actualRunStyle": "後上",
+          "finishTime": "1:38.86",
+          "officialWinOdds": 34.0
         },
         {
           "no": 11,
@@ -1693,7 +2260,12 @@
           "winOdds": 20.0,
           "placeOdds": 5.5,
           "tipsIndex": 47.1,
-          "earlyOdds": 25.0
+          "earlyOdds": 25.0,
+          "finishPos": 6,
+          "runningPos": "5 6 6 6",
+          "actualRunStyle": "居中",
+          "finishTime": "1:39.35",
+          "officialWinOdds": 9.6
         },
         {
           "no": 12,
@@ -1711,7 +2283,12 @@
           "winOdds": 15.0,
           "placeOdds": 5.2,
           "tipsIndex": 46.3,
-          "earlyOdds": 16.0
+          "earlyOdds": 16.0,
+          "finishPos": 4,
+          "runningPos": "10 8 5 4",
+          "actualRunStyle": "後上",
+          "finishTime": "1:38.60",
+          "officialWinOdds": 9.7
         },
         {
           "no": 13,
@@ -1729,7 +2306,12 @@
           "winOdds": 12.0,
           "placeOdds": 3.7,
           "tipsIndex": 51.4,
-          "earlyOdds": 13.0
+          "earlyOdds": 13.0,
+          "finishPos": 7,
+          "runningPos": "14 13 12 7",
+          "actualRunStyle": "後上",
+          "finishTime": "1:39.38",
+          "officialWinOdds": 12.0
         },
         {
           "no": 14,
@@ -1747,9 +2329,30 @@
           "winOdds": 9.6,
           "placeOdds": 3.0,
           "tipsIndex": 56.4,
-          "earlyOdds": 6.7
+          "earlyOdds": 6.7,
+          "finishPos": 11,
+          "runningPos": "8 9 10 11",
+          "actualRunStyle": "後上",
+          "finishTime": "1:40.29",
+          "officialWinOdds": 16.0
         }
-      ]
+      ],
+      "going": "好地",
+      "dividends": {
+        "win": {
+          "7": 122.0
+        },
+        "place": {
+          "7": 35.0,
+          "2": 18.5,
+          "4": 25.5
+        },
+        "qin": {
+          "comb": "2,7",
+          "dividend": 289.0
+        },
+        "sixUp": null
+      }
     },
     {
       "raceNo": 8,
@@ -1777,7 +2380,13 @@
           "winOdds": 9.6,
           "placeOdds": 3.9,
           "tipsIndex": 61.5,
-          "earlyOdds": 9.8
+          "earlyOdds": 9.8,
+          "finishPos": 2,
+          "runningPos": "4 2 2 2",
+          "actualRunStyle": "前置",
+          "finishTime": "1:22.78",
+          "officialWinOdds": 4.5,
+          "officialPlaceDiv": 19.0
         },
         {
           "no": 2,
@@ -1795,7 +2404,12 @@
           "winOdds": 32.0,
           "placeOdds": 8.4,
           "tipsIndex": 54.9,
-          "earlyOdds": 29.0
+          "earlyOdds": 29.0,
+          "finishPos": 8,
+          "runningPos": "13 13 12 8",
+          "actualRunStyle": "後上",
+          "finishTime": "1:23.17",
+          "officialWinOdds": 68.0
         },
         {
           "no": 3,
@@ -1813,7 +2427,14 @@
           "winOdds": 5.5,
           "placeOdds": 1.9,
           "tipsIndex": 64.8,
-          "earlyOdds": 8.2
+          "earlyOdds": 8.2,
+          "finishPos": 1,
+          "runningPos": "6 7 5 1",
+          "actualRunStyle": "居中",
+          "finishTime": "1:22.34",
+          "officialWinOdds": 6.0,
+          "officialWinDiv": 60.0,
+          "officialPlaceDiv": 17.5
         },
         {
           "no": 4,
@@ -1831,7 +2452,12 @@
           "winOdds": 14.0,
           "placeOdds": 5.6,
           "tipsIndex": 51.1,
-          "earlyOdds": 25.0
+          "earlyOdds": 25.0,
+          "finishPos": 7,
+          "runningPos": "8 9 10 7",
+          "actualRunStyle": "後上",
+          "finishTime": "1:23.11",
+          "officialWinOdds": 16.0
         },
         {
           "no": 5,
@@ -1849,7 +2475,12 @@
           "winOdds": 15.0,
           "placeOdds": 4.7,
           "tipsIndex": 49.4,
-          "earlyOdds": 15.0
+          "earlyOdds": 15.0,
+          "finishPos": 5,
+          "runningPos": "1 1 1 5",
+          "actualRunStyle": "前領",
+          "finishTime": "1:22.95",
+          "officialWinOdds": 22.0
         },
         {
           "no": 6,
@@ -1867,7 +2498,12 @@
           "winOdds": 6.7,
           "placeOdds": 2.1,
           "tipsIndex": 59.9,
-          "earlyOdds": 7.2
+          "earlyOdds": 7.2,
+          "finishPos": 4,
+          "runningPos": "2 3 3 4",
+          "actualRunStyle": "前領",
+          "finishTime": "1:22.91",
+          "officialWinOdds": 10.0
         },
         {
           "no": 7,
@@ -1885,7 +2521,12 @@
           "winOdds": 5.8,
           "placeOdds": 2.4,
           "tipsIndex": 60.8,
-          "earlyOdds": 4.9
+          "earlyOdds": 4.9,
+          "finishPos": 9,
+          "runningPos": "5 6 6 9",
+          "actualRunStyle": "居中",
+          "finishTime": "1:23.21",
+          "officialWinOdds": 4.5
         },
         {
           "no": 8,
@@ -1903,7 +2544,12 @@
           "winOdds": 11.0,
           "placeOdds": 3.9,
           "tipsIndex": 47.9,
-          "earlyOdds": 8.5
+          "earlyOdds": 8.5,
+          "finishPos": 6,
+          "runningPos": "14 14 14 6",
+          "actualRunStyle": "後上",
+          "finishTime": "1:23.11",
+          "officialWinOdds": 11.0
         },
         {
           "no": 9,
@@ -1921,7 +2567,12 @@
           "winOdds": 22.0,
           "placeOdds": 5.7,
           "tipsIndex": 46.5,
-          "earlyOdds": 15.0
+          "earlyOdds": 15.0,
+          "finishPos": 12,
+          "runningPos": "11 12 13 12",
+          "actualRunStyle": "後上",
+          "finishTime": "1:24.13",
+          "officialWinOdds": 40.0
         },
         {
           "no": 10,
@@ -1939,7 +2590,12 @@
           "winOdds": 14.0,
           "placeOdds": 4.4,
           "tipsIndex": 52.0,
-          "earlyOdds": 13.0
+          "earlyOdds": 13.0,
+          "finishPos": 11,
+          "runningPos": "12 11 11 11",
+          "actualRunStyle": "後上",
+          "finishTime": "1:24.12",
+          "officialWinOdds": 14.0
         },
         {
           "no": 11,
@@ -1957,7 +2613,12 @@
           "winOdds": 40.0,
           "placeOdds": 8.7,
           "tipsIndex": 48.0,
-          "earlyOdds": 36.0
+          "earlyOdds": 36.0,
+          "finishPos": 14,
+          "runningPos": "7 5 7 14",
+          "actualRunStyle": "居中",
+          "finishTime": "1:24.41",
+          "officialWinOdds": 97.0
         },
         {
           "no": 12,
@@ -1975,7 +2636,12 @@
           "winOdds": 9.9,
           "placeOdds": 3.3,
           "tipsIndex": 58.9,
-          "earlyOdds": 9.8
+          "earlyOdds": 9.8,
+          "finishPos": 13,
+          "runningPos": "3 4 4 13",
+          "actualRunStyle": "前置",
+          "finishTime": "1:24.27",
+          "officialWinOdds": 10.0
         },
         {
           "no": 13,
@@ -1993,7 +2659,12 @@
           "winOdds": 22.0,
           "placeOdds": 6.2,
           "tipsIndex": 51.9,
-          "earlyOdds": 19.0
+          "earlyOdds": 19.0,
+          "finishPos": 10,
+          "runningPos": "9 8 9 10",
+          "actualRunStyle": "後上",
+          "finishTime": "1:23.54",
+          "officialWinOdds": 20.0
         },
         {
           "no": 14,
@@ -2011,9 +2682,31 @@
           "winOdds": 14.0,
           "placeOdds": 4.0,
           "tipsIndex": 47.9,
-          "earlyOdds": 12.0
+          "earlyOdds": 12.0,
+          "finishPos": 3,
+          "runningPos": "10 10 8 3",
+          "actualRunStyle": "後上",
+          "finishTime": "1:22.87",
+          "officialWinOdds": 23.0,
+          "officialPlaceDiv": 62.0
         }
-      ]
+      ],
+      "going": "好地",
+      "dividends": {
+        "win": {
+          "3": 60.0
+        },
+        "place": {
+          "3": 17.5,
+          "1": 19.0,
+          "14": 62.0
+        },
+        "qin": {
+          "comb": "1,3",
+          "dividend": 124.0
+        },
+        "sixUp": null
+      }
     },
     {
       "raceNo": 9,
@@ -2041,7 +2734,13 @@
           "winOdds": 9.9,
           "placeOdds": 3.1,
           "tipsIndex": 54.7,
-          "earlyOdds": 10.0
+          "earlyOdds": 10.0,
+          "finishPos": 3,
+          "runningPos": "4 3 3",
+          "actualRunStyle": "前置",
+          "finishTime": "1:08.06",
+          "officialWinOdds": 18.0,
+          "officialPlaceDiv": 36.5
         },
         {
           "no": 2,
@@ -2059,7 +2758,13 @@
           "winOdds": 9.2,
           "placeOdds": 2.7,
           "tipsIndex": 55.9,
-          "earlyOdds": 8.6
+          "earlyOdds": 8.6,
+          "finishPos": 2,
+          "runningPos": "2 2 2",
+          "actualRunStyle": "前領",
+          "finishTime": "1:07.95",
+          "officialWinOdds": 5.4,
+          "officialPlaceDiv": 16.0
         },
         {
           "no": 3,
@@ -2077,7 +2782,12 @@
           "winOdds": 14.0,
           "placeOdds": 3.9,
           "tipsIndex": 53.5,
-          "earlyOdds": 11.0
+          "earlyOdds": 11.0,
+          "finishPos": 9,
+          "runningPos": "10 11 9",
+          "actualRunStyle": "後上",
+          "finishTime": "1:08.70",
+          "officialWinOdds": 32.0
         },
         {
           "no": 4,
@@ -2095,7 +2805,12 @@
           "winOdds": 26.0,
           "placeOdds": 6.6,
           "tipsIndex": 52.1,
-          "earlyOdds": 24.0
+          "earlyOdds": 24.0,
+          "finishPos": 7,
+          "runningPos": "8 8 7",
+          "actualRunStyle": "後上",
+          "finishTime": "1:08.40",
+          "officialWinOdds": 40.0
         },
         {
           "no": 5,
@@ -2113,7 +2828,14 @@
           "winOdds": 2.3,
           "placeOdds": 1.2,
           "tipsIndex": 90.7,
-          "earlyOdds": 2.5
+          "earlyOdds": 2.5,
+          "finishPos": 1,
+          "runningPos": "1 1 1",
+          "actualRunStyle": "前領",
+          "finishTime": "1:07.58",
+          "officialWinOdds": 1.7,
+          "officialWinDiv": 17.5,
+          "officialPlaceDiv": 11.5
         },
         {
           "no": 6,
@@ -2131,7 +2853,12 @@
           "winOdds": 20.0,
           "placeOdds": 5.1,
           "tipsIndex": 46.7,
-          "earlyOdds": 21.0
+          "earlyOdds": 21.0,
+          "finishPos": 10,
+          "runningPos": "5 6 10",
+          "actualRunStyle": "居中",
+          "finishTime": "1:08.87",
+          "officialWinOdds": 39.0
         },
         {
           "no": 7,
@@ -2149,7 +2876,12 @@
           "winOdds": 6.7,
           "placeOdds": 2.2,
           "tipsIndex": 56.0,
-          "earlyOdds": 6.4
+          "earlyOdds": 6.4,
+          "finishPos": 8,
+          "runningPos": "11 10 8",
+          "actualRunStyle": "後上",
+          "finishTime": "1:08.70",
+          "officialWinOdds": 10.0
         },
         {
           "no": 8,
@@ -2167,7 +2899,12 @@
           "winOdds": 23.0,
           "placeOdds": 5.7,
           "tipsIndex": 47.6,
-          "earlyOdds": 17.0
+          "earlyOdds": 17.0,
+          "finishPos": 11,
+          "runningPos": "3 4 11",
+          "actualRunStyle": "前置",
+          "finishTime": "1:09.11",
+          "officialWinOdds": 80.0
         },
         {
           "no": 9,
@@ -2185,7 +2922,12 @@
           "winOdds": 14.0,
           "placeOdds": 5.1,
           "tipsIndex": 52.0,
-          "earlyOdds": 11.0
+          "earlyOdds": 11.0,
+          "finishPos": 5,
+          "runningPos": "7 7 5",
+          "actualRunStyle": "後上",
+          "finishTime": "1:08.15",
+          "officialWinOdds": 15.0
         },
         {
           "no": 10,
@@ -2203,7 +2945,12 @@
           "winOdds": 15.0,
           "placeOdds": 3.5,
           "tipsIndex": 47.4,
-          "earlyOdds": 15.0
+          "earlyOdds": 15.0,
+          "finishPos": 4,
+          "runningPos": "9 9 4",
+          "actualRunStyle": "後上",
+          "finishTime": "1:08.09",
+          "officialWinOdds": 22.0
         },
         {
           "no": 11,
@@ -2221,9 +2968,30 @@
           "winOdds": 11.0,
           "placeOdds": 2.3,
           "tipsIndex": 57.8,
-          "earlyOdds": 16.0
+          "earlyOdds": 16.0,
+          "finishPos": 6,
+          "runningPos": "6 5 6",
+          "actualRunStyle": "居中",
+          "finishTime": "1:08.16",
+          "officialWinOdds": 9.1
         }
-      ]
+      ],
+      "going": "好地",
+      "dividends": {
+        "win": {
+          "5": 17.5
+        },
+        "place": {
+          "5": 11.5,
+          "2": 16.0,
+          "1": 36.5
+        },
+        "qin": {
+          "comb": "2,5",
+          "dividend": 41.0
+        },
+        "sixUp": null
+      }
     },
     {
       "raceNo": 10,
@@ -2251,7 +3019,14 @@
           "winOdds": 7.9,
           "placeOdds": 3.1,
           "tipsIndex": 54.4,
-          "earlyOdds": 10.0
+          "earlyOdds": 10.0,
+          "finishPos": 1,
+          "runningPos": "8 8 7 1",
+          "actualRunStyle": "後上",
+          "finishTime": "1:37.99",
+          "officialWinOdds": 9.3,
+          "officialWinDiv": 93.5,
+          "officialPlaceDiv": 29.5
         },
         {
           "no": 2,
@@ -2269,7 +3044,12 @@
           "winOdds": 28.0,
           "placeOdds": 6.0,
           "tipsIndex": 47.6,
-          "earlyOdds": 52.0
+          "earlyOdds": 52.0,
+          "finishPos": 12,
+          "runningPos": "11 10 10 12",
+          "actualRunStyle": "後上",
+          "finishTime": "1:39.01",
+          "officialWinOdds": 77.0
         },
         {
           "no": 3,
@@ -2287,7 +3067,12 @@
           "winOdds": 20.0,
           "placeOdds": 6.3,
           "tipsIndex": 51.6,
-          "earlyOdds": 16.0
+          "earlyOdds": 16.0,
+          "finishPos": 4,
+          "runningPos": "12 12 11 4",
+          "actualRunStyle": "後上",
+          "finishTime": "1:38.34",
+          "officialWinOdds": 37.0
         },
         {
           "no": 4,
@@ -2305,7 +3090,12 @@
           "winOdds": 34.0,
           "placeOdds": 8.0,
           "tipsIndex": 46.0,
-          "earlyOdds": 31.0
+          "earlyOdds": 31.0,
+          "finishPos": 13,
+          "runningPos": "13 13 14 13",
+          "actualRunStyle": "後上",
+          "finishTime": "1:39.02",
+          "officialWinOdds": 63.0
         },
         {
           "no": 5,
@@ -2323,7 +3113,12 @@
           "winOdds": 5.6,
           "placeOdds": 2.3,
           "tipsIndex": 74.6,
-          "earlyOdds": 5.7
+          "earlyOdds": 5.7,
+          "finishPos": 8,
+          "runningPos": "10 11 12 8",
+          "actualRunStyle": "後上",
+          "finishTime": "1:38.71",
+          "officialWinOdds": 4.5
         },
         {
           "no": 6,
@@ -2341,7 +3136,12 @@
           "winOdds": 6.9,
           "placeOdds": 3.3,
           "tipsIndex": 52.1,
-          "earlyOdds": 5.7
+          "earlyOdds": 5.7,
+          "finishPos": 7,
+          "runningPos": "1 1 1 7",
+          "actualRunStyle": "前領",
+          "finishTime": "1:38.67",
+          "officialWinOdds": 4.8
         },
         {
           "no": 7,
@@ -2359,7 +3159,12 @@
           "winOdds": 14.0,
           "placeOdds": 3.8,
           "tipsIndex": 50.5,
-          "earlyOdds": 16.0
+          "earlyOdds": 16.0,
+          "finishPos": 5,
+          "runningPos": "4 3 3 5",
+          "actualRunStyle": "前置",
+          "finishTime": "1:38.42",
+          "officialWinOdds": 9.4
         },
         {
           "no": 8,
@@ -2377,7 +3182,12 @@
           "winOdds": 6.4,
           "placeOdds": 2.5,
           "tipsIndex": 55.1,
-          "earlyOdds": 7.9
+          "earlyOdds": 7.9,
+          "finishPos": 9,
+          "runningPos": "3 4 4 9",
+          "actualRunStyle": "前置",
+          "finishTime": "1:38.77",
+          "officialWinOdds": 6.3
         },
         {
           "no": 9,
@@ -2395,7 +3205,12 @@
           "winOdds": 20.0,
           "placeOdds": 5.2,
           "tipsIndex": 58.8,
-          "earlyOdds": 22.0
+          "earlyOdds": 22.0,
+          "finishPos": 11,
+          "runningPos": "5 6 6 11",
+          "actualRunStyle": "居中",
+          "finishTime": "1:38.99",
+          "officialWinOdds": 13.0
         },
         {
           "no": 10,
@@ -2413,7 +3228,12 @@
           "winOdds": 22.0,
           "placeOdds": 6.1,
           "tipsIndex": 49.4,
-          "earlyOdds": 22.0
+          "earlyOdds": 22.0,
+          "finishPos": 10,
+          "runningPos": "6 5 5 10",
+          "actualRunStyle": "居中",
+          "finishTime": "1:38.95",
+          "officialWinOdds": 49.0
         },
         {
           "no": 11,
@@ -2431,7 +3251,13 @@
           "winOdds": 21.0,
           "placeOdds": 6.1,
           "tipsIndex": 53.8,
-          "earlyOdds": 11.0
+          "earlyOdds": 11.0,
+          "finishPos": 3,
+          "runningPos": "2 2 2 3",
+          "actualRunStyle": "前領",
+          "finishTime": "1:38.09",
+          "officialWinOdds": 22.0,
+          "officialPlaceDiv": 61.0
         },
         {
           "no": 12,
@@ -2449,7 +3275,13 @@
           "winOdds": 9.5,
           "placeOdds": 3.0,
           "tipsIndex": 51.0,
-          "earlyOdds": 9.9
+          "earlyOdds": 9.9,
+          "finishPos": 2,
+          "runningPos": "7 7 8 2",
+          "actualRunStyle": "居中",
+          "finishTime": "1:38.07",
+          "officialWinOdds": 15.0,
+          "officialPlaceDiv": 41.5
         },
         {
           "no": 13,
@@ -2467,7 +3299,12 @@
           "winOdds": 27.0,
           "placeOdds": 6.3,
           "tipsIndex": 47.3,
-          "earlyOdds": 21.0
+          "earlyOdds": 21.0,
+          "finishPos": 14,
+          "runningPos": "14 14 13 14",
+          "actualRunStyle": "後上",
+          "finishTime": "1:39.12",
+          "officialWinOdds": 81.0
         },
         {
           "no": 14,
@@ -2485,9 +3322,30 @@
           "winOdds": 6.9,
           "placeOdds": 2.1,
           "tipsIndex": 54.7,
-          "earlyOdds": 6.7
+          "earlyOdds": 6.7,
+          "finishPos": 6,
+          "runningPos": "9 9 9 6",
+          "actualRunStyle": "後上",
+          "finishTime": "1:38.47",
+          "officialWinOdds": 7.2
         }
-      ]
+      ],
+      "going": "好地",
+      "dividends": {
+        "win": {
+          "1": 93.5
+        },
+        "place": {
+          "1": 29.5,
+          "12": 41.5,
+          "11": 61.0
+        },
+        "qin": {
+          "comb": "1,12",
+          "dividend": 566.5
+        },
+        "sixUp": null
+      }
     },
     {
       "raceNo": 11,
@@ -2515,7 +3373,12 @@
           "winOdds": 18.0,
           "placeOdds": 6.3,
           "tipsIndex": 50.0,
-          "earlyOdds": 10.0
+          "earlyOdds": 10.0,
+          "finishPos": 13,
+          "runningPos": "1 2 3 13",
+          "actualRunStyle": "前領",
+          "finishTime": "1:23.87",
+          "officialWinOdds": 52.0
         },
         {
           "no": 2,
@@ -2533,7 +3396,12 @@
           "winOdds": 16.0,
           "placeOdds": 3.7,
           "tipsIndex": 51.1,
-          "earlyOdds": 13.0
+          "earlyOdds": 13.0,
+          "finishPos": 11,
+          "runningPos": "4 3 2 11",
+          "actualRunStyle": "前置",
+          "finishTime": "1:23.48",
+          "officialWinOdds": 10.0
         },
         {
           "no": 3,
@@ -2551,7 +3419,13 @@
           "winOdds": 14.0,
           "placeOdds": 4.2,
           "tipsIndex": 51.4,
-          "earlyOdds": 13.0
+          "earlyOdds": 13.0,
+          "finishPos": 2,
+          "runningPos": "5 4 4 1",
+          "actualRunStyle": "居中",
+          "finishTime": "1:22.25",
+          "officialWinOdds": 15.0,
+          "officialPlaceDiv": 50.5
         },
         {
           "no": 4,
@@ -2569,7 +3443,12 @@
           "winOdds": 7.2,
           "placeOdds": 3.2,
           "tipsIndex": 60.8,
-          "earlyOdds": 7.9
+          "earlyOdds": 7.9,
+          "finishPos": 5,
+          "runningPos": "7 7 7 5",
+          "actualRunStyle": "居中",
+          "finishTime": "1:22.51",
+          "officialWinOdds": 4.0
         },
         {
           "no": 5,
@@ -2587,7 +3466,14 @@
           "winOdds": 7.5,
           "placeOdds": 2.3,
           "tipsIndex": 56.1,
-          "earlyOdds": 8.7
+          "earlyOdds": 8.7,
+          "finishPos": 1,
+          "runningPos": "3 5 5 2",
+          "actualRunStyle": "前置",
+          "finishTime": "1:22.26",
+          "officialWinOdds": 6.7,
+          "officialWinDiv": 67.0,
+          "officialPlaceDiv": 25.5
         },
         {
           "no": 6,
@@ -2605,7 +3491,12 @@
           "winOdds": 25.0,
           "placeOdds": 7.6,
           "tipsIndex": 49.0,
-          "earlyOdds": 19.0
+          "earlyOdds": 19.0,
+          "finishPos": 11,
+          "runningPos": "12 13 13 11",
+          "actualRunStyle": "後上",
+          "finishTime": "1:23.48",
+          "officialWinOdds": 54.0
         },
         {
           "no": 7,
@@ -2623,7 +3514,12 @@
           "winOdds": 14.0,
           "placeOdds": 4.1,
           "tipsIndex": 50.7,
-          "earlyOdds": 14.0
+          "earlyOdds": 14.0,
+          "finishPos": 4,
+          "runningPos": "11 11 12 4",
+          "actualRunStyle": "後上",
+          "finishTime": "1:22.50",
+          "officialWinOdds": 9.1
         },
         {
           "no": 8,
@@ -2641,7 +3537,12 @@
           "winOdds": 6.8,
           "placeOdds": 2.0,
           "tipsIndex": 52.9,
-          "earlyOdds": 6.2
+          "earlyOdds": 6.2,
+          "finishPos": 8,
+          "runningPos": "9 10 8 8",
+          "actualRunStyle": "後上",
+          "finishTime": "1:22.68",
+          "officialWinOdds": 7.4
         },
         {
           "no": 9,
@@ -2659,7 +3560,13 @@
           "winOdds": 10.0,
           "placeOdds": 2.7,
           "tipsIndex": 53.2,
-          "earlyOdds": 11.0
+          "earlyOdds": 11.0,
+          "finishPos": 3,
+          "runningPos": "6 6 6 3",
+          "actualRunStyle": "居中",
+          "finishTime": "1:22.37",
+          "officialWinOdds": 10.0,
+          "officialPlaceDiv": 32.0
         },
         {
           "no": 10,
@@ -2677,7 +3584,12 @@
           "winOdds": 9.8,
           "placeOdds": 3.6,
           "tipsIndex": 53.7,
-          "earlyOdds": 8.9
+          "earlyOdds": 8.9,
+          "finishPos": 14,
+          "runningPos": "8 8 9 14",
+          "actualRunStyle": "後上",
+          "finishTime": "1:24.41",
+          "officialWinOdds": 12.0
         },
         {
           "no": 11,
@@ -2692,10 +3604,15 @@
           "rating": 64,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 10.0,
+          "winOdds": 18.0,
           "placeOdds": 4.6,
           "tipsIndex": 53.0,
-          "earlyOdds": 19.0
+          "earlyOdds": 19.0,
+          "finishPos": 7,
+          "runningPos": "13 12 11 7",
+          "actualRunStyle": "後上",
+          "finishTime": "1:22.64",
+          "officialWinOdds": 18.0
         },
         {
           "no": 12,
@@ -2713,7 +3630,12 @@
           "winOdds": 6.6,
           "placeOdds": 3.1,
           "tipsIndex": 61.7,
-          "earlyOdds": 7.8
+          "earlyOdds": 7.8,
+          "finishPos": 9,
+          "runningPos": "10 9 10 9",
+          "actualRunStyle": "後上",
+          "finishTime": "1:22.77",
+          "officialWinOdds": 9.0
         },
         {
           "no": 13,
@@ -2731,7 +3653,12 @@
           "winOdds": 38.0,
           "placeOdds": 9.5,
           "tipsIndex": 47.9,
-          "earlyOdds": 32.0
+          "earlyOdds": 32.0,
+          "finishPos": 10,
+          "runningPos": "2 1 1 10",
+          "actualRunStyle": "前領",
+          "finishTime": "1:22.86",
+          "officialWinOdds": 107.0
         },
         {
           "no": 14,
@@ -2749,9 +3676,35 @@
           "winOdds": 34.0,
           "placeOdds": 10.0,
           "tipsIndex": 45.2,
-          "earlyOdds": 25.0
+          "earlyOdds": 25.0,
+          "finishPos": 6,
+          "runningPos": "14 14 14 6",
+          "actualRunStyle": "後上",
+          "finishTime": "1:22.59",
+          "officialWinOdds": 41.0
         }
-      ]
+      ],
+      "going": "好地",
+      "dividends": {
+        "win": {
+          "5": 67.0
+        },
+        "place": {
+          "5": 25.5,
+          "3": 50.5,
+          "9": 32.0
+        },
+        "qin": {
+          "comb": "3,5",
+          "dividend": 504.5
+        },
+        "sixUp": {
+          "comb": "10/7/3/5/1/5",
+          "dividend": 166008.0
+        }
+      }
     }
-  ]
+  ],
+  "hasOfficialResults": true,
+  "resultsFetchedAt": "2026-12-06 14:13"
 }
