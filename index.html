@@ -77,11 +77,16 @@
       font-size: 14px;
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      overflow-x: clip;
+      max-width: 100%;
     }
 
     .tabular { font-variant-numeric: tabular-nums; font-family: var(--font-mono); }
     .container {
       max-width: 1320px;
+      width: 100%;
       margin: 0 auto;
       padding: 16px 16px 48px;
     }
@@ -110,6 +115,7 @@
       align-items: center;
       gap: 10px;
       min-width: 0;
+      flex: 1 1 auto;
     }
     .brand-mark {
       width: 36px;
@@ -138,6 +144,7 @@
       font-size: 12px;
       color: var(--text-muted);
       margin-top: 1px;
+      word-break: break-word;
     }
     .ver-tag {
       font-size: 11px;
@@ -153,6 +160,7 @@
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
+      max-width: 100%;
     }
 
     /* Buttons & Inputs */
@@ -203,6 +211,7 @@
       font-size: 13px;
       font-family: inherit;
       outline: none;
+      max-width: 100%;
     }
     select.select:focus, input.input:focus, textarea.textarea:focus {
       border-color: var(--primary);
@@ -215,6 +224,9 @@
       border-radius: var(--radius);
       padding: 16px;
       box-shadow: var(--shadow);
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
     }
     .card-header {
       display: flex;
@@ -223,14 +235,33 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 12px;
+      min-width: 0;
+    }
+    .card-header > div {
+      min-width: 0;
+      max-width: 100%;
     }
     .card-title {
       margin: 0;
       font-size: 15px;
       font-weight: 700;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
+      line-height: 1.4;
+      min-width: 0;
+      max-width: 100%;
+    }
+    .race-title-text {
+      white-space: nowrap;
+      margin-right: 2px;
+    }
+    .mobile-scroll-hint {
+      display: none;
+      font-size: 11px;
+      color: var(--text-dim);
+      margin-bottom: 6px;
     }
     .muted { color: var(--text-muted); }
     .dim { color: var(--text-dim); }
@@ -680,6 +711,52 @@
       height: 1px;
       background: var(--border);
       margin: 14px 0;
+    }
+    .table-wrap {
+      -webkit-overflow-scrolling: touch;
+      max-width: 100%;
+    }
+    @media (max-width: 640px) {
+      .topbar {
+        position: static;
+      }
+      .topbar-inner {
+        padding: 10px 12px;
+        gap: 8px;
+      }
+      .container {
+        padding: 10px 10px 44px;
+      }
+      .card {
+        padding: 12px;
+      }
+      .top-actions {
+        width: 100%;
+        gap: 6px;
+      }
+      .top-actions select.select {
+        width: 100%;
+      }
+      .btn {
+        padding: 6px 10px;
+        font-size: 12px;
+      }
+      .nav-tab {
+        padding: 8px 11px;
+        font-size: 12px;
+      }
+      .leg-row {
+        flex-wrap: wrap;
+      }
+      .mobile-scroll-hint {
+        display: block;
+      }
+      .toast {
+        left: 12px;
+        right: 12px;
+        bottom: 16px;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -1531,7 +1608,7 @@
               ? `<span class="badge b-blue" title="上仗最後400米連過${h.lastPosGain}匹">🚀 上仗追+${h.lastPosGain}位</span>`
               : '');
           const replayLink = h.lastRaceUrl
-            ? ` · <a href="${esc(h.lastRaceUrl)}" target="_blank" rel="noopener" style="color:var(--info);text-decoration:none;font-weight:600;" title="開啟馬會官方上仗賽果／鳥瞰重溫頁">🎬 上仗重溫</a>`
+            ? ` · <a href="${esc(h.lastRaceUrl)}" target="_blank" rel="noopener" style="color:var(--info);text-decoration:none;font-weight:600;white-space:nowrap;" title="開啟馬會官方上仗賽果／鳥瞰重溫頁">🎬 上仗重溫</a>`
             : '';
 
           return `
@@ -1551,11 +1628,11 @@
                   ${h.tags.map(t => `<span class="badge ${t.cls}">${esc(t.text)}</span>`).join('')}
                 </div>
               </td>
-              <td>
+              <td style="white-space:nowrap;">
                 <div class="tabular" style="font-weight:700;">${h.draw} 檔</div>
                 <div class="muted" style="font-size:12px;">${esc(h.runStyle || '居中')}${h.styleSource === 'official' ? ' <span style="color:var(--primary);font-size:10px;" title="來自今季馬會官方沿途走位紀錄">✓實</span>' : ''}</div>
               </td>
-              <td>
+              <td style="white-space:nowrap;">
                 <div class="tabular" style="font-weight:700;color:${h.weight <= 120 ? 'var(--gold)' : 'var(--text)'}">${h.weight} 磅</div>
                 <div class="dim" style="font-size:11px;">${h.weight <= 120 ? '輕磅加權' : '標準負磅'}</div>
               </td>
@@ -1622,7 +1699,7 @@
             <div class="card-header">
               <div>
                 <h2 class="card-title">
-                  R${currentRace.raceNo} · ${esc(currentRace.name)}
+                  <span class="race-title-text">R${currentRace.raceNo} · ${esc(currentRace.name)}</span>
                   <span class="badge b-blue">${esc(currentRace.classLabel)} · ${currentRace.distance}m</span>
                   <span class="badge b-gray">${esc(currentRace.surface)} (${esc(currentRace.course || '-')})</span>
                   ${paceBadge}
@@ -1631,7 +1708,7 @@
                   ${sixLeg ? `<span class="badge ${sixLeg.isDouble ? 'b-gold' : 'b-green'}">${sixLeg.isDouble ? '六環彩：防爆冷雙膽關' : '六環彩：優勢單膽關'}</span>` : ''}
                   ${(currentRace.scratchedHorses && currentRace.scratchedHorses.length) ? `<span class="badge b-gray">已剔除退出馬：${currentRace.scratchedHorses.map(s => `#${s.no}${esc(s.name)}`).join('、')}</span>` : ''}
                 </h2>
-                <div class="muted" style="font-size:12px;margin-top:4px;">
+                <div class="muted" style="font-size:12px;margin-top:4px;word-break:break-word;">
                   ST 統一強化版算式：貼士 #1 保留 × 賠率背馳暗飛 × 輕磅質新加權 × <strong>零外檔懲罰</strong>｜點擊獨贏賠率可即場微調，按「🔥 臨場落飛」即時 +14 分並同步重算過關與六環彩。
                 </div>
               </div>
@@ -1648,6 +1725,7 @@
             </div>
 
             ${raceCompareBanner}
+            <div class="mobile-scroll-hint">↔️ 左右滑動表格查看賠率、總分細項及「🔥 臨場落飛」開關</div>
 
             <div class="table-wrap">
               <table>
