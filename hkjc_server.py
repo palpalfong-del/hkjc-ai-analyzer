@@ -1630,11 +1630,13 @@ def fetch_meeting_results(date_opt: str = None, venue_opt: str = None) -> tuple:
 # =============================================================================
 # SEASON HISTORICAL BACKFILL (LocalResults + DisplaySectionalTime -> Track Bias)
 # =============================================================================
-def discover_season_result_meetings(max_meetings: int = 20) -> list:
+def discover_season_result_meetings(max_meetings: int = 28, current_season_only: bool = True) -> list:
     """
     Walk HKJC localresults date dropdown backwards from the most recent meeting,
     skipping simulcast-only dates, and return up to `max_meetings` local HK
     meetings as [(date_slash, venue_code, race_nos), ...].
+    When `current_season_only=True`, stops cleanly at the Sep 1 opening of the
+    active HK racing season so stale prior-season form is never mixed in.
     """
     entry_html = http_get_text(LOCALRESULTS_ZH_BASE)
     raw_dates = re.findall(r'"date"\s*:\s*"(\d{2}/\d{2}/\d{4})"', entry_html)
@@ -1643,12 +1645,21 @@ def discover_season_result_meetings(max_meetings: int = 20) -> list:
     # Deduplicate preserving chronological newest-first order
     cand_dates = list(dict.fromkeys(raw_dates))
 
+    season_cutoff = None
+    if current_season_only and cand_dates:
+        d0, m0, y0 = (int(x) for x in cand_dates[0].split("/"))
+        season_year = y0 if m0 >= 9 else (y0 - 1)
+        season_cutoff = f"{season_year:04d}/09/01"
+
     found = []
     for ddmmyyyy in cand_dates:
         if len(found) >= max_meetings:
             break
         dd, mm, yyyy = ddmmyyyy.split("/")
         date_slash = f"{yyyy}/{mm}/{dd}"
+        if season_cutoff and date_slash < season_cutoff:
+            print(f"  🛑 已達今季開鑼邊界（{season_cutoff}），停止回溯以保持當季數據純淨。", flush=True)
+            break
         try:
             page = http_get_text(f"{LOCALRESULTS_ZH_BASE}?racedate={date_slash}", timeout=18, retries=2)
         except Exception:
