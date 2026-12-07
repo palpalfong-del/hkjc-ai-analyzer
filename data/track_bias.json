@@ -1,14 +1,14 @@
 {
-  "generatedAt": "2026-12-06 17:58",
+  "generatedAt": "2026-12-07 10:16",
   "version": "v4.2.3",
-  "meetingsCount": 20,
+  "meetingsCount": 26,
   "dateRange": {
-    "from": "2026-10-01",
+    "from": "2026-09-06",
     "to": "2026-12-06"
   },
-  "totalRaces": 200,
-  "totalRunners": 2499,
-  "uniqueHorses": 1033,
+  "totalRaces": 256,
+  "totalRunners": 3194,
+  "uniqueHorses": 1077,
   "meetings": [
     {
       "date": "2026-12-06",
@@ -129,130 +129,214 @@
       "venue": "ST",
       "venueZh": "沙田日賽 (ST)",
       "races": 11
+    },
+    {
+      "date": "2026-09-27",
+      "venue": "ST",
+      "venueZh": "沙田日賽 (ST)",
+      "races": 11
+    },
+    {
+      "date": "2026-09-23",
+      "venue": "HV",
+      "venueZh": "跑馬地夜賽 (HV)",
+      "races": 9
+    },
+    {
+      "date": "2026-09-16",
+      "venue": "HV",
+      "venueZh": "跑馬地夜賽 (HV)",
+      "races": 8
+    },
+    {
+      "date": "2026-09-13",
+      "venue": "ST",
+      "venueZh": "沙田日賽 (ST)",
+      "races": 10
+    },
+    {
+      "date": "2026-09-09",
+      "venue": "HV",
+      "venueZh": "跑馬地夜賽 (HV)",
+      "races": 8
+    },
+    {
+      "date": "2026-09-06",
+      "venue": "ST",
+      "venueZh": "沙田日賽 (ST)",
+      "races": 10
     }
   ],
   "tracks": {
     "ST_AWT": {
       "label": "沙田 泥地 (全天候)",
-      "races": 28,
-      "frontRate": 53.6,
-      "midRate": 10.7,
-      "closerRate": 35.7,
+      "races": 31,
+      "frontRate": 54.8,
+      "midRate": 9.7,
+      "closerRate": 35.5,
       "styleWins": {
-        "前領": 10,
+        "前領": 12,
         "前置": 5,
         "居中": 3,
-        "後上": 10
+        "後上": 11
       },
-      "innerDrawRate": 35.7,
-      "midDrawRate": 46.4,
-      "outerDrawRate": 17.9,
+      "innerDrawRate": 32.3,
+      "midDrawRate": 45.2,
+      "outerDrawRate": 22.6,
       "drawWins": {
         "內檔(1-5)": 10,
-        "中檔(6-8)": 13,
-        "外檔(9-14)": 5
+        "中檔(6-8)": 14,
+        "外檔(9-14)": 7
       },
-      "favWinRate": 21.4,
-      "favPlaceRate": 53.6,
-      "avgWinOdds": 11.2
+      "favWinRate": 22.6,
+      "favPlaceRate": 51.6,
+      "avgWinOdds": 11.5
     },
     "ST_TURF": {
       "label": "沙田 草地 (全賽道)",
-      "races": 90,
-      "frontRate": 41.1,
-      "midRate": 20.0,
-      "closerRate": 38.9,
+      "races": 118,
+      "frontRate": 43.2,
+      "midRate": 22.0,
+      "closerRate": 34.7,
       "styleWins": {
-        "前領": 21,
-        "前置": 16,
-        "居中": 18,
-        "後上": 35
+        "前領": 33,
+        "前置": 18,
+        "居中": 26,
+        "後上": 41
       },
-      "innerDrawRate": 47.8,
-      "midDrawRate": 24.4,
-      "outerDrawRate": 27.8,
+      "innerDrawRate": 49.2,
+      "midDrawRate": 25.4,
+      "outerDrawRate": 25.4,
       "drawWins": {
-        "內檔(1-5)": 43,
-        "中檔(6-8)": 22,
-        "外檔(9-14)": 25
+        "內檔(1-5)": 58,
+        "中檔(6-8)": 30,
+        "外檔(9-14)": 30
       },
-      "favWinRate": 23.3,
-      "favPlaceRate": 64.4,
+      "favWinRate": 27.1,
+      "favPlaceRate": 63.6,
       "avgWinOdds": 12.4
     },
     "HV_TURF": {
       "label": "跑馬地 草地 (全賽道)",
-      "races": 82,
-      "frontRate": 51.2,
-      "midRate": 22.0,
-      "closerRate": 26.8,
+      "races": 107,
+      "frontRate": 46.7,
+      "midRate": 22.4,
+      "closerRate": 30.8,
       "styleWins": {
-        "前領": 23,
-        "前置": 19,
-        "居中": 18,
-        "後上": 22
+        "前領": 27,
+        "前置": 23,
+        "居中": 24,
+        "後上": 33
       },
-      "innerDrawRate": 42.7,
-      "midDrawRate": 24.4,
-      "outerDrawRate": 32.9,
+      "innerDrawRate": 46.7,
+      "midDrawRate": 24.3,
+      "outerDrawRate": 29.0,
       "drawWins": {
-        "內檔(1-5)": 35,
-        "中檔(6-8)": 20,
-        "外檔(9-14)": 27
+        "內檔(1-5)": 50,
+        "中檔(6-8)": 26,
+        "外檔(9-14)": 31
       },
-      "favWinRate": 25.6,
-      "favPlaceRate": 59.8,
-      "avgWinOdds": 8.7
+      "favWinRate": 26.2,
+      "favPlaceRate": 60.7,
+      "avgWinOdds": 8.5
     }
   },
   "courses": [
     {
       "label": "沙田 草地 (A)",
-      "races": 30,
+      "races": 40,
       "frontRate": 40.0,
-      "midRate": 23.3,
-      "closerRate": 36.7,
+      "midRate": 25.0,
+      "closerRate": 35.0,
       "styleWins": {
-        "前領": 5,
-        "前置": 7,
+        "前領": 8,
+        "前置": 8,
+        "居中": 10,
+        "後上": 14
+      },
+      "innerDrawRate": 50.0,
+      "midDrawRate": 25.0,
+      "outerDrawRate": 25.0,
+      "drawWins": {
+        "內檔(1-5)": 20,
+        "中檔(6-8)": 10,
+        "外檔(9-14)": 10
+      },
+      "favWinRate": 30.0,
+      "favPlaceRate": 62.5,
+      "avgWinOdds": 13.2
+    },
+    {
+      "label": "跑馬地 草地 (A)",
+      "races": 35,
+      "frontRate": 42.9,
+      "midRate": 25.7,
+      "closerRate": 31.4,
+      "styleWins": {
+        "前領": 9,
+        "前置": 6,
+        "居中": 9,
+        "後上": 11
+      },
+      "innerDrawRate": 45.7,
+      "midDrawRate": 17.1,
+      "outerDrawRate": 37.1,
+      "drawWins": {
+        "內檔(1-5)": 16,
+        "中檔(6-8)": 6,
+        "外檔(9-14)": 13
+      },
+      "favWinRate": 25.7,
+      "favPlaceRate": 57.1,
+      "avgWinOdds": 9.4
+    },
+    {
+      "label": "沙田 草地 (C+3)",
+      "races": 33,
+      "frontRate": 45.5,
+      "midRate": 21.2,
+      "closerRate": 33.3,
+      "styleWins": {
+        "前領": 11,
+        "前置": 4,
         "居中": 7,
         "後上": 11
       },
-      "innerDrawRate": 50.0,
-      "midDrawRate": 23.3,
-      "outerDrawRate": 26.7,
+      "innerDrawRate": 48.5,
+      "midDrawRate": 27.3,
+      "outerDrawRate": 24.2,
       "drawWins": {
-        "內檔(1-5)": 15,
-        "中檔(6-8)": 7,
+        "內檔(1-5)": 16,
+        "中檔(6-8)": 9,
         "外檔(9-14)": 8
       },
-      "favWinRate": 26.7,
-      "favPlaceRate": 66.7,
-      "avgWinOdds": 11.9
+      "favWinRate": 18.2,
+      "favPlaceRate": 60.6,
+      "avgWinOdds": 13.2
     },
     {
       "label": "沙田 泥地 (全天候)",
-      "races": 28,
-      "frontRate": 53.6,
-      "midRate": 10.7,
-      "closerRate": 35.7,
+      "races": 31,
+      "frontRate": 54.8,
+      "midRate": 9.7,
+      "closerRate": 35.5,
       "styleWins": {
-        "前領": 10,
+        "前領": 12,
         "前置": 5,
         "居中": 3,
-        "後上": 10
+        "後上": 11
       },
-      "innerDrawRate": 35.7,
-      "midDrawRate": 46.4,
-      "outerDrawRate": 17.9,
+      "innerDrawRate": 32.3,
+      "midDrawRate": 45.2,
+      "outerDrawRate": 22.6,
       "drawWins": {
         "內檔(1-5)": 10,
-        "中檔(6-8)": 13,
-        "外檔(9-14)": 5
+        "中檔(6-8)": 14,
+        "外檔(9-14)": 7
       },
-      "favWinRate": 21.4,
-      "favPlaceRate": 53.6,
-      "avgWinOdds": 11.2
+      "favWinRate": 22.6,
+      "favPlaceRate": 51.6,
+      "avgWinOdds": 11.5
     },
     {
       "label": "跑馬地 草地 (C+3)",
@@ -279,76 +363,76 @@
       "avgWinOdds": 8.1
     },
     {
-      "label": "跑馬地 草地 (A)",
-      "races": 27,
-      "frontRate": 44.4,
-      "midRate": 29.6,
-      "closerRate": 25.9,
-      "styleWins": {
-        "前領": 8,
-        "前置": 4,
-        "居中": 8,
-        "後上": 7
-      },
-      "innerDrawRate": 40.7,
-      "midDrawRate": 22.2,
-      "outerDrawRate": 37.0,
-      "drawWins": {
-        "內檔(1-5)": 11,
-        "中檔(6-8)": 6,
-        "外檔(9-14)": 10
-      },
-      "favWinRate": 25.9,
-      "favPlaceRate": 55.6,
-      "avgWinOdds": 9.0
-    },
-    {
-      "label": "沙田 草地 (C+3)",
-      "races": 25,
-      "frontRate": 44.0,
-      "midRate": 20.0,
-      "closerRate": 36.0,
+      "label": "跑馬地 草地 (B)",
+      "races": 26,
+      "frontRate": 46.2,
+      "midRate": 23.1,
+      "closerRate": 30.8,
       "styleWins": {
         "前領": 7,
-        "前置": 4,
-        "居中": 5,
-        "後上": 9
+        "前置": 5,
+        "居中": 6,
+        "後上": 8
       },
-      "innerDrawRate": 44.0,
-      "midDrawRate": 32.0,
-      "outerDrawRate": 24.0,
+      "innerDrawRate": 53.8,
+      "midDrawRate": 19.2,
+      "outerDrawRate": 26.9,
       "drawWins": {
-        "內檔(1-5)": 11,
-        "中檔(6-8)": 8,
-        "外檔(9-14)": 6
+        "內檔(1-5)": 14,
+        "中檔(6-8)": 5,
+        "外檔(9-14)": 7
       },
-      "favWinRate": 16.0,
-      "favPlaceRate": 60.0,
-      "avgWinOdds": 14.7
+      "favWinRate": 26.9,
+      "favPlaceRate": 57.7,
+      "avgWinOdds": 8.8
     },
     {
-      "label": "跑馬地 草地 (B)",
+      "label": "跑馬地 草地 (C)",
       "races": 18,
-      "frontRate": 50.0,
-      "midRate": 27.8,
-      "closerRate": 22.2,
+      "frontRate": 33.3,
+      "midRate": 33.3,
+      "closerRate": 33.3,
+      "styleWins": {
+        "前領": 3,
+        "前置": 3,
+        "居中": 6,
+        "後上": 6
+      },
+      "innerDrawRate": 44.4,
+      "midDrawRate": 33.3,
+      "outerDrawRate": 22.2,
+      "drawWins": {
+        "內檔(1-5)": 8,
+        "中檔(6-8)": 6,
+        "外檔(9-14)": 4
+      },
+      "favWinRate": 27.8,
+      "favPlaceRate": 72.2,
+      "avgWinOdds": 6.7
+    },
+    {
+      "label": "沙田 草地 (B)",
+      "races": 17,
+      "frontRate": 52.9,
+      "midRate": 29.4,
+      "closerRate": 17.6,
       "styleWins": {
         "前領": 5,
         "前置": 4,
         "居中": 5,
-        "後上": 4
+        "後上": 3
       },
-      "innerDrawRate": 44.4,
-      "midDrawRate": 16.7,
-      "outerDrawRate": 38.9,
+      "innerDrawRate": 64.7,
+      "midDrawRate": 29.4,
+      "outerDrawRate": 5.9,
       "drawWins": {
-        "內檔(1-5)": 8,
-        "中檔(6-8)": 3,
-        "外檔(9-14)": 7
+        "內檔(1-5)": 11,
+        "中檔(6-8)": 5,
+        "外檔(9-14)": 1
       },
-      "favWinRate": 16.7,
-      "favPlaceRate": 50.0,
-      "avgWinOdds": 10.2
+      "favWinRate": 35.3,
+      "favPlaceRate": 70.6,
+      "avgWinOdds": 10.8
     },
     {
       "label": "沙田 草地 (C)",
@@ -397,122 +481,74 @@
       "favWinRate": 27.3,
       "favPlaceRate": 63.6,
       "avgWinOdds": 7.1
-    },
-    {
-      "label": "跑馬地 草地 (C)",
-      "races": 9,
-      "frontRate": 44.4,
-      "midRate": 22.2,
-      "closerRate": 33.3,
-      "styleWins": {
-        "前領": 2,
-        "前置": 2,
-        "居中": 2,
-        "後上": 3
-      },
-      "innerDrawRate": 44.4,
-      "midDrawRate": 22.2,
-      "outerDrawRate": 33.3,
-      "drawWins": {
-        "內檔(1-5)": 4,
-        "中檔(6-8)": 2,
-        "外檔(9-14)": 3
-      },
-      "favWinRate": 44.4,
-      "favPlaceRate": 88.9,
-      "avgWinOdds": 6.9
-    },
-    {
-      "label": "沙田 草地 (B)",
-      "races": 7,
-      "frontRate": 42.9,
-      "midRate": 28.6,
-      "closerRate": 28.6,
-      "styleWins": {
-        "前領": 0,
-        "前置": 3,
-        "居中": 2,
-        "後上": 2
-      },
-      "innerDrawRate": 85.7,
-      "midDrawRate": 14.3,
-      "outerDrawRate": 0.0,
-      "drawWins": {
-        "內檔(1-5)": 6,
-        "中檔(6-8)": 1,
-        "外檔(9-14)": 0
-      },
-      "favWinRate": 14.3,
-      "favPlaceRate": 71.4,
-      "avgWinOdds": 11.7
     }
   ],
   "paceStats": {
     "slow": {
       "label": "偏慢步速 (≤2 匹早段前4)",
-      "races": 43,
-      "frontWinRate": 46.5,
-      "closerWinRate": 30.2,
-      "frontWins": 20,
-      "closerWins": 13
+      "races": 66,
+      "frontWinRate": 47.0,
+      "closerWinRate": 28.8,
+      "frontWins": 31,
+      "closerWins": 19
     },
     "normal": {
       "label": "正常步速 (3–4 匹)",
-      "races": 62,
-      "frontWinRate": 41.9,
-      "closerWinRate": 45.2,
-      "frontWins": 26,
-      "closerWins": 28
+      "races": 82,
+      "frontWinRate": 43.9,
+      "closerWinRate": 37.8,
+      "frontWins": 36,
+      "closerWins": 31
     },
     "fast": {
       "label": "偏快搶放 (≥5 匹早段搶前)",
-      "races": 30,
-      "frontWinRate": 50.0,
-      "closerWinRate": 26.7,
-      "frontWins": 15,
-      "closerWins": 8
+      "races": 45,
+      "frontWinRate": 42.2,
+      "closerWinRate": 40.0,
+      "frontWins": 19,
+      "closerWins": 18
     }
   },
   "sectionalValidation": {
     "top2CloseAll": {
       "label": "上仗末段400m全場前2快（所有馬）",
-      "runs": 251,
-      "wins": 31,
-      "places": 99,
-      "winRate": 12.4,
-      "placeRate": 39.4,
-      "winROI": -6.3,
-      "placeROI": 4.4
+      "runs": 359,
+      "wins": 50,
+      "places": 138,
+      "winRate": 13.9,
+      "placeRate": 38.4,
+      "winROI": 6.1,
+      "placeROI": -3.6
     },
     "hiddenClosers": {
       "label": "隱藏黑馬：上仗跑第4–9名但末段前2快",
-      "runs": 118,
-      "wins": 15,
-      "places": 44,
-      "winRate": 12.7,
-      "placeRate": 37.3,
-      "winROI": 42.1,
-      "placeROI": 37.8
+      "runs": 156,
+      "wins": 21,
+      "places": 55,
+      "winRate": 13.5,
+      "placeRate": 35.3,
+      "winROI": 59.0,
+      "placeROI": 24.3
     },
     "posGain3": {
       "label": "上仗最後400m連過≥3匹（追勢強）",
-      "runs": 466,
-      "wins": 52,
-      "places": 162,
-      "winRate": 11.2,
-      "placeRate": 34.8,
-      "winROI": -6.7,
-      "placeROI": -2.1
+      "runs": 649,
+      "wins": 77,
+      "places": 219,
+      "winRate": 11.9,
+      "placeRate": 33.7,
+      "winROI": 2.1,
+      "placeROI": -7.2
     },
     "baseline": {
       "label": "對照組：其餘有分段紀錄之再出馬",
-      "runs": 966,
-      "wins": 66,
-      "places": 202,
-      "winRate": 6.8,
+      "runs": 1408,
+      "wins": 89,
+      "places": 294,
+      "winRate": 6.3,
       "placeRate": 20.9,
-      "winROI": -5.5,
-      "placeROI": -21.8
+      "winROI": -21.8,
+      "placeROI": -22.0
     }
   },
   "blackbookClosers": [
