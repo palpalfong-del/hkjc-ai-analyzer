@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>香港賽馬 AI 統一分析器 v4.2.4 · ST 統一強化版 × 聰明錢 × 分段步速 × 天氣掛牌</title>
-  <meta name="description" content="香港賽馬 AI 量化分析系統 v4.2.4：ST 統一強化版評分引擎、三層聰明錢落飛追蹤、今季分段步速、天文台天氣與變化地掛牌風控、過關濾網及 $40 六環彩工具。" />
+  <title>香港賽馬 AI 統一分析器 v4.2.5 · iPhone / iPad 多頁實戰版</title>
+  <meta name="description" content="香港賽馬 AI 量化分析系統 v4.2.5：專為 iPhone 與 iPad 優化之多頁式賽馬分析器，整合 ST 統一評分、聰明錢落飛雷達、分段步速、天文台天氣掛牌、過關與 $40 六環彩。" />
   <!-- PWA & iOS Home Screen App Icon -->
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#065f46" />
@@ -439,7 +439,7 @@
     .b-red { background: var(--danger-soft); color: var(--danger); }
     .b-orange { background: var(--warning-soft); color: var(--warning); }
     .b-blue { background: var(--info-soft); color: var(--info); }
-    .b-purple { background: rgba(168, 85, 247, 0.16); color: #c084fc; }
+    .b-purple { background: rgba(20, 184, 166, 0.16); color: #2dd4bf; }
     .b-gray { background: rgba(142, 163, 183, 0.14); color: var(--text-muted); }
 
     /* Table */
@@ -716,108 +716,521 @@
       -webkit-overflow-scrolling: touch;
       max-width: 100%;
     }
-    @media (max-width: 640px) {
-      .topbar {
-        position: static;
+
+    /* =========================================================================
+     * ADAPTIVE MULTI-PAGE SHELL (iPhone Bottom-Tab · iPad Portrait · iPadOS Sidebar)
+     * ========================================================================= */
+    .app-shell {
+      display: flex;
+      min-height: 100vh;
+      width: 100%;
+    }
+    /* iPad Landscape / Desktop Persistent Sidebar (>= 1024px) */
+    .app-sidebar {
+      display: none;
+      width: 248px;
+      flex-shrink: 0;
+      background: var(--bg-elev);
+      border-right: 1px solid var(--border);
+      padding: 16px 14px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .sidebar-nav {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 14px;
+    }
+    .side-tab {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-align: left;
+      transition: all 0.14s ease;
+    }
+    .side-tab:hover { background: var(--card-hover); color: var(--text); }
+    .side-tab.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+    .side-tab-left { display: flex; align-items: center; gap: 9px; }
+    .side-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 99px;
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .sidebar-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+    .sidebar-controls .select {
+      width: 100%;
+      font-size: 12px;
+      padding: 7px 8px;
+    }
+    .sidebar-weather-box {
+      padding: 9px 10px;
+      border-radius: 9px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+
+    .app-content {
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Slim Mobile / iPad Portrait Top Bar (< 1024px) */
+    .mobile-topbar {
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      padding-top: env(safe-area-inset-top);
+    }
+    .mobile-topbar-inner {
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .mobile-brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+    .mobile-title {
+      font-size: 14px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      line-height: 1.25;
+    }
+    .mobile-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-top: 1px;
+    }
+    .mobile-top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* iPad Portrait Segmented Top Nav (768px - 1023px) */
+    .tablet-nav-bar {
+      display: none;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 14px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .tablet-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .tablet-tab {
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .tablet-tab.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+
+    /* iPhone Fixed Bottom Tab Bar (<= 767px) */
+    .bottom-nav {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: rgba(15, 23, 30, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 2px;
+    }
+    [data-theme="light"] .bottom-nav {
+      background: rgba(255, 255, 255, 0.94);
+    }
+    .bottom-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      border-radius: 8px;
+      position: relative;
+      min-height: 44px;
+    }
+    .bottom-tab-icon {
+      font-size: 18px;
+      line-height: 1.1;
+    }
+    .bottom-tab.active {
+      color: var(--primary);
+    }
+    .bottom-tab-dot {
+      position: absolute;
+      top: 4px;
+      right: calc(50% - 16px);
+      min-width: 15px;
+      height: 15px;
+      padding: 0 4px;
+      border-radius: 99px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 9px;
+      font-weight: 800;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    /* Page Container */
+    .page-main {
+      max-width: 1360px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 18px 40px;
+    }
+    .page-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .page-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .sub-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .sub-pill {
+      padding: 7px 13px;
+      border-radius: 99px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .sub-pill.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* iPad Landscape Split-View for Race Page (>= 1160px) */
+    .race-split {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+      align-items: start;
+    }
+    .race-aside {
+      display: none;
+    }
+    @media (min-width: 1180px) {
+      .race-split {
+        grid-template-columns: minmax(0, 1fr) 292px;
       }
-      .topbar-inner {
-        padding: 10px 12px;
-        gap: 8px;
+      .race-aside {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        position: sticky;
+        top: 16px;
       }
-      .container {
-        padding: 10px 10px 44px;
+    }
+
+    /* Native iPhone Horse Cards (shown <= 767px; table shown >= 768px) */
+    .mobile-horse-list {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .m-horse-card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .m-horse-card.rank-1 {
+      background: linear-gradient(180deg, rgba(16, 185, 129, 0.11) 0%, var(--bg-elev) 100%);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+    .m-horse-card.rank-2 {
+      border-color: rgba(234, 179, 8, 0.3);
+    }
+    .m-horse-card.live-active {
+      background: linear-gradient(180deg, rgba(249, 115, 22, 0.14) 0%, var(--bg-elev) 100%);
+      border-color: rgba(249, 115, 22, 0.45);
+    }
+    .m-horse-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .m-horse-id {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      min-width: 0;
+    }
+    .m-horse-scorebox {
+      text-align: right;
+      flex-shrink: 0;
+    }
+    .m-horse-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+    .m-stat-chip {
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    .m-horse-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .m-compare-list {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Breakpoint Rules */
+    @media (min-width: 1024px) {
+      .app-sidebar { display: flex; }
+      .mobile-topbar { display: none; }
+      .tablet-nav-bar { display: none; }
+      .bottom-nav { display: none; }
+    }
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .tablet-nav-bar { display: flex; }
+      .bottom-nav { display: none; }
+      .page-main { padding: 14px 16px 36px; }
+      .radar-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 767px) {
+      .bottom-nav { display: grid; }
+      .page-main {
+        padding: 10px 10px calc(82px + env(safe-area-inset-bottom));
       }
-      .card {
-        padding: 12px;
-      }
-      .top-actions {
-        width: 100%;
-        gap: 6px;
-      }
-      .top-actions select.select {
-        width: 100%;
-      }
-      .btn {
-        padding: 6px 10px;
-        font-size: 12px;
-      }
-      .nav-tab {
-        padding: 8px 11px;
-        font-size: 12px;
-      }
-      .leg-row {
-        flex-wrap: wrap;
-      }
-      .mobile-scroll-hint {
-        display: block;
-      }
+      .card { padding: 12px; }
+      .desktop-race-table { display: none !important; }
+      .mobile-horse-list { display: flex; }
+      .desktop-compare-table { display: none !important; }
+      .m-compare-list { display: flex; }
+      .btn { padding: 6px 10px; font-size: 12px; }
+      .leg-row { flex-wrap: wrap; }
       .toast {
         left: 12px;
         right: 12px;
-        bottom: 16px;
+        bottom: calc(72px + env(safe-area-inset-bottom));
         text-align: center;
       }
+      .radar-grid { grid-template-columns: 1fr; }
+      .race-pill { min-width: 92px; padding: 7px 9px; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark">HK</div>
-        <div>
-          <h1>
-            香港賽馬 AI 統一分析器
-            <span class="ver-tag">v4.2.4 · ST 統一強化版</span>
-          </h1>
-          <div class="brand-sub" id="meeting-subtitle">2026-12-06 沙田日賽 · 混合賽道（泥地 / 草地 C+3）</div>
-          <div id="hko-weather-bar" style="font-size:11px;color:var(--text-dim);margin-top:2px;"></div>
+  <div class="app-shell">
+    <!-- iPad Landscape & Desktop Persistent Left Sidebar (>= 1024px) -->
+    <aside class="app-sidebar" aria-label="主導覽列">
+      <div>
+        <div class="brand">
+          <div class="brand-mark">HK</div>
+          <div style="min-width:0;">
+            <div style="font-weight:800;font-size:14.5px;line-height:1.2;">賽馬 AI 分析器</div>
+            <div style="margin-top:3px;"><span class="ver-tag">v4.2.5 · ST 統一版</span></div>
+          </div>
+        </div>
+        <div id="sidebar-meeting-sub" style="font-size:11.5px;color:var(--text-muted);margin-top:10px;line-height:1.4;"></div>
+
+        <nav class="sidebar-nav" id="sidebar-tabs" role="tablist">
+          <button class="side-tab active" data-tab="races"><span class="side-tab-left"><span>🏇</span><span>逐場排位與評分</span></span></button>
+          <button class="side-tab" data-tab="radar"><span class="side-tab-left"><span>📉</span><span>聰明錢落飛雷達</span></span><span class="side-badge hidden" id="side-radar-badge">0</span></button>
+          <button class="side-tab" data-tab="bets"><span class="side-tab-left"><span>🎯</span><span>過關與 $40 六環彩</span></span></button>
+          <button class="side-tab" data-tab="review"><span class="side-tab-left"><span>📊</span><span>覆盤與全季大數據</span></span></button>
+          <button class="side-tab" data-tab="workflow"><span class="side-tab-left"><span>⚙️</span><span>設定與數據流程</span></span></button>
+        </nav>
+      </div>
+
+      <div class="sidebar-controls">
+        <div class="sidebar-weather-box" id="hko-weather-sidebar">📡 讀取天文台實時雨量...</div>
+        <button class="btn btn-primary" style="width:100%;" data-action="live-fetch" id="live-fetch-btn">🔄 一鍵抓馬會</button>
+        <select id="preset-select" class="select" aria-label="切換賽事數據集">
+          <option value="st_20261206_stage2">📅 12/6 沙田（階段二示範）</option>
+          <option value="st_20261206_stage1">🌙 12/6 沙田（階段一早盤）</option>
+          <option value="hv_20261202_review">🏁 12/2 跑馬地（實戰覆盤）</option>
+        </select>
+        <select id="going-select" class="select" aria-label="當日天氣與場地掛牌">
+          <option value="good">☀️ 好地／好至快（0 調）</option>
+          <option value="yielding">🌦️ 微雨／好至黏地</option>
+          <option value="wet">🌧️ 大雨／黏軟／濕慢泥</option>
+        </select>
+        <div style="display:flex;gap:6px;">
+          <button class="btn btn-gold btn-sm" style="flex:1;" data-action="lock-baseline" title="鎖定目前賠率為早盤基準">📌 鎖早盤</button>
+          <button class="btn btn-sm" data-action="toggle-theme" id="theme-btn">☀️ 淺色</button>
         </div>
       </div>
+    </aside>
 
-      <div class="top-actions">
-        <button class="btn btn-primary" data-action="live-fetch" id="live-fetch-btn" title="經由本機 hkjc_server.py 即時抓取馬會最新排位及獨贏／位置賠率">🔄 一鍵抓馬會</button>
-        <select id="preset-select" class="select" aria-label="切換賽事數據集">
-          <option value="st_20261206_stage2">📅 2026-12-06 沙田日賽（階段二 · 臨場落飛）</option>
-          <option value="st_20261206_stage1">🌙 2026-12-06 沙田日賽（階段一 · 20:30 早盤）</option>
-          <option value="hv_20261202_review">🏁 2026-12-02 跑馬地夜賽（實戰覆盤數據）</option>
-        </select>
-        <select id="going-select" class="select" aria-label="當日天氣與場地掛牌" title="手動選擇當日馬會場地掛牌／天氣狀況，自動微調評分與風控">
-          <option value="good">☀️ 好地／好至快（預設 0 調）</option>
-          <option value="yielding">🌦️ 微雨／好至黏地</option>
-          <option value="wet">🌧️ 大雨／黏軟地／濕慢泥</option>
-        </select>
-        <button class="btn btn-gold" data-action="lock-baseline" title="鎖定目前所有馬匹獨贏賠率作為早盤基準">📌 鎖定早盤基準</button>
-        <button class="btn" data-action="goto-import">📥 匯入 JSON</button>
-        <button class="btn btn-sm" data-action="toggle-theme" id="theme-btn" title="切換深色／淺色模式">☀️ 淺色</button>
-      </div>
+    <!-- Main Viewport Column -->
+    <div class="app-content">
+      <!-- Slim Mobile & iPad Portrait Header (< 1024px) -->
+      <header class="mobile-topbar">
+        <div class="mobile-topbar-inner">
+          <div class="mobile-brand">
+            <div class="brand-mark" style="width:32px;height:32px;font-size:13px;">HK</div>
+            <div style="min-width:0;">
+              <div class="mobile-title" id="meeting-subtitle">香港賽馬 AI v4.2.5</div>
+              <div class="mobile-sub" id="hko-weather-bar">載入賽日與天文台天氣中...</div>
+            </div>
+          </div>
+          <div class="mobile-top-actions">
+            <button class="btn btn-sm" data-action="cycle-going" id="mobile-going-chip" title="點擊快速切換場地掛牌">☀️</button>
+            <button class="btn btn-primary btn-sm" data-action="live-fetch" id="live-fetch-btn-mobile">☁️ 更新</button>
+          </div>
+        </div>
+        <!-- iPad Portrait Segmented Nav (768px - 1023px) -->
+        <div class="tablet-nav-bar">
+          <div class="tablet-tabs" id="tablet-tabs" role="tablist">
+            <button class="tablet-tab active" data-tab="races">🏇 逐場排位</button>
+            <button class="tablet-tab" data-tab="radar">📉 落飛雷達</button>
+            <button class="tablet-tab" data-tab="bets">🎯 過關六環彩</button>
+            <button class="tablet-tab" data-tab="review">📊 覆盤大數據</button>
+            <button class="tablet-tab" data-tab="workflow">⚙️ 設定流程</button>
+          </div>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <button class="btn btn-sm" data-action="toggle-theme" id="theme-btn-tablet">☀️ 淺色</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Active Page Content -->
+      <main class="page-main" id="app-root">
+        <section id="tab-races"></section>
+        <section id="tab-radar" class="hidden"></section>
+        <section id="tab-bets" class="hidden"></section>
+        <section id="tab-review" class="hidden"></section>
+        <section id="tab-workflow" class="hidden"></section>
+      </main>
     </div>
-  </header>
+  </div>
 
-  <main class="container" id="app-root">
-    <!-- Top Smart Money Radar -->
-    <section class="radar-panel" id="radar-section"></section>
-
-    <!-- Navigation Tabs -->
-    <nav class="nav-tabs" id="main-tabs" role="tablist">
-      <button class="nav-tab active" data-tab="races">🎯 逐場評分與臨場落飛</button>
-      <button class="nav-tab" data-tab="bets">⚡ 智能過關與 $40 六環彩</button>
-      <button class="nav-tab" data-tab="workflow">🔄 兩階段數據工作流 (JSON)</button>
-      <button class="nav-tab" data-tab="review">📊 跨賽日覆盤與 3 日紀律</button>
-    </nav>
-
-    <!-- Tab 1: Race-by-Race Unified Scoring -->
-    <section id="tab-races"></section>
-
-    <!-- Tab 2: Parlays & $40 Six Up -->
-    <section id="tab-bets" class="hidden"></section>
-
-    <!-- Tab 3: Two-Stage JSON Workflow -->
-    <section id="tab-workflow" class="hidden"></section>
-
-    <!-- Tab 4: Cross-Raceday Review & 3-Day Discipline -->
-    <section id="tab-review" class="hidden"></section>
-  </main>
+  <!-- iPhone Fixed Bottom Tab Bar (<= 767px) -->
+  <nav class="bottom-nav" id="bottom-tabs" role="tablist" aria-label="手機頁底導覽">
+    <button class="bottom-tab active" data-tab="races">
+      <span class="bottom-tab-icon">🏇</span>
+      <span>排位</span>
+    </button>
+    <button class="bottom-tab" data-tab="radar">
+      <span class="bottom-tab-icon">📉</span>
+      <span>落飛</span>
+      <span class="bottom-tab-dot hidden" id="bottom-radar-badge">0</span>
+    </button>
+    <button class="bottom-tab" data-tab="bets">
+      <span class="bottom-tab-icon">🎯</span>
+      <span>投注</span>
+    </button>
+    <button class="bottom-tab" data-tab="review">
+      <span class="bottom-tab-icon">📊</span>
+      <span>覆盤</span>
+    </button>
+    <button class="bottom-tab" data-tab="workflow">
+      <span class="bottom-tab-icon">⚙️</span>
+      <span>設定</span>
+    </button>
+  </nav>
 
   <div class="toast" id="toast"></div>
 
@@ -1620,58 +2033,105 @@
           state.activeRaceNo = analysis.races[0] ? analysis.races[0].raceNo : 1;
         }
 
-        // Update header subtitle, preset selector & going selector
-        document.getElementById('meeting-subtitle').textContent =
-          `${state.meeting.date} ${state.meeting.venue} · ${state.meeting.track} — ${state.meeting.stageLabel || ''}`;
-        const presetSel = document.getElementById('preset-select');
-        if (PRESETS[state.presetKey]) presetSel.value = state.presetKey;
-        const goingSel = document.getElementById('going-select');
-        if (goingSel) goingSel.value = state.goingMode || 'good';
+        const gm = state.goingMode || 'good';
+        const gmShort = gm === 'wet' ? '🌧️ 變化地' : (gm === 'yielding' ? '🌦️ 好至黏' : '☀️ 好地');
+        const gmIcon = gm === 'wet' ? '🌧️' : (gm === 'yielding' ? '🌦️' : '☀️');
 
-        const hkoBar = document.getElementById('hko-weather-bar');
-        if (hkoBar) {
-          const w = getActiveWeatherInfo();
-          if (w) {
-            const rainIcon = w.rainfallMm >= 10 ? '🌧️' : (w.rainfallMm > 0 ? '🌦️' : '☀️');
-            const warnTxt = (w.warnings && w.warnings.length) ? ` · ⚠️ ${esc(w.warnings[0])}` : '';
-            hkoBar.innerHTML = `${rainIcon} ${esc(w.source)}（${esc(w.district)}）：雨量 <strong class="tabular">${w.rainfallMm}mm</strong>${w.tempC != null ? ` · ${w.tempC}°C` : ''}${warnTxt}`;
-          } else {
-            hkoBar.textContent = '';
-          }
+        // Sync headers & sidebars
+        const mSub = document.getElementById('meeting-subtitle');
+        if (mSub) mSub.textContent = `${state.meeting.date.slice(5)} ${state.meeting.venue} · ${state.meeting.track}`;
+        const sideSub = document.getElementById('sidebar-meeting-sub');
+        if (sideSub) sideSub.textContent = `${state.meeting.date} ${state.meeting.venue} · ${state.meeting.track}`;
+
+        const presetSel = document.getElementById('preset-select');
+        if (presetSel && PRESETS[state.presetKey]) presetSel.value = state.presetKey;
+        const goingSel = document.getElementById('going-select');
+        if (goingSel) goingSel.value = gm;
+        const mobileGoingChip = document.getElementById('mobile-going-chip');
+        if (mobileGoingChip) {
+          mobileGoingChip.textContent = gmIcon;
+          mobileGoingChip.className = `btn btn-sm ${gm === 'wet' ? 'btn-primary' : (gm === 'yielding' ? 'btn-gold' : '')}`;
         }
 
-        document.getElementById('theme-btn').textContent = state.theme === 'dark' ? '☀️ 淺色' : '🌙 深色';
+        const w = getActiveWeatherInfo();
+        const hkoBar = document.getElementById('hko-weather-bar');
+        const hkoSide = document.getElementById('hko-weather-sidebar');
+        if (w) {
+          const rainIcon = w.rainfallMm >= 10 ? '🌧️' : (w.rainfallMm > 0 ? '🌦️' : '☀️');
+          const warnTxt = (w.warnings && w.warnings.length) ? ` · ⚠️ ${esc(w.warnings[0])}` : '';
+          if (hkoBar) hkoBar.innerHTML = `${rainIcon} ${esc(w.district)} ${w.rainfallMm}mm${w.tempC != null ? ` · ${w.tempC}°C` : ''} · <strong>${gmShort}</strong>`;
+          if (hkoSide) hkoSide.innerHTML = `${rainIcon} <strong>${esc(w.source)}</strong>（${esc(w.district)}）<br>雨量 <strong class="tabular">${w.rainfallMm}mm</strong>${w.tempC != null ? ` · ${w.tempC}°C` : ''}${warnTxt}`;
+        } else {
+          if (hkoBar) hkoBar.textContent = `${gmShort} · ${state.meeting.stageLabel || ''}`;
+          if (hkoSide) hkoSide.textContent = `${gmShort} · 等待天文台數據`;
+        }
 
-        renderRadar(analysis);
+        // Sync Radar hot badge count (drops >= 20%)
+        const hotCnt = analysis.topRadar.filter(m => m.horse.dropPct >= 20).length;
+        ['side-radar-badge', 'bottom-radar-badge'].forEach(id => {
+          const b = document.getElementById(id);
+          if (!b) return;
+          b.textContent = String(hotCnt);
+          b.classList.toggle('hidden', hotCnt === 0);
+        });
+
+        const themeTxt = state.theme === 'dark' ? '☀️ 淺色' : '🌙 深色';
+        const tb1 = document.getElementById('theme-btn');
+        if (tb1) tb1.textContent = themeTxt;
+        const tb2 = document.getElementById('theme-btn-tablet');
+        if (tb2) tb2.textContent = themeTxt;
+
         renderTabsState();
         renderRacesTab(analysis);
+        renderRadar(analysis);
         renderBetsTab(analysis);
-        renderWorkflowTab(analysis);
         renderReviewTab(analysis);
+        renderWorkflowTab(analysis);
       }
 
       function renderTabsState() {
-        document.querySelectorAll('#main-tabs .nav-tab').forEach(btn => {
+        const validTabs = ['races', 'radar', 'bets', 'review', 'workflow'];
+        if (!validTabs.includes(state.activeTab)) state.activeTab = 'races';
+        document.querySelectorAll('[data-tab]').forEach(btn => {
           btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
         });
-        ['races', 'bets', 'workflow', 'review'].forEach(t => {
-          document.getElementById(`tab-${t}`).classList.toggle('hidden', state.activeTab !== t);
+        validTabs.forEach(t => {
+          const el = document.getElementById(`tab-${t}`);
+          if (el) el.classList.toggle('hidden', state.activeTab !== t);
         });
       }
 
       function renderRadar(analysis) {
-        const el = document.getElementById('radar-section');
+        const el = document.getElementById('tab-radar');
+        if (!el) return;
         const meta = state.baselineMeta[state.meeting.meetingId];
         const baselineText = meta
           ? `✅ 已鎖定早盤基準（${meta.count} 駒 · ${meta.time}）`
-          : (analysis.topRadar.length > 0 ? '📡 已讀取 JSON 內置 earlyOdds 早盤數據' : '⏳ 尚未鎖定早盤基準（階段一完成後請按上方「📌 鎖定早盤基準」）');
+          : (analysis.topRadar.length > 0 ? '📡 已讀取 JSON 內置 earlyOdds 早盤數據' : '⏳ 尚未鎖定早盤基準');
+
+        // Collect all drifters <= -20% across the meeting
+        const drifters = [];
+        analysis.races.forEach(r => {
+          r.horses.forEach(h => {
+            if (h.dropPct != null && h.dropPct <= -20) {
+              drifters.push({ raceNo: r.raceNo, raceClass: r.classLabel, distance: r.distance, horse: h });
+            }
+          });
+        });
+        drifters.sort((a, b) => a.horse.dropPct - b.horse.dropPct);
 
         let cardsHtml = '';
         if (analysis.topRadar.length === 0) {
           cardsHtml = `
-            <div style="margin-top:10px;padding:12px;border-radius:9px;background:var(--bg-elev);border:1px dashed var(--border-strong);font-size:13px;color:var(--text-muted);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;">
-              <span>目前處於「階段一 · 早盤基準」模式，尚未有隔夜跌幅比對數據。你可以按「📌 鎖定早盤基準」，再匯入臨場 JSON 或切換至階段二示範測試雷達。</span>
-              <button class="btn btn-primary btn-sm" data-action="simulate-stage2">⚡ 模擬階段二 (11:45 臨場落飛)</button>
+            <div style="padding:16px;border-radius:10px;background:var(--bg-elev);border:1px dashed var(--border-strong);font-size:13px;color:var(--text-muted);display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+              <div>
+                <div style="font-weight:700;color:var(--text);margin-bottom:4px;">目前尚未有隔夜賠率跌幅比對數據</div>
+                <div>彩池開盤並完成階段一（20:30 鎖定早盤）後，階段二更新賠率即會自動捕捉全場聰明錢落飛 Top 5。</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-gold btn-sm" data-action="lock-baseline">📌 鎖定目前早盤基準</button>
+                <button class="btn btn-primary btn-sm" data-action="simulate-stage2">⚡ 模擬階段二落飛</button>
+              </div>
             </div>`;
         } else {
           cardsHtml = `<div class="radar-grid">` + analysis.topRadar.map((m, idx) => {
@@ -1686,25 +2146,60 @@
                 <div class="radar-odds">
                   <span class="tabular muted">${m.horse.effectiveEarlyOdds.toFixed(1)} → <strong style="color:var(--text)">${m.horse.winOdds.toFixed(1)}</strong></span>
                   <span>
-                    ${m.isAntiUpsetLeg ? '<span class="badge b-gold">六環彩防爆冷關</span>' : (m.inSixUp ? '<span class="badge b-green">六環彩關卡</span>' : '<span class="badge b-gray">頭段賽事</span>')}
+                    ${m.isAntiUpsetLeg ? '<span class="badge b-gold">六環防冷關</span>' : (m.inSixUp ? '<span class="badge b-green">六環彩關</span>' : '<span class="badge b-gray">頭段賽事</span>')}
                   </span>
                 </div>
               </div>`;
           }).join('') + `</div>`;
         }
 
-        el.innerHTML = `
-          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
-            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <strong style="font-size:14px;">📉 全場落飛雷達（Top 5 聰明錢異動）</strong>
-              <span class="badge b-gray">${esc(baselineText)}</span>
+        const drifterHtml = drifters.length ? `
+          <div class="card" style="margin-top:14px;">
+            <div class="card-header">
+              <div>
+                <h3 class="card-title">🧊 隔夜明顯回飛地雷區（賠率升幅 ≥ +20%）</h3>
+                <div class="dim" style="font-size:12px;">實戰驗證：12/6 沙田隔夜回飛 ≥20% 共 50 匹馬錄得 0 勝（0% 勝率），已自動避開用作六環彩防冷腳</div>
+              </div>
+              <span class="badge b-red">${drifters.length} 匹警示</span>
             </div>
-            <div style="display:flex;align-items:center;gap:8px;">
-              <span class="badge ${analysis.totalLiveDrops > 0 ? 'b-orange' : 'b-gray'}">🔥 臨場落飛開關：${analysis.totalLiveDrops} 匹啟用 (+14分)</span>
-              ${analysis.totalLiveDrops > 0 ? '<button class="btn btn-xs btn-danger-soft" data-action="clear-live">重置臨場開關</button>' : ''}
+            <div class="radar-grid">
+              ${drifters.slice(0, 10).map(d => `
+                <div class="radar-item" data-action="jump-race" data-race="${d.raceNo}">
+                  <div class="radar-top">
+                    <span style="font-weight:700;">R${d.raceNo} ${esc(d.raceClass)} ${d.distance}m</span>
+                    <span class="badge b-red tabular">+${Math.abs(d.horse.dropPct).toFixed(0)}%</span>
+                  </div>
+                  <div class="radar-name">#${d.horse.no} ${esc(d.horse.name)}</div>
+                  <div class="radar-odds">
+                    <span class="tabular muted">${d.horse.effectiveEarlyOdds.toFixed(1)} → <strong style="color:var(--danger)">${d.horse.winOdds.toFixed(1)}</strong></span>
+                    <span class="dim" style="font-size:11px;">AI #${d.horse.aiRank}</span>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>` : '';
+
+        el.innerHTML = `
+          ${buildWeatherAlertBanner(false)}
+          <div class="page-header-row">
+            <div>
+              <h2 class="page-title">📉 聰明錢落飛雷達</h2>
+              <div class="dim" style="font-size:12px;margin-top:2px;">${esc(baselineText)} · 點擊任何卡片可直接跳入該場排位表</div>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <span class="badge ${analysis.totalLiveDrops > 0 ? 'b-orange' : 'b-gray'}">🔥 臨場開關：${analysis.totalLiveDrops} 匹</span>
+              ${analysis.totalLiveDrops > 0 ? '<button class="btn btn-xs btn-danger-soft" data-action="clear-live">重置臨場</button>' : ''}
+              <button class="btn btn-gold btn-sm" data-action="lock-baseline">📌 鎖定早盤基準</button>
             </div>
           </div>
-          ${cardsHtml}
+
+          <div class="card">
+            <div class="card-header">
+              <h3 class="card-title">🔥 隔夜聰明錢落飛 Top 5（≥20% 高亮 · 12/6 實戰獨贏 ROI +158%）</h3>
+            </div>
+            ${cardsHtml}
+          </div>
+          ${drifterHtml}
         `;
       }
 
@@ -1737,7 +2232,11 @@
 
         const maxScore = Math.max(1, ...currentRace.horses.map(h => h.totalScore));
 
-        const rowsHtml = currentRace.horses.map(h => {
+        // Desktop / iPad table rows + Native iPhone horse cards
+        let rowsHtml = '';
+        let mobileCardsHtml = '';
+
+        currentRace.horses.forEach(h => {
           const dropStr = h.dropPct != null
             ? (h.dropPct >= 0
                 ? `<span class="tabular" style="font-size:12px;font-weight:700;color:${h.dropPct >= 20 ? 'var(--danger)' : (h.dropPct >= 12 ? 'var(--warning)' : 'var(--primary)')}">-${h.dropPct.toFixed(1)}%</span>`
@@ -1760,10 +2259,11 @@
               ? `<span class="badge b-blue" title="上仗最後400米連過${h.lastPosGain}匹">🚀 上仗追+${h.lastPosGain}位</span>`
               : '');
           const replayLink = h.lastRaceUrl
-            ? ` · <a href="${esc(h.lastRaceUrl)}" target="_blank" rel="noopener" style="color:var(--info);text-decoration:none;font-weight:600;white-space:nowrap;" title="開啟馬會官方上仗賽果／鳥瞰重溫頁">🎬 上仗重溫</a>`
+            ? ` · <a href="${esc(h.lastRaceUrl)}" target="_blank" rel="noopener" style="color:var(--info);text-decoration:none;font-weight:600;white-space:nowrap;">🎬 重溫</a>`
             : '';
+          const breakdownTxt = `基${h.breakdown.base} + 貼${h.breakdown.tips} + 背${h.breakdown.divergence} + 磅${h.breakdown.wtQual}${h.breakdown.weather ? ` ${h.breakdown.weather > 0 ? '+' : ''}天${h.breakdown.weather}` : ''}${h.breakdown.earlyDrop ? ` + 早${h.breakdown.earlyDrop}` : ''}${h.breakdown.liveDrop ? ` + 臨${h.breakdown.liveDrop}` : ''}`;
 
-          return `
+          rowsHtml += `
             <tr class="${rowCls}">
               <td>
                 <span class="rank-circle ${h.aiRank === 1 ? 'r1' : (h.aiRank === 2 ? 'r2' : (h.aiRank === 3 ? 'r3' : ''))} tabular">${h.aiRank}</span>
@@ -1782,7 +2282,7 @@
               </td>
               <td style="white-space:nowrap;">
                 <div class="tabular" style="font-weight:700;">${h.draw} 檔</div>
-                <div class="muted" style="font-size:12px;">${esc(h.runStyle || '居中')}${h.styleSource === 'official' ? ' <span style="color:var(--primary);font-size:10px;" title="來自今季馬會官方沿途走位紀錄">✓實</span>' : ''}</div>
+                <div class="muted" style="font-size:12px;">${esc(h.runStyle || '居中')}${h.styleSource === 'official' ? ' <span style="color:var(--primary);font-size:10px;">✓實</span>' : ''}</div>
               </td>
               <td style="white-space:nowrap;">
                 <div class="tabular" style="font-weight:700;color:${h.weight <= 120 ? 'var(--gold)' : 'var(--text)'}">${h.weight} 磅</div>
@@ -1805,9 +2305,7 @@
               <td>
                 <div class="score-val tabular" style="color:${h.aiRank === 1 ? 'var(--primary)' : 'var(--text)'}">${h.totalScore.toFixed(1)}</div>
                 <div class="mini-bar"><div class="mini-bar-fill" style="width:${pctBar}%;background:${h.isLiveDrop ? 'var(--warning)' : (h.aiRank === 1 ? 'var(--primary)' : 'var(--info)')}"></div></div>
-                <div class="score-breakdown tabular">
-                  基${h.breakdown.base} + 貼${h.breakdown.tips} + 背${h.breakdown.divergence} + 磅${h.breakdown.wtQual}${h.breakdown.weather ? ` ${h.breakdown.weather > 0 ? '+' : ''}天${h.breakdown.weather}` : ''}${h.breakdown.earlyDrop ? ` + 早${h.breakdown.earlyDrop}` : ''}${h.breakdown.liveDrop ? ` + 臨${h.breakdown.liveDrop}` : ''}
-                </div>
+                <div class="score-breakdown tabular">${breakdownTxt}</div>
               </td>
               <td>
                 <button class="live-btn ${h.isLiveDrop ? 'on' : ''}" data-action="toggle-live" data-race="${currentRace.raceNo}" data-horse="${h.no}">
@@ -1815,7 +2313,52 @@
                 </button>
               </td>
             </tr>`;
-        }).join('');
+
+          // Native iPhone zero-scroll horse card
+          mobileCardsHtml += `
+            <div class="m-horse-card ${rowCls}">
+              <div class="m-horse-top">
+                <div class="m-horse-id">
+                  <span class="rank-circle ${h.aiRank === 1 ? 'r1' : (h.aiRank === 2 ? 'r2' : (h.aiRank === 3 ? 'r3' : ''))} tabular" style="margin-top:1px;">${h.aiRank}</span>
+                  <div style="min-width:0;">
+                    <div class="horse-title">
+                      <span class="horse-no tabular">${h.no}</span>
+                      <span>${esc(h.name)}</span>
+                      ${finishBadge}
+                    </div>
+                    <div class="horse-sub">${esc(h.jockey)} / ${esc(h.trainer)} · 近績 <span class="tabular">${esc(h.form || '-')}</span>${replayLink}</div>
+                  </div>
+                </div>
+                <div class="m-horse-scorebox">
+                  <div class="score-val tabular" style="font-size:18px;line-height:1.1;color:${h.aiRank === 1 ? 'var(--primary)' : 'var(--text)'}">${h.totalScore.toFixed(1)}</div>
+                  <div class="dim" style="font-size:10.5px;">AI 總分</div>
+                </div>
+              </div>
+
+              <div class="m-horse-stats">
+                <span class="m-stat-chip tabular">${h.draw}檔 · ${esc(h.runStyle || '居中')}${h.styleSource === 'official' ? ' <span style="color:var(--primary);">✓實</span>' : ''}</span>
+                <span class="m-stat-chip tabular" style="color:${h.weight <= 120 ? 'var(--gold)' : 'inherit'}">${h.weight}磅</span>
+                <span class="m-stat-chip tabular">貼士#${h.tipsRank} · 勝率${(h.impliedProb * 100).toFixed(0)}%</span>
+                <span class="m-stat-chip tabular">位 ${estPlaceOdds(h).toFixed(2)}</span>
+              </div>
+
+              ${(secBadge || h.tags.length) ? `<div class="tag-row" style="margin-top:0;">${secBadge}${h.tags.map(t => `<span class="badge ${t.cls}">${esc(t.text)}</span>`).join('')}</div>` : ''}
+
+              <div class="score-breakdown tabular" style="margin-top:0;">${breakdownTxt}</div>
+
+              <div class="m-horse-foot">
+                <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+                  <span class="dim" style="font-size:11.5px;">獨贏</span>
+                  ${h.effectiveEarlyOdds ? `<span class="tabular dim" style="font-size:11.5px;">${h.effectiveEarlyOdds.toFixed(1)}→</span>` : ''}
+                  <input type="number" step="0.1" min="1.1" class="odds-edit tabular" style="border-color:var(--border);background:var(--card);width:58px;" value="${h.winOdds}" data-action="edit-odds" data-race="${currentRace.raceNo}" data-horse="${h.no}" />
+                  ${dropStr}
+                </div>
+                <button class="live-btn ${h.isLiveDrop ? 'on' : ''}" data-action="toggle-live" data-race="${currentRace.raceNo}" data-horse="${h.no}">
+                  ${h.isLiveDrop ? '🔥 已落飛 +14' : '🔥 臨場落飛'}
+                </button>
+              </div>
+            </div>`;
+        });
 
         const paceBadge = currentRace.paceSummary
           ? `<span class="badge ${currentRace.paceSummary.code === 'slow' ? 'b-gold' : (currentRace.paceSummary.code === 'fast' ? 'b-purple' : 'b-gray')}" title="前領${currentRace.paceSummary.leaders}匹 / 前置${currentRace.paceSummary.onPace}匹 / 後上${currentRace.paceSummary.closers}匹（官方真實跑法覆蓋 ${currentRace.paceSummary.officialCount} 駒）">${currentRace.paceSummary.code === 'slow' ? '🐢' : (currentRace.paceSummary.code === 'fast' ? '⚡' : '⏱️')} ${esc(currentRace.paceSummary.label)}</span>`
@@ -1829,7 +2372,7 @@
           const hitCnt = [...ai3Nos].filter(n => offNos.has(n)).length;
           const medal = (p) => p === 1 ? '🥇' : (p === 2 ? '🥈' : (p === 3 ? '🥉' : `第${p}`));
           return `
-            <div style="margin-bottom:12px;padding:10px 14px;border-radius:10px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.06);display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px;">
+            <div style="margin-bottom:12px;padding:10px 14px;border-radius:10px;border:1px solid rgba(16,185,129,0.35);background:rgba(16,185,129,0.06);display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
               <div>
                 <div style="font-size:11px;font-weight:700;color:var(--primary);margin-bottom:4px;">⚔️ 賽前 AI Top 3 預測（三甲命中 ${hitCnt}/3）</div>
                 <div style="font-size:12px;display:flex;flex-direction:column;gap:3px;">
@@ -1845,58 +2388,105 @@
             </div>`;
         })() : '';
 
+        // iPad Landscape / Desktop Sticky Right Context Rail
+        const top3 = currentRace.horses.slice(0, 3);
+        const asideHtml = `
+          <aside class="race-aside">
+            <div class="card" style="padding:14px;">
+              <div style="font-weight:800;font-size:13.5px;margin-bottom:8px;">🏆 R${currentRace.raceNo} AI 精選速覽</div>
+              <div style="display:flex;flex-direction:column;gap:7px;">
+                ${top3.map((h, i) => `
+                  <div class="pick-box">
+                    <div style="min-width:0;">
+                      <div style="font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">#${h.no} ${esc(h.name)}</div>
+                      <div class="dim tabular" style="font-size:11px;">${h.draw}檔 · ${esc(h.runStyle)} · ${h.weight}磅 · ${h.winOdds}倍</div>
+                    </div>
+                    <span class="badge ${i === 0 ? 'b-green' : (i === 1 ? 'b-gold' : 'b-blue')} tabular">${h.totalScore.toFixed(1)}</span>
+                  </div>
+                `).join('')}
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--text-muted);margin-top:10px;padding-top:8px;border-top:1px solid var(--border);">
+                <span>首二分差 <strong class="tabular" style="color:var(--primary);">+${currentRace.scoreGap.toFixed(1)}</strong></span>
+                <span>過關信心 <strong class="tabular">${currentRace.parlayEligible ? currentRace.conviction.toFixed(1) : '避戰'}</strong></span>
+              </div>
+              <button class="btn btn-sm" style="width:100%;margin-top:10px;" data-tab="bets">🎯 前往過關與 $40 六環彩</button>
+            </div>
+
+            <div class="card" style="padding:14px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span style="font-weight:800;font-size:13.5px;">📉 全日落飛 Top 3</span>
+                <button class="btn btn-xs" data-tab="radar">全部 →</button>
+              </div>
+              ${analysis.topRadar.length ? `
+                <div style="display:flex;flex-direction:column;gap:7px;">
+                  ${analysis.topRadar.slice(0, 3).map(m => `
+                    <div class="radar-item ${m.horse.dropPct >= 20 ? 'hot' : ''}" style="padding:8px 10px;" data-action="jump-race" data-race="${m.raceNo}">
+                      <div class="radar-top">
+                        <span style="font-weight:700;">R${m.raceNo} #${m.horse.no} ${esc(m.horse.name)}</span>
+                        <span class="drop-pill ${m.horse.dropPct >= 20 ? 'hot' : ''} tabular">-${m.horse.dropPct.toFixed(0)}%</span>
+                      </div>
+                      <div class="dim tabular" style="font-size:11px;">${m.horse.effectiveEarlyOdds.toFixed(1)} → ${m.horse.winOdds.toFixed(1)}</div>
+                    </div>
+                  `).join('')}
+                </div>` : '<div class="dim" style="font-size:12px;">階段二更新賠率後將自動顯示隔夜落飛異動。</div>'}
+            </div>
+          </aside>`;
+
         container.innerHTML = `
           ${buildWeatherAlertBanner(false)}
           ${stripHtml}
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">
-                  <span class="race-title-text">R${currentRace.raceNo} · ${esc(currentRace.name)}</span>
-                  <span class="badge b-blue">${esc(currentRace.classLabel)} · ${currentRace.distance}m</span>
-                  <span class="badge b-gray">${esc(currentRace.surface)} (${esc(currentRace.course || '-')})</span>
-                  ${paceBadge}
-                  ${currentRace.excludedReasons.map(r => `<span class="badge b-red">🚫 ${esc(r)}</span>`).join('')}
-                  ${currentRace.isOpenChaosRace ? '<span class="badge b-orange">⚠️ 混戰大熱偏冷·宜防爆冷</span>' : ''}
-                  ${sixLeg ? `<span class="badge ${sixLeg.isDouble ? 'b-gold' : 'b-green'}">${sixLeg.isDouble ? '六環彩：防爆冷雙膽關' : '六環彩：優勢單膽關'}</span>` : ''}
-                  ${(currentRace.scratchedHorses && currentRace.scratchedHorses.length) ? `<span class="badge b-gray">已剔除退出馬：${currentRace.scratchedHorses.map(s => `#${s.no}${esc(s.name)}`).join('、')}</span>` : ''}
-                </h2>
-                <div class="muted" style="font-size:12px;margin-top:4px;word-break:break-word;">
-                  ST 統一強化版算式：貼士 #1 保留 × 賠率背馳暗飛 × 輕磅質新加權 × <strong>零外檔懲罰</strong>｜點擊獨贏賠率可即場微調，按「🔥 臨場落飛」即時 +14 分並同步重算過關與六環彩。
+          <div class="race-split">
+            <div class="card">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">
+                    <span class="race-title-text">R${currentRace.raceNo} · ${esc(currentRace.name)}</span>
+                    <span class="badge b-blue">${esc(currentRace.classLabel)} · ${currentRace.distance}m</span>
+                    <span class="badge b-gray">${esc(currentRace.surface)} (${esc(currentRace.course || '-')})</span>
+                    ${paceBadge}
+                    ${currentRace.excludedReasons.map(r => `<span class="badge b-red">🚫 ${esc(r)}</span>`).join('')}
+                    ${currentRace.isOpenChaosRace ? '<span class="badge b-orange">⚠️ 混戰防冷</span>' : ''}
+                    ${sixLeg ? `<span class="badge ${sixLeg.isDouble ? 'b-gold' : 'b-green'}">${sixLeg.isDouble ? '六環：防爆冷雙膽' : '六環：優勢單膽'}</span>` : ''}
+                    ${(currentRace.scratchedHorses && currentRace.scratchedHorses.length) ? `<span class="badge b-gray">已剔退出：${currentRace.scratchedHorses.map(s => `#${s.no}${esc(s.name)}`).join('、')}</span>` : ''}
+                  </h2>
+                </div>
+                <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                  <div class="kpi-box" style="padding:5px 10px;">
+                    <div class="kpi-label" style="font-size:11px;">首二分差</div>
+                    <div class="kpi-value tabular" style="font-size:14px;color:${currentRace.scoreGap >= 8 ? 'var(--primary)' : 'var(--gold)'}">+${currentRace.scoreGap.toFixed(1)}</div>
+                  </div>
+                  <div class="kpi-box" style="padding:5px 10px;">
+                    <div class="kpi-label" style="font-size:11px;">過關信心</div>
+                    <div class="kpi-value tabular" style="font-size:14px;">${currentRace.parlayEligible ? currentRace.conviction.toFixed(1) : '避戰'}</div>
+                  </div>
                 </div>
               </div>
-              <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
-                <div class="kpi-box" style="padding:6px 12px;">
-                  <div class="kpi-label">首二名分差</div>
-                  <div class="kpi-value tabular" style="font-size:15px;color:${currentRace.scoreGap >= 8 ? 'var(--primary)' : 'var(--gold)'}">+${currentRace.scoreGap.toFixed(1)} 分</div>
-                </div>
-                <div class="kpi-box" style="padding:6px 12px;">
-                  <div class="kpi-label">過關信心值</div>
-                  <div class="kpi-value tabular" style="font-size:15px;">${currentRace.parlayEligible ? currentRace.conviction.toFixed(1) : '已過濾'}</div>
-                </div>
+
+              ${raceCompareBanner}
+
+              <!-- Native iPhone Card List (<= 767px) -->
+              <div class="mobile-horse-list">${mobileCardsHtml}</div>
+
+              <!-- iPad & Desktop Full Table (>= 768px) -->
+              <div class="table-wrap desktop-race-table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th style="width:46px;">名次</th>
+                      <th>馬號 / 馬名 / 騎練 / AI 訊號</th>
+                      <th style="width:74px;">檔位/跑法</th>
+                      <th style="width:74px;">負磅</th>
+                      <th style="width:92px;">貼士指數</th>
+                      <th style="width:128px;">早盤 → 獨贏</th>
+                      <th style="width:162px;">ST 統一總分</th>
+                      <th style="width:108px;">閘前 5 分鐘</th>
+                    </tr>
+                  </thead>
+                  <tbody>${rowsHtml}</tbody>
+                </table>
               </div>
             </div>
-
-            ${raceCompareBanner}
-            <div class="mobile-scroll-hint">↔️ 左右滑動表格查看賠率、總分細項及「🔥 臨場落飛」開關</div>
-
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th style="width:48px;">名次</th>
-                    <th>馬號 / 馬名 / 騎練 / AI 訊號</th>
-                    <th style="width:76px;">檔位/跑法</th>
-                    <th style="width:78px;">負磅</th>
-                    <th style="width:94px;">貼士指數</th>
-                    <th style="width:132px;">早盤 → 獨贏 (可改)</th>
-                    <th style="width:168px;">ST 統一總分 & 細項</th>
-                    <th style="width:112px;">閘前 5 分鐘</th>
-                  </tr>
-                </thead>
-                <tbody>${rowsHtml}</tbody>
-              </table>
-            </div>
+            ${asideHtml}
           </div>
         `;
       }
@@ -2095,12 +2685,59 @@
           ]
         }, null, 2);
 
+        const wInfo = getActiveWeatherInfo();
+        const presetOptionsHtml = [
+          ...(PRESETS.cloud_latest ? [{ val: 'cloud_latest', label: `☁️ 最新自動抓取：${PRESETS.cloud_latest.date} ${PRESETS.cloud_latest.venue}` }] : []),
+          { val: 'st_20261206_stage2', label: '📅 2026-12-06 沙田日賽（階段二 · 臨場落飛示範）' },
+          { val: 'st_20261206_stage1', label: '🌙 2026-12-06 沙田日賽（階段一 · 20:30 早盤示範）' },
+          { val: 'hv_20261202_review', label: '🏁 2026-12-02 跑馬地夜賽（實戰覆盤數據）' }
+        ].map(o => `<option value="${o.val}" ${state.presetKey === o.val ? 'selected' : ''}>${esc(o.label)}</option>`).join('');
+
         container.innerHTML = `
+          <div class="page-header-row">
+            <div>
+              <h2 class="page-title">⚙️ 天氣掛牌、賽日切換與數據流程</h2>
+              <div class="dim" style="font-size:12px;margin-top:2px;">所有全局設定集中於此頁，保持主畫面簡潔清晰</div>
+            </div>
+            <button class="btn btn-sm" data-action="toggle-theme">${state.theme === 'dark' ? '☀️ 切換淺色主題' : '🌙 切換深色主題'}</button>
+          </div>
+
           <div class="grid-2" style="margin-bottom:14px;">
             <div class="card">
               <div class="card-header">
-                <h2 class="card-title">🗓️ 兩階段標準作戰流程（自動抓取版）</h2>
-                <span class="badge ${serverOnline ? 'b-green' : (staticCloudMode ? 'b-blue' : 'b-gray')}">${serverOnline ? '🟢 本機 hkjc_server.py' : (staticCloudMode ? '☁️ GitHub Pages 雲端排程' : '⚪ 離線模式')} · ${SafeStorage.mode}</span>
+                <h3 class="card-title">🌦️ 當日天氣與馬會場地掛牌</h3>
+                <span class="badge ${state.goingMode === 'wet' ? 'b-blue' : (state.goingMode === 'yielding' ? 'b-gold' : 'b-green')}">${state.goingMode === 'wet' ? '變化地警戒' : (state.goingMode === 'yielding' ? '微雨微調' : '好地 0 調')}</span>
+              </div>
+              <div style="font-size:12.5px;color:var(--text-muted);margin-bottom:10px;">
+                ${wInfo ? `📡 ${esc(wInfo.source)}（${esc(wInfo.district)}）：雨量 <strong class="tabular">${wInfo.rainfallMm}mm</strong>${wInfo.tempC != null ? ` · ${wInfo.tempC}°C` : ''}` : '📡 連線香港天文台實時雨量中...'}
+              </div>
+              <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;">
+                <button class="btn btn-sm ${state.goingMode === 'good' ? 'btn-primary' : ''}" data-action="set-going-mode" data-mode="good">☀️ 好地</button>
+                <button class="btn btn-sm ${state.goingMode === 'yielding' ? 'btn-gold' : ''}" data-action="set-going-mode" data-mode="yielding">🌦️ 好至黏</button>
+                <button class="btn btn-sm ${state.goingMode === 'wet' ? 'btn-primary' : ''}" data-action="set-going-mode" data-mode="wet">🌧️ 大雨濕地</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">📅 切換賽日數據集</h3>
+                <button class="btn btn-primary btn-sm" data-action="live-fetch">☁️ 更新最新賽日</button>
+              </div>
+              <select id="preset-select-settings" class="select" style="width:100%;margin-bottom:8px;" aria-label="切換賽事數據集">
+                ${presetOptionsHtml}
+              </select>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-gold btn-sm" data-action="lock-baseline">📌 鎖定早盤基準</button>
+                <button class="btn btn-sm" data-action="export-json">💾 匯出狀態 JSON</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-2" style="margin-bottom:14px;">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">🗓️ 兩階段標準作戰流程</h2>
+                <span class="badge ${serverOnline ? 'b-green' : (staticCloudMode ? 'b-blue' : 'b-gray')}">${serverOnline ? '🟢 本機伺服器' : (staticCloudMode ? '☁️ 雲端排程' : '⚪ 離線')}</span>
               </div>
               <div style="display:flex;flex-direction:column;gap:10px;font-size:13px;">
                 <div style="padding:10px 12px;border-radius:9px;background:var(--bg-elev);border:1px solid var(--border);">
@@ -2162,6 +2799,7 @@
       let cloudBacktest = null;
       let cloudTrackBias = null;
       let reviewDayTab = 'st1206';
+      let reviewSubTab = 'compare';
 
       async function fetchBacktestSummary() {
         if (window.location.protocol === 'file:') return;
@@ -2362,14 +3000,15 @@
           </div>` : '';
 
         const activeRows = reviewDayTab === 'st1206' ? st1206Results : hvResults;
+        if (!['compare', 'discipline', 'season'].includes(reviewSubTab)) reviewSubTab = 'compare';
 
-        container.innerHTML = `
+        const disciplineHtml = `
           <!-- 3-Day Discipline Tracker -->
           <div class="card" style="margin-bottom:14px;">
             <div class="card-header">
               <div>
                 <h2 class="card-title">🧭 3 個賽日樣本微調紀律追蹤</h2>
-                <div class="muted" style="font-size:12px;margin-top:2px;">嚴格以現行 ST 統一強化版執行評分，不作臨場隨意改公式；待累積滿連續 3 個賽日（約 30 場）再正式微調泥地前領／回飛扣分權重。</div>
+                <div class="muted" style="font-size:12px;margin-top:2px;">嚴格以現行 ST 統一強化版執行評分，待累積滿連續 3 個賽日（約 30 場）再正式微調權重。</div>
               </div>
               <span class="badge ${readyForV43 ? 'b-green' : 'b-gold'} tabular">進度：${doneDays} / 3 賽日（${doneRaces} / 30 場）${readyForV43 ? ' ✅ 已達標' : ''}</span>
             </div>
@@ -2396,45 +3035,43 @@
           </div>
 
           ${liveBacktestHtml}
-          ${seasonTrackBiasHtml}
 
           <!-- Dec 6 Key Findings vs Dec 2 A/B Summary -->
           <div class="grid-2" style="margin-bottom:14px;">
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">🔥 12/6 沙田實戰 4 大核心發現（v4.2.2 升級依據）</h3>
+                <h3 class="card-title">🔥 12/6 沙田實戰核心發現</h3>
               </div>
               <div class="kpi-strip" style="grid-template-columns:repeat(2,1fr);margin-bottom:10px;">
                 <div class="kpi-box">
                   <div class="kpi-label">非五班正選位置率 / ROI</div>
-                  <div class="kpi-value tabular" style="color:var(--primary);">77.8% <span class="dim" style="font-size:12px;font-weight:600;">+25.6% ROI</span></div>
+                  <div class="kpi-value tabular" style="color:var(--primary);">77.8% <span class="dim" style="font-size:12px;font-weight:600;">+25.6%</span></div>
                   <div class="dim" style="font-size:11px;">總分 ≥72 分之 7 場 100% 全入前3</div>
                 </div>
                 <div class="kpi-box">
                   <div class="kpi-label">隔夜落飛 ≥20% 獨贏 ROI</div>
-                  <div class="kpi-value tabular" style="color:var(--gold);">+158.0% <span class="dim" style="font-size:12px;font-weight:600;">5勝/15匹</span></div>
+                  <div class="kpi-value tabular" style="color:var(--gold);">+158.0% <span class="dim" style="font-size:12px;font-weight:600;">5勝/15</span></div>
                   <div class="dim" style="font-size:11px;">反觀回飛 ≤-20% 50 匹 0 勝 (0%)</div>
                 </div>
               </div>
               <div style="font-size:13px;display:flex;flex-direction:column;gap:7px;">
-                <div>• <strong>穩陣 2 串 1 位置全中</strong>：R4 #4 飛來閃耀 (第3·$22.5) × R3 #1 八玲瓏 (第2·$12.5) = <strong>2.81 倍 (+181%)</strong>，v4.2.2 起預設為位置 P×P。</div>
-                <div>• <strong>六環彩 4 單膽全中</strong>：修復混戰度飽和 Bug 後，R6–R9 單膽 4/4 全入 Q，並精準鎖定 R10 (5.6倍) 與 R11 (6.6倍) 作防爆冷雙膽。</div>
-                <div>• <strong>泥地前領偏向</strong>：6 場泥地頭馬中有 4 場為前領／前置（如 R9 #5 致力之城 1-1-1），已建馬匹真實跑法記憶庫並留待 12/9 滿 3 賽日評估加權。</div>
+                <div>• <strong>穩陣 2 串 1 位置全中</strong>：R4 #4 (第3·$22.5) × R3 #1 (第2·$12.5) = <strong>2.81 倍 (+181%)</strong>，預設為位置 P×P。</div>
+                <div>• <strong>六環彩 4 單膽全中</strong>：R6–R9 單膽 4/4 全入 Q，並精準鎖定 R10 與 R11 作防爆冷雙膽。</div>
               </div>
             </div>
 
             <div class="card">
               <div class="card-header">
-                <h3 class="card-title">🏆 12/2 跑馬地 A/B 實戰對決：ST 完勝淘汰 HV 舊模型</h3>
-                <button class="btn btn-sm" data-action="load-hv-review">🔍 載入 12/2 驗證</button>
+                <h3 class="card-title">🏆 12/2 跑馬地 A/B 對決：ST 完勝</h3>
+                <button class="btn btn-sm" data-action="load-hv-review">🔍 載入 12/2</button>
               </div>
               ${[
                 { label: '單場正選獨贏命中率', st: 33.3, hv: 28.6, stTxt: '33.3% (2/6)', hvTxt: '28.6% (2/7)' },
                 { label: '單場入 Q / 位置率', st: 50.0, hv: 42.9, stTxt: '50.0% (3/6)', hvTxt: '42.9% (3/7)' },
-                { label: '3 串 1 過關單關命中', st: 66.7, hv: 0, stTxt: '66.7% (2/3 皆勝出)', hvTxt: '0.0% (0/3 全炒)' },
-                { label: '$40 六環彩過關數', st: 66.7, hv: 50.0, stTxt: '4 / 6 關 (冷腳中 1/2)', hvTxt: '3 / 6 關 (冷腳 0/2)' }
+                { label: '3 串 1 過關單關命中', st: 66.7, hv: 0, stTxt: '66.7% (2/3)', hvTxt: '0.0% (0/3)' },
+                { label: '$40 六環彩過關數', st: 66.7, hv: 50.0, stTxt: '4 / 6 關', hvTxt: '3 / 6 關' }
               ].map(m => `
-                <div style="margin-bottom:11px;">
+                <div style="margin-bottom:10px;">
                   <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;">
                     <span style="font-weight:600;">${m.label}</span>
                     <span class="tabular" style="color:var(--primary);font-weight:700;">ST ${m.stTxt}</span>
@@ -2446,175 +3083,232 @@
                     <div class="prog-track" style="height:6px;flex:1;">
                       <div style="height:100%;width:${m.hv}%;background:var(--text-dim);border-radius:99px;"></div>
                     </div>
-                    <span class="dim tabular" style="font-size:11px;min-width:112px;text-align:right;">HV ${m.hvTxt}</span>
+                    <span class="dim tabular" style="font-size:11px;min-width:96px;text-align:right;">HV ${m.hvTxt}</span>
                   </div>
                 </div>
               `).join('')}
             </div>
-          </div>
+          </div>`;
 
-          <!-- Automatic Pre-Race AI Analysis vs Official Results Race-by-Race Comparison -->
-          ${(() => {
-            const cbMeetings = (cloudBacktest && Array.isArray(cloudBacktest.meetings))
-              ? [...cloudBacktest.meetings].filter(m => Array.isArray(m.raceComparisons) && m.raceComparisons.length).sort((a, b) => String(b.date).localeCompare(String(a.date)))
-              : [];
+        const compareHtml = (() => {
+          const cbMeetings = (cloudBacktest && Array.isArray(cloudBacktest.meetings))
+            ? [...cloudBacktest.meetings].filter(m => Array.isArray(m.raceComparisons) && m.raceComparisons.length).sort((a, b) => String(b.date).localeCompare(String(a.date)))
+            : [];
 
-            if (cbMeetings.length) {
-              const selectedMeeting = cbMeetings.find(m => m.meetingId === reviewDayTab) || cbMeetings[0];
-              const medal = (p) => p === 1 ? '🥇' : (p === 2 ? '🥈' : (p === 3 ? '🥉' : (p != null ? `第${p}` : '-')));
-              const fmtDrop = (d) => (d != null && d >= 15) ? ` <span class="badge b-orange" style="padding:1px 5px;font-size:10px;">🔥-${d}%</span>` : ((d != null && d <= -20) ? ` <span class="badge b-red" style="padding:1px 5px;font-size:10px;">🧊+${Math.abs(d)}%</span>` : '');
+          if (cbMeetings.length) {
+            const selectedMeeting = cbMeetings.find(m => m.meetingId === reviewDayTab) || cbMeetings[0];
+            const medal = (p) => p === 1 ? '🥇' : (p === 2 ? '🥈' : (p === 3 ? '🥉' : (p != null ? `第${p}` : '-')));
+            const fmtDrop = (d) => (d != null && d >= 15) ? ` <span class="badge b-orange" style="padding:1px 5px;font-size:10px;">🔥-${d}%</span>` : ((d != null && d <= -20) ? ` <span class="badge b-red" style="padding:1px 5px;font-size:10px;">🧊+${Math.abs(d)}%</span>` : '');
 
+            const mobileCompCards = selectedMeeting.raceComparisons.map(rc => {
+              const t1 = rc.aiTop3[0];
+              const roleBadge = rc.parlayRole === '穩陣2串1膽'
+                ? '<span class="badge b-green">🛡️ 穩陣2串1</span>'
+                : (rc.parlayRole === '進取3串1膽'
+                  ? '<span class="badge b-blue">🔥 3串1膽</span>'
+                  : (rc.parlayRole ? `<span class="badge b-gray">🚫 ${esc(rc.parlayRole)}</span>` : ''));
+              const sixBadge = rc.sixUp
+                ? `<span class="badge ${rc.sixUp.hit ? 'b-gold' : 'b-red'}">${rc.sixUp.isDouble ? '六環雙' : '六環單'} ${rc.sixUp.hit ? '✅' : '❌'}</span>`
+                : '';
+              const verdictTxt = rc.isClass5
+                ? `<span class="muted">五班避戰</span>`
+                : (rc.top1Win
+                  ? `<span style="color:var(--gold);font-weight:700;">✅ 正選勝出${t1?.winDiv ? ' $' + t1.winDiv : ''}</span>`
+                  : (rc.top1Place
+                    ? `<span style="color:var(--primary);font-weight:700;">✅ 正選入位${t1?.placeDiv ? ' $' + t1.placeDiv : ''}</span>`
+                    : `<span style="color:var(--danger);font-weight:600;">❌ 正選第${t1?.finishPos ?? '-'}</span>`));
               return `
-                <div class="card">
-                  <div class="card-header">
+                <div class="m-horse-card">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
                     <div>
-                      <h3 class="card-title">⚔️ 賽前 AI 分析 vs 官方賽果 · 逐場對比（${esc(selectedMeeting.date)} ${esc(selectedMeeting.venue)}）</h3>
-                      <div class="dim" style="font-size:12px;">每次完場自動由 data/backtest_summary.json 更新 · 直接對照賽前 AI Top 3、過關/六環彩角色與官方三甲派彩</div>
+                      <div style="font-weight:800;font-size:14px;">R${rc.raceNo} · ${esc(rc.classLabel)} ${rc.distance}m ${esc(rc.surface)}</div>
+                      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">${roleBadge}${sixBadge}</div>
                     </div>
-                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                      ${cbMeetings.map(m => `
-                        <button class="btn btn-sm ${m.meetingId === selectedMeeting.meetingId ? 'btn-primary' : ''}" data-action="switch-review-day" data-day="${esc(m.meetingId)}">
-                          📅 ${esc(m.date.slice(5))} ${m.venueCode === 'HV' ? '跑馬地' : '沙田'} (${m.totalRaces}場)
-                        </button>
-                      `).join('')}
+                    <div style="text-align:right;font-size:12px;">
+                      <div>${verdictTxt}</div>
+                      <div class="dim" style="font-size:11px;">前三中 ${rc.top3HitCount}/3${rc.top3HitWinner ? ' 🎯' : ''}</div>
                     </div>
                   </div>
-                  <div class="kpi-strip" style="margin-bottom:12px;">
-                    <div class="kpi-box">
-                      <div class="kpi-label">非五班正選獨贏 / 位置</div>
-                      <div class="kpi-value tabular" style="color:var(--primary);">${selectedMeeting.top1Wins} 勝 / ${selectedMeeting.top1Places} 位</div>
-                      <div class="dim" style="font-size:11px;">共 ${selectedMeeting.nonClass5Races} 場 · 位置 ROI ${selectedMeeting.placeROI >= 0 ? '+' : ''}${selectedMeeting.placeROI}%</div>
+                  <div style="display:grid;grid-template-columns:1fr;gap:6px;padding-top:6px;border-top:1px solid var(--border);font-size:12px;">
+                    <div>
+                      <div class="dim" style="font-size:11px;font-weight:700;margin-bottom:3px;">🤖 賽前 AI Top 3</div>
+                      ${rc.aiTop3.map(h => `<div><span class="badge ${h.rank === 1 ? 'b-green' : 'b-gray'}" style="padding:0 5px;font-size:10px;">#${h.rank}</span> <strong>#${h.no} ${esc(h.name)}</strong> <span class="dim tabular">(${h.odds}倍)</span>${fmtDrop(h.dropPct)} → <strong>${medal(h.finishPos)}</strong></div>`).join('')}
                     </div>
-                    <div class="kpi-box">
-                      <div class="kpi-label">AI Top 3 捉中頭馬</div>
-                      <div class="kpi-value tabular" style="color:var(--gold);">${selectedMeeting.top3WinnerHits ?? '-'} / ${selectedMeeting.totalRaces} 場</div>
-                      <div class="dim" style="font-size:11px;">頭馬落入賽前 AI 前三名之場數</div>
-                    </div>
-                    <div class="kpi-box">
-                      <div class="kpi-label">穩陣 2 串 1 過關</div>
-                      <div class="kpi-value tabular" style="font-size:15px;">${esc(selectedMeeting.parlay2Summary)}</div>
-                      <div class="dim" style="font-size:11px;">自動過濾五班及 2000m+</div>
-                    </div>
-                    <div class="kpi-box">
-                      <div class="kpi-label">$40 六環彩 (4單+2雙)</div>
-                      <div class="kpi-value tabular" style="color:var(--gold);">${esc(selectedMeeting.sixUpHits)} 關</div>
-                      <div class="dim" style="font-size:11px;">最後 6 場正膽／防爆冷雙膽</div>
+                    <div>
+                      <div class="dim" style="font-size:11px;font-weight:700;margin-bottom:3px;">🏁 官方三甲賽果</div>
+                      ${rc.officialTop3.map(h => `<div><strong>${medal(h.pos)} #${h.no} ${esc(h.name)}</strong> <span class="dim tabular">(${h.draw}檔/${h.odds}倍)</span> <span class="badge ${h.aiRank <= 3 ? 'b-green' : 'b-gray'}" style="padding:0 5px;font-size:10px;">賽前AI #${h.aiRank ?? '-'}</span></div>`).join('')}
                     </div>
                   </div>
-                  <div class="table-wrap">
-                    <table>
-                      <thead>
-                        <tr>
-                          <th style="width:128px;">場次 / 賽前角色</th>
-                          <th>🤖 賽前 AI Top 3 預測（分數 / 賠率 → 結果）</th>
-                          <th>🏁 官方三甲賽果（標註賽前 AI 排名）</th>
-                          <th style="width:170px;">對比結算 & 重溫</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        ${selectedMeeting.raceComparisons.map(rc => {
-                          const roleBadge = rc.parlayRole === '穩陣2串1膽'
-                            ? '<span class="badge b-green">🛡️ 穩陣2串1膽</span>'
-                            : (rc.parlayRole === '進取3串1膽'
-                              ? '<span class="badge b-blue">🔥 進取3串1膽</span>'
-                              : (rc.parlayRole ? `<span class="badge b-gray">🚫 ${esc(rc.parlayRole)}</span>` : ''));
-                          const sixBadge = rc.sixUp
-                            ? `<span class="badge ${rc.sixUp.hit ? 'b-gold' : 'b-red'}">${rc.sixUp.isDouble ? '六環雙膽' : '六環單膽'} ${rc.sixUp.hit ? '✅' : '❌'}</span>`
-                            : '';
-                          const t1 = rc.aiTop3[0];
-                          const verdictTxt = rc.isClass5
-                            ? `<span class="muted">五班避戰</span>`
-                            : (rc.top1Win
-                              ? `<span style="color:var(--gold);font-weight:700;">✅ 正選勝出${t1?.winDiv ? ' ($' + t1.winDiv + ')' : ''}</span>`
-                              : (rc.top1Place
-                                ? `<span style="color:var(--primary);font-weight:700;">✅ 正選入位${t1?.placeDiv ? ' ($' + t1.placeDiv + ')' : ''}</span>`
-                                : `<span style="color:var(--danger);font-weight:600;">❌ 正選未入三甲 (第${t1?.finishPos ?? '-'})</span>`));
-                          return `
-                            <tr>
-                              <td>
-                                <div class="tabular" style="font-weight:700;">R${rc.raceNo} · ${esc(rc.classLabel)}</div>
-                                <div class="dim" style="font-size:11px;">${rc.distance}m ${esc(rc.surface)} (${esc(rc.course || '-')})</div>
-                                <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">${roleBadge}${sixBadge}</div>
-                              </td>
-                              <td>
-                                <div style="display:flex;flex-direction:column;gap:4px;font-size:12px;">
-                                  ${rc.aiTop3.map(h => `
-                                    <div>
-                                      <span class="badge ${h.rank === 1 ? 'b-green' : 'b-gray'}" style="padding:1px 5px;font-size:10px;">AI #${h.rank}</span>
-                                      <strong>#${h.no} ${esc(h.name)}</strong>
-                                      <span class="dim tabular">(${h.score}分 / ${h.odds}倍)</span>${fmtDrop(h.dropPct)}
-                                      → <strong style="color:${h.finishPos <= 3 ? 'var(--gold)' : 'var(--text-muted)'};">${medal(h.finishPos)}</strong>
-                                    </div>
-                                  `).join('')}
-                                  ${rc.sixUp && rc.sixUp.isDouble && rc.sixUp.backup ? `<div class="dim" style="font-size:11px;">🛡️ 六環防冷腳：#${rc.sixUp.backup.no} ${esc(rc.sixUp.backup.name)} → ${medal(rc.sixUp.backup.finishPos)}</div>` : ''}
-                                </div>
-                              </td>
-                              <td>
-                                <div style="display:flex;flex-direction:column;gap:4px;font-size:12px;">
-                                  ${rc.officialTop3.map(h => `
-                                    <div>
-                                      <strong>${medal(h.pos)} #${h.no} ${esc(h.name)}</strong>
-                                      <span class="dim tabular">(${h.draw}檔/${esc(h.style)}/${h.odds}倍)</span>
-                                      <span class="badge ${h.aiRank <= 3 ? 'b-green' : 'b-gray'}" style="padding:1px 5px;font-size:10px;">賽前AI #${h.aiRank ?? '-'}</span>${fmtDrop(h.dropPct)}
-                                    </div>
-                                  `).join('')}
-                                </div>
-                              </td>
-                              <td>
-                                <div style="font-size:12px;margin-bottom:4px;">${verdictTxt}</div>
-                                <div class="dim" style="font-size:11px;margin-bottom:6px;">
-                                  AI前三中三甲：<strong>${rc.top3HitCount}/3</strong>${rc.top3HitWinner ? ' · 🎯捉中頭馬' : ''}
-                                </div>
-                                ${rc.resultUrl ? `<a href="${esc(rc.resultUrl)}" target="_blank" rel="noopener" class="btn btn-sm" style="text-decoration:none;">🎬 馬會重溫</a>` : ''}
-                              </td>
-                            </tr>`;
-                        }).join('')}
-                      </tbody>
-                    </table>
-                  </div>
+                  ${rc.resultUrl ? `<div style="display:flex;justify-content:flex-end;"><a href="${esc(rc.resultUrl)}" target="_blank" rel="noopener" class="btn btn-xs" style="text-decoration:none;">🎬 馬會重溫</a></div>` : ''}
                 </div>`;
-            }
+            }).join('');
 
-            // Offline file:// fallback
             return `
               <div class="card">
                 <div class="card-header">
-                  <h3 class="card-title">⚔️ ${reviewDayTab === 'hv1202' ? '2026-12-02 跑馬地夜賽 · 全晚 9 場官方賽果與雙模型對照' : '2026-12-06 沙田日賽 · 全日 11 場官方賽果與覆盤對照'}</h3>
+                  <div>
+                    <h3 class="card-title">⚔️ 賽前 AI vs 官方賽果（${esc(selectedMeeting.date)} ${esc(selectedMeeting.venue)}）</h3>
+                    <div class="dim" style="font-size:12px;">自動同步 data/backtest_summary.json · 每個完賽日自動新增切換掣</div>
+                  </div>
                   <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                    <button class="btn btn-sm ${reviewDayTab !== 'hv1202' ? 'btn-primary' : ''}" data-action="switch-review-day" data-day="st1206">📅 12/6 沙田 (11場)</button>
-                    <button class="btn btn-sm ${reviewDayTab === 'hv1202' ? 'btn-primary' : ''}" data-action="switch-review-day" data-day="hv1202">📅 12/2 跑馬地 (9場)</button>
+                    ${cbMeetings.map(m => `
+                      <button class="btn btn-sm ${m.meetingId === selectedMeeting.meetingId ? 'btn-primary' : ''}" data-action="switch-review-day" data-day="${esc(m.meetingId)}">
+                        📅 ${esc(m.date.slice(5))} ${m.venueCode === 'HV' ? '跑馬地' : '沙田'} (${m.totalRaces}場)
+                      </button>
+                    `).join('')}
                   </div>
                 </div>
-                <div class="table-wrap">
+                <div class="kpi-strip" style="margin-bottom:12px;">
+                  <div class="kpi-box">
+                    <div class="kpi-label">非五班正選獨贏 / 位置</div>
+                    <div class="kpi-value tabular" style="color:var(--primary);">${selectedMeeting.top1Wins} 勝 / ${selectedMeeting.top1Places} 位</div>
+                    <div class="dim" style="font-size:11px;">位置 ROI ${selectedMeeting.placeROI >= 0 ? '+' : ''}${selectedMeeting.placeROI}%</div>
+                  </div>
+                  <div class="kpi-box">
+                    <div class="kpi-label">AI Top 3 捉中頭馬</div>
+                    <div class="kpi-value tabular" style="color:var(--gold);">${selectedMeeting.top3WinnerHits ?? '-'} / ${selectedMeeting.totalRaces} 場</div>
+                    <div class="dim" style="font-size:11px;">頭馬落入 AI 前三</div>
+                  </div>
+                  <div class="kpi-box">
+                    <div class="kpi-label">穩陣 2 串 1</div>
+                    <div class="kpi-value tabular" style="font-size:15px;">${esc(selectedMeeting.parlay2Summary)}</div>
+                    <div class="dim" style="font-size:11px;">已濾五班及長途</div>
+                  </div>
+                  <div class="kpi-box">
+                    <div class="kpi-label">$40 六環彩</div>
+                    <div class="kpi-value tabular" style="color:var(--gold);">${esc(selectedMeeting.sixUpHits)} 關</div>
+                    <div class="dim" style="font-size:11px;">4 單膽 + 2 雙膽</div>
+                  </div>
+                </div>
+
+                <!-- Mobile Stacked Cards (<= 767px) -->
+                <div class="m-compare-list">${mobileCompCards}</div>
+
+                <!-- iPad & Desktop Table (>= 768px) -->
+                <div class="table-wrap desktop-compare-table">
                   <table>
                     <thead>
                       <tr>
-                        <th style="width:54px;">場次</th>
-                        <th style="width:118px;">班次 / 途程</th>
-                        <th>冠軍 (檔/獨贏)</th>
-                        <th>亞軍 (檔/獨贏)</th>
-                        <th>季軍 (檔/獨贏)</th>
-                        <th>殿軍 (檔/獨贏)</th>
-                        <th>AI 模型與聰明錢實戰表現</th>
+                        <th style="width:128px;">場次 / 賽前角色</th>
+                        <th>🤖 賽前 AI Top 3 預測（分數 / 賠率 → 結果）</th>
+                        <th>🏁 官方三甲賽果（標註賽前 AI 排名）</th>
+                        <th style="width:170px;">對比結算 & 重溫</th>
                       </tr>
                     </thead>
                     <tbody>
-                      ${activeRows.map(row => `
-                        <tr>
-                          <td class="tabular" style="font-weight:700;">${row.r}</td>
-                          <td><span class="badge b-gray">${row.cls}</span></td>
-                          <td style="font-weight:600;">${row.w1}</td>
-                          <td>${row.w2}</td>
-                          <td>${row.w3}</td>
-                          <td class="muted">${row.w4}</td>
-                          <td style="color:${row.ok === 'hit' ? 'var(--primary)' : (row.ok === 'warn' ? 'var(--gold)' : (row.ok === 'miss' ? 'var(--danger)' : 'var(--text-muted)'))};font-weight:600;">${row.note}</td>
-                        </tr>
-                      `).join('')}
+                      ${selectedMeeting.raceComparisons.map(rc => {
+                        const roleBadge = rc.parlayRole === '穩陣2串1膽'
+                          ? '<span class="badge b-green">🛡️ 穩陣2串1膽</span>'
+                          : (rc.parlayRole === '進取3串1膽'
+                            ? '<span class="badge b-blue">🔥 進取3串1膽</span>'
+                            : (rc.parlayRole ? `<span class="badge b-gray">🚫 ${esc(rc.parlayRole)}</span>` : ''));
+                        const sixBadge = rc.sixUp
+                          ? `<span class="badge ${rc.sixUp.hit ? 'b-gold' : 'b-red'}">${rc.sixUp.isDouble ? '六環雙膽' : '六環單膽'} ${rc.sixUp.hit ? '✅' : '❌'}</span>`
+                          : '';
+                        const t1 = rc.aiTop3[0];
+                        const verdictTxt = rc.isClass5
+                          ? `<span class="muted">五班避戰</span>`
+                          : (rc.top1Win
+                            ? `<span style="color:var(--gold);font-weight:700;">✅ 正選勝出${t1?.winDiv ? ' ($' + t1.winDiv + ')' : ''}</span>`
+                            : (rc.top1Place
+                              ? `<span style="color:var(--primary);font-weight:700;">✅ 正選入位${t1?.placeDiv ? ' ($' + t1.placeDiv + ')' : ''}</span>`
+                              : `<span style="color:var(--danger);font-weight:600;">❌ 正選未入三甲 (第${t1?.finishPos ?? '-'})</span>`));
+                        return `
+                          <tr>
+                            <td>
+                              <div class="tabular" style="font-weight:700;">R${rc.raceNo} · ${esc(rc.classLabel)}</div>
+                              <div class="dim" style="font-size:11px;">${rc.distance}m ${esc(rc.surface)} (${esc(rc.course || '-')})</div>
+                              <div style="display:flex;gap:4px;flex-wrap:wrap;margin-top:4px;">${roleBadge}${sixBadge}</div>
+                            </td>
+                            <td>
+                              <div style="display:flex;flex-direction:column;gap:4px;font-size:12px;">
+                                ${rc.aiTop3.map(h => `
+                                  <div>
+                                    <span class="badge ${h.rank === 1 ? 'b-green' : 'b-gray'}" style="padding:1px 5px;font-size:10px;">AI #${h.rank}</span>
+                                    <strong>#${h.no} ${esc(h.name)}</strong>
+                                    <span class="dim tabular">(${h.score}分 / ${h.odds}倍)</span>${fmtDrop(h.dropPct)}
+                                    → <strong style="color:${h.finishPos <= 3 ? 'var(--gold)' : 'var(--text-muted)'};">${medal(h.finishPos)}</strong>
+                                  </div>
+                                `).join('')}
+                                ${rc.sixUp && rc.sixUp.isDouble && rc.sixUp.backup ? `<div class="dim" style="font-size:11px;">🛡️ 六環防冷腳：#${rc.sixUp.backup.no} ${esc(rc.sixUp.backup.name)} → ${medal(rc.sixUp.backup.finishPos)}</div>` : ''}
+                              </div>
+                            </td>
+                            <td>
+                              <div style="display:flex;flex-direction:column;gap:4px;font-size:12px;">
+                                ${rc.officialTop3.map(h => `
+                                  <div>
+                                    <strong>${medal(h.pos)} #${h.no} ${esc(h.name)}</strong>
+                                    <span class="dim tabular">(${h.draw}檔/${esc(h.style)}/${h.odds}倍)</span>
+                                    <span class="badge ${h.aiRank <= 3 ? 'b-green' : 'b-gray'}" style="padding:1px 5px;font-size:10px;">賽前AI #${h.aiRank ?? '-'}</span>${fmtDrop(h.dropPct)}
+                                  </div>
+                                `).join('')}
+                              </div>
+                            </td>
+                            <td>
+                              <div style="font-size:12px;margin-bottom:4px;">${verdictTxt}</div>
+                              <div class="dim" style="font-size:11px;margin-bottom:6px;">
+                                AI前三中三甲：<strong>${rc.top3HitCount}/3</strong>${rc.top3HitWinner ? ' · 🎯捉中頭馬' : ''}
+                              </div>
+                              ${rc.resultUrl ? `<a href="${esc(rc.resultUrl)}" target="_blank" rel="noopener" class="btn btn-sm" style="text-decoration:none;">🎬 馬會重溫</a>` : ''}
+                            </td>
+                          </tr>`;
+                      }).join('')}
                     </tbody>
                   </table>
                 </div>
               </div>`;
-          })()}
+          }
+
+          return `
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">⚔️ ${reviewDayTab === 'hv1202' ? '2026-12-02 跑馬地夜賽 (9場)' : '2026-12-06 沙田日賽 (11場)'}</h3>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  <button class="btn btn-sm ${reviewDayTab !== 'hv1202' ? 'btn-primary' : ''}" data-action="switch-review-day" data-day="st1206">📅 12/6 沙田</button>
+                  <button class="btn btn-sm ${reviewDayTab === 'hv1202' ? 'btn-primary' : ''}" data-action="switch-review-day" data-day="hv1202">📅 12/2 跑馬地</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr><th style="width:54px;">場次</th><th style="width:118px;">班次/途程</th><th>冠軍</th><th>亞軍</th><th>季軍</th><th>AI 實戰表現</th></tr>
+                  </thead>
+                  <tbody>
+                    ${activeRows.map(row => `
+                      <tr>
+                        <td class="tabular" style="font-weight:700;">${row.r}</td>
+                        <td><span class="badge b-gray">${row.cls}</span></td>
+                        <td style="font-weight:600;">${row.w1}</td>
+                        <td>${row.w2}</td>
+                        <td>${row.w3}</td>
+                        <td style="color:${row.ok === 'hit' ? 'var(--primary)' : (row.ok === 'warn' ? 'var(--gold)' : (row.ok === 'miss' ? 'var(--danger)' : 'var(--text-muted)'))};font-weight:600;">${row.note}</td>
+                      </tr>
+                    `).join('')}
+                  </tbody>
+                </table>
+              </div>
+            </div>`;
+        })();
+
+        const seasonHtml = seasonTrackBiasHtml || `
+          <div class="card">
+            <h3 class="card-title">🏟️ 全季場地偏向與隱藏黑馬名單</h3>
+            <div class="muted" style="font-size:13px;margin-top:8px;">尚未讀取到 <code>data/track_bias.json</code>。於線上模式（Vercel / GitHub Pages）開啟時會自動載入今季 26 賽日 256 場統計。</div>
+          </div>`;
+
+        container.innerHTML = `
+          <div class="page-header-row">
+            <div>
+              <h2 class="page-title">📊 覆盤與全季大數據</h2>
+              <div class="dim" style="font-size:12px;margin-top:2px;">分頁瀏覽賽前對比、3 日回測進度與今季 256 場場地偏向</div>
+            </div>
+          </div>
+          <div class="sub-pills">
+            <button class="sub-pill ${reviewSubTab === 'compare' ? 'active' : ''}" data-action="switch-review-sub" data-sub="compare">⚔️ 賽前 vs 賽果</button>
+            <button class="sub-pill ${reviewSubTab === 'discipline' ? 'active' : ''}" data-action="switch-review-sub" data-sub="discipline">📈 3日紀律與累計 (${doneDays}/3)</button>
+            <button class="sub-pill ${reviewSubTab === 'season' ? 'active' : ''}" data-action="switch-review-sub" data-sub="season">🏟️ 全季場地與黑名單</button>
+          </div>
+          ${reviewSubTab === 'compare' ? compareHtml : (reviewSubTab === 'discipline' ? disciplineHtml : seasonHtml)}
         `;
       }
 
@@ -2721,16 +3415,17 @@
 
       function updateFetchButtonLabel() {
         const btn = document.getElementById('live-fetch-btn');
-        if (!btn || isFetchingLive) return;
+        const mbtn = document.getElementById('live-fetch-btn-mobile');
+        if (isFetchingLive) return;
         if (serverOnline) {
-          btn.textContent = '🔄 一鍵抓馬會';
-          btn.title = '經由本機 hkjc_server.py 即時抓取馬會最新排位及賠率';
+          if (btn) { btn.textContent = '🔄 一鍵抓馬會'; btn.title = '經由本機 hkjc_server.py 即時抓取馬會最新排位及賠率'; }
+          if (mbtn) mbtn.textContent = '🔄 抓馬會';
         } else if (staticCloudMode) {
-          btn.textContent = '☁️ 更新最新賽日';
-          btn.title = '重新載入 GitHub Actions 自動抓取的 data/latest.json';
+          if (btn) { btn.textContent = '☁️ 更新最新賽日'; btn.title = '重新載入雲端最新 data/latest.json'; }
+          if (mbtn) mbtn.textContent = '☁️ 更新';
         } else {
-          btn.textContent = '🔄 一鍵抓馬會';
-          btn.title = '離線模式：啟動本機 hkjc_server.py 或部署 GitHub Pages 即可啟用自動載入';
+          if (btn) { btn.textContent = '🔄 一鍵抓馬會'; btn.title = '離線模式：啟動本機 hkjc_server.py 或部署雲端即可啟用自動載入'; }
+          if (mbtn) mbtn.textContent = '☁️ 更新';
         }
       }
 
@@ -2881,6 +3576,7 @@
           state.activeTab = tabBtn.dataset.tab;
           persist();
           renderAll();
+          if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'instant' });
           if (state.activeTab === 'review' && !cloudBacktest) fetchBacktestSummary();
           return;
         }
@@ -2894,6 +3590,12 @@
         if (action === 'live-fetch-stage2') { liveFetchFromServer(2); return; }
         if (action === 'load-server-latest') { loadServerLatest(); return; }
 
+        if (action === 'switch-review-sub') {
+          reviewSubTab = actEl.dataset.sub || 'compare';
+          renderAll();
+          return;
+        }
+
         if (action === 'switch-review-day') {
           reviewDayTab = actEl.dataset.day || 'st1206';
           renderAll();
@@ -2905,6 +3607,7 @@
           state.activeTab = 'races';
           persist();
           renderAll();
+          if (action === 'jump-race' && typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'instant' });
           return;
         }
 
@@ -3115,6 +3818,17 @@
           return;
         }
 
+        if (action === 'cycle-going') {
+          const order = ['good', 'yielding', 'wet'];
+          const next = order[(order.indexOf(state.goingMode || 'good') + 1) % order.length];
+          state.goingMode = next;
+          persist();
+          renderAll();
+          const labels = { good: '☀️ 已設為好地／好至快（0 調整）', yielding: '🌦️ 已切換微雨／好至黏地微調', wet: '🌧️ 已切換大雨／變化地警戒模式' };
+          showToast(labels[next]);
+          return;
+        }
+
         if (action === 'set-going-mode') {
           const mode = actEl.dataset.mode || 'good';
           if (['good', 'yielding', 'wet'].includes(mode)) {
@@ -3148,12 +3862,12 @@
           return;
         }
 
-        if (e.target.id === 'preset-select') {
+        if (e.target.id === 'preset-select' || e.target.id === 'preset-select-settings') {
           const key = e.target.value;
           if (PRESETS[key]) {
             state.presetKey = key;
             state.meeting = JSON.parse(JSON.stringify(PRESETS[key]));
-            state.activeRaceNo = key === 'hv_20261202_review' ? 7 : 5;
+            state.activeRaceNo = key === 'hv_20261202_review' ? 7 : (state.meeting.races[0]?.raceNo || 1);
             persist();
             renderAll();
             showToast(`已切換至 ${state.meeting.date} ${state.meeting.venue}`);
