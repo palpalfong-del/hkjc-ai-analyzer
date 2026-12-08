@@ -347,6 +347,7 @@ def _merge_meeting_into_styles(styles: dict, meeting: dict) -> int:
                 "finishPos": h.get("finishPos"),
                 "surface": r.get("surface", ""),
                 "course": r.get("course", ""),
+                "going": r.get("going", ""),
                 "dist": r.get("distance", 0),
                 "odds": h.get("officialWinOdds") or h.get("winOdds"),
             }
@@ -366,12 +367,19 @@ def _merge_meeting_into_styles(styles: dict, meeting: dict) -> int:
             hist.sort(key=lambda x: str(x.get("date") or ""), reverse=True)
             hist = hist[:6]
 
-            # Recency-weighted dominant running style
+            # Recency-weighted dominant running style + wet-track proven record
             counts = {}
+            wet_starts = 0
+            wet_top3 = 0
             for idx, item in enumerate(hist):
                 st = item["style"]
                 w = 1.4 if idx == 0 else (1.0 if idx == 1 else 0.7)
                 counts[st] = counts.get(st, 0.0) + w
+                g_txt = str(item.get("going") or "")
+                if any(k in g_txt for k in ("黏", "軟", "濕", "爛", "重", "淋")):
+                    wet_starts += 1
+                    if item.get("finishPos") in (1, 2, 3):
+                        wet_top3 += 1
             best_style = max(counts.items(), key=lambda kv: kv[1])[0]
             latest = hist[0]
             styles[name] = {
@@ -386,6 +394,8 @@ def _merge_meeting_into_styles(styles: dict, meeting: dict) -> int:
                 "last200": latest.get("last200"),
                 "lastCloseRank": latest.get("closeRank"),
                 "lastPosGain": latest.get("posGain"),
+                "wetProven": wet_top3 > 0,
+                "wetRecord": f"{wet_top3}/{wet_starts}" if wet_starts > 0 else "",
                 "resultUrl": latest.get("resultUrl", res_url),
                 "history": hist,
             }
@@ -693,6 +703,10 @@ def fetch_full_meeting(
                     h["lastRaceDate"] = st_info["lastDate"]
                 if st_info.get("resultUrl"):
                     h["lastRaceUrl"] = st_info["resultUrl"]
+                if st_info.get("wetProven"):
+                    h["wetProven"] = True
+                if st_info.get("wetRecord"):
+                    h["wetRecord"] = st_info["wetRecord"]
             else:
                 h["styleSource"] = "estimated"
 
@@ -767,6 +781,8 @@ def fetch_full_meeting(
         else f"{next(iter(surfaces), '草地')}（{'/'.join(sorted(courses)) or '-'}）"
     )
 
+    weather_hint = fetch_hko_weather(venue)
+
     meeting = {
         "meetingId": meeting_id,
         "date": date_iso,
@@ -779,6 +795,7 @@ def fetch_full_meeting(
         "fetchedAt": now_str,
         "hkjcLastUpdate": latest_update,
         "hasBaseline": bool(saved_baseline) or (stage == 1 and bool(baseline_to_save)),
+        "weatherHint": weather_hint,
         "races": races,
     }
 
@@ -790,6 +807,38 @@ def fetch_full_meeting(
         json.dumps(meeting, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     return meeting
+
+
+def fetch_hko_weather(venue: str = "ST") -> dict:
+    """Fail-safe fetch of Hong Kong Observatory live district rainfall (沙田 / 灣仔)."""
+    district = "沙田" if str(venue or "").upper() == "ST" else "灣仔"
+    url = "https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc"
+    try:
+        raw = http_get_text(url, timeout=8, retries=1)
+        data = json.loads(raw)
+        rain_mm = 0.0
+        for item in (data.get("rainfall") or {}).get("data") or []:
+            if item.get("place") == district:
+                rain_mm = float(item.get("max") or 0)
+                break
+        temp_c = None
+        for item in (data.get("temperature") or {}).get("data") or []:
+            if item.get("place") in (district, "沙田", "跑馬地", "香港天文台"):
+                temp_c = item.get("value")
+                if item.get("place") in (district, "跑馬地"):
+                    break
+        warnings = data.get("warningMessage") or []
+        if isinstance(warnings, str):
+            warnings = [warnings] if warnings else []
+        return {
+            "district": district,
+            "rainfallMm": rain_mm,
+            "tempC": temp_c,
+            "warnings": warnings[:2],
+            "updatedAt": data.get("updateTime", ""),
+        }
+    except Exception:
+        return None
 
 
 # =============================================================================

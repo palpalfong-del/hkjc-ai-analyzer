@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>香港賽馬 AI 統一分析器 v4.2.3 · ST 統一強化版 × 聰明錢落飛 × 分段步速</title>
-  <meta name="description" content="香港賽馬 AI 量化分析系統 v4.2.3：ST 統一強化版評分引擎、三層聰明錢落飛追蹤、今季分段步速大數據、過關智能風控濾網及驗證版 $40 六環彩配置工具。" />
+  <title>香港賽馬 AI 統一分析器 v4.2.4 · ST 統一強化版 × 聰明錢 × 分段步速 × 天氣掛牌</title>
+  <meta name="description" content="香港賽馬 AI 量化分析系統 v4.2.4：ST 統一強化版評分引擎、三層聰明錢落飛追蹤、今季分段步速、天文台天氣與變化地掛牌風控、過關濾網及 $40 六環彩工具。" />
   <!-- PWA & iOS Home Screen App Icon -->
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" content="#065f46" />
@@ -768,9 +768,10 @@
         <div>
           <h1>
             香港賽馬 AI 統一分析器
-            <span class="ver-tag">v4.2.3 · ST 統一強化版</span>
+            <span class="ver-tag">v4.2.4 · ST 統一強化版</span>
           </h1>
           <div class="brand-sub" id="meeting-subtitle">2026-12-06 沙田日賽 · 混合賽道（泥地 / 草地 C+3）</div>
+          <div id="hko-weather-bar" style="font-size:11px;color:var(--text-dim);margin-top:2px;"></div>
         </div>
       </div>
 
@@ -780,6 +781,11 @@
           <option value="st_20261206_stage2">📅 2026-12-06 沙田日賽（階段二 · 臨場落飛）</option>
           <option value="st_20261206_stage1">🌙 2026-12-06 沙田日賽（階段一 · 20:30 早盤）</option>
           <option value="hv_20261202_review">🏁 2026-12-02 跑馬地夜賽（實戰覆盤數據）</option>
+        </select>
+        <select id="going-select" class="select" aria-label="當日天氣與場地掛牌" title="手動選擇當日馬會場地掛牌／天氣狀況，自動微調評分與風控">
+          <option value="good">☀️ 好地／好至快（預設 0 調）</option>
+          <option value="yielding">🌦️ 微雨／好至黏地</option>
+          <option value="wet">🌧️ 大雨／黏軟地／濕慢泥</option>
         </select>
         <button class="btn btn-gold" data-action="lock-baseline" title="鎖定目前所有馬匹獨贏賠率作為早盤基準">📌 鎖定早盤基準</button>
         <button class="btn" data-action="goto-import">📥 匯入 JSON</button>
@@ -1131,8 +1137,57 @@
         parlay3Modes: ['W', 'P', 'P'],
         // Six Up manual overrides: meetingId -> { doubleLegs: [raceNo, raceNo] }
         sixUpOverride: {},
+        // Weather / Track Going mode: 'good' (0 adj), 'yielding' (light rain), 'wet' (heavy rain / yielding-soft / wet AWT)
+        goingMode: 'good',
         theme: 'dark'
       };
+
+      let liveHkoWeather = null;
+      async function fetchLiveHkoWeather() {
+        try {
+          const r = await fetch('https://data.weather.gov.hk/weatherAPI/opendata/weather.php?dataType=rhrread&lang=tc', { cache: 'no-store' });
+          if (!r.ok) return;
+          const d = await r.json();
+          const rainMap = {};
+          ((d.rainfall && d.rainfall.data) || []).forEach(x => { rainMap[x.place] = Number(x.max || 0); });
+          const tempMap = {};
+          ((d.temperature && d.temperature.data) || []).forEach(x => { tempMap[x.place] = x.value; });
+          const warnings = Array.isArray(d.warningMessage) ? d.warningMessage : (d.warningMessage ? [d.warningMessage] : []);
+          liveHkoWeather = {
+            stRain: rainMap['沙田'] ?? 0,
+            hvRain: rainMap['灣仔'] ?? 0,
+            stTemp: tempMap['沙田'] ?? tempMap['香港天文台'] ?? null,
+            hvTemp: tempMap['跑馬地'] ?? tempMap['香港天文台'] ?? null,
+            warnings: warnings.slice(0, 2),
+            updatedAt: d.updateTime || ''
+          };
+          renderAll();
+        } catch (e) {}
+      }
+
+      function getActiveWeatherInfo() {
+        const isHV = String(state.meeting?.venueCode || '').toUpperCase() === 'HV' || String(state.meeting?.venue || '').includes('跑馬地');
+        if (liveHkoWeather) {
+          return {
+            district: isHV ? '灣仔（跑馬地）' : '沙田',
+            rainfallMm: isHV ? liveHkoWeather.hvRain : liveHkoWeather.stRain,
+            tempC: isHV ? liveHkoWeather.hvTemp : liveHkoWeather.stTemp,
+            warnings: liveHkoWeather.warnings || [],
+            source: '天文台實時'
+          };
+        }
+        const h = state.meeting && state.meeting.weatherHint;
+        if (h) {
+          return {
+            district: h.district === '灣仔' ? '灣仔（跑馬地）' : (h.district || (isHV ? '灣仔（跑馬地）' : '沙田')),
+            rainfallMm: Number(h.rainfallMm || 0),
+            tempC: h.tempC,
+            warnings: h.warnings || [],
+            source: '抓檔時天文台'
+          };
+        }
+        return null;
+      }
 
       function loadPersisted() {
         const saved = SafeStorage.get(STORAGE_KEY);
@@ -1143,6 +1198,7 @@
             state.parlay2DefaultMigrated = true;
           }
         }
+        if (!['good', 'yielding', 'wet'].includes(state.goingMode)) state.goingMode = 'good';
         document.documentElement.setAttribute('data-theme', state.theme || 'dark');
       }
 
@@ -1151,7 +1207,7 @@
       }
 
       /* =====================================================================
-       * 4. ST UNIFIED ENHANCED SCORING ENGINE (v4.2.2)
+       * 4. ST UNIFIED ENHANCED SCORING ENGINE (v4.2.4 · 含天氣/變化地掛牌微調)
        * ===================================================================== */
       function horseKey(meetingId, raceNo, horseNo) {
         return `${meetingId}_R${raceNo}_H${horseNo}`;
@@ -1165,11 +1221,13 @@
 
       function analyzeMeeting(meeting) {
         const allRadarMovers = [];
+        const goingMode = state.goingMode || 'good';
         const evaluatedRaces = meeting.races.map(race => {
           // v4.2.2: Automatically ignore scratched horses (SCR)
           const horses = (race.horses || []).filter(h => !h.scratched && String(h.winOdds).toUpperCase() !== 'SCR');
           const maxTips = Math.max(1, ...horses.map(h => Number(h.tipsIndex) || 0));
           const invSum = horses.reduce((acc, h) => acc + (h.winOdds > 0 ? 1 / h.winOdds : 0), 0) || 1;
+          const isAWT = String(race.surface || '').includes('泥');
 
           // Determine Tips Rank & Odds Rank
           const byTips = [...horses].sort((a, b) => (b.tipsIndex - a.tipsIndex) || (a.winOdds - b.winOdds));
@@ -1248,13 +1306,47 @@
             const isLiveDrop = !!state.liveDrops[key];
             const liveDropBonus = isLiveDrop ? 14 : 0;
 
-            const totalScore = Math.round((baseScore + tipsBonus + divergenceBonus + weightQualityBonus + drawPenalty + earlyDropBonus + liveDropBonus) * 10) / 10;
+            // 8. Weather / Track Going Adjustment (strictly 0 in 'good' mode to protect 3-day discipline)
+            let weatherAdj = 0;
+            const weatherTags = [];
+            const isFrontStyle = (h.runStyle === '前領' || h.runStyle === '前置');
+            const isCloserStyle = (h.runStyle === '後上');
+            if (goingMode === 'yielding') {
+              if (isAWT) {
+                if (isFrontStyle) { weatherAdj += 2.0; weatherTags.push({ text: '🌦️ 濕泥利前領', cls: 'b-blue' }); }
+                else if (isCloserStyle) { weatherAdj -= 1.5; weatherTags.push({ text: '⚠️ 濕泥食泥頭', cls: 'b-orange' }); }
+              } else {
+                if (wt <= 120) { weatherAdj += 1.5; weatherTags.push({ text: '🌦️ 黏地輕磅', cls: 'b-blue' }); }
+                else if (wt >= 132) { weatherAdj -= 1.0; }
+              }
+              if (h.wetProven) {
+                weatherAdj += 2.0;
+                weatherTags.push({ text: `🌧️ 合變化地${h.wetRecord ? ' ' + h.wetRecord : ''}`, cls: 'b-green' });
+              }
+            } else if (goingMode === 'wet') {
+              if (isAWT) {
+                if (isFrontStyle) { weatherAdj += 4.0; weatherTags.push({ text: '🌧️ 濕泥利放頭 +4', cls: 'b-blue' }); }
+                else if (isCloserStyle) { weatherAdj -= 3.0; weatherTags.push({ text: '⚠️ 濕泥食泥頭 -3', cls: 'b-red' }); }
+              } else {
+                if (wt <= 120) { weatherAdj += 3.0; weatherTags.push({ text: '🌧️ 變化地輕磅 +3', cls: 'b-blue' }); }
+                else if (wt >= 131) { weatherAdj -= 2.5; weatherTags.push({ text: '⚠️ 濕地重磅風險', cls: 'b-red' }); }
+              }
+              if (h.wetProven) {
+                weatherAdj += 3.0;
+                weatherTags.push({ text: `🌧️ 合變化地${h.wetRecord ? ' ' + h.wetRecord : ''}`, cls: 'b-green' });
+              }
+            }
+            weatherAdj = Math.round(weatherAdj * 10) / 10;
+
+            const totalScore = Math.round((baseScore + tipsBonus + divergenceBonus + weightQualityBonus + drawPenalty + earlyDropBonus + liveDropBonus + weatherAdj) * 10) / 10;
 
             // Anti-upset affinity score (for Six Up 2nd pick selection; penalizes cold drifters <= -20%)
             const antiUpsetReasons = [];
             let antiUpsetAffinity = totalScore;
-            if (wt <= 120) { antiUpsetAffinity += 5; antiUpsetReasons.push('輕磅實力'); }
-            if (isOuterCloser) { antiUpsetAffinity += 5; antiUpsetReasons.push('外檔後上'); }
+            if (wt <= 120) { antiUpsetAffinity += (goingMode === 'wet' ? 8 : 5); antiUpsetReasons.push(goingMode === 'wet' ? '濕地輕磅' : '輕磅實力'); }
+            if (isOuterCloser && !(isAWT && goingMode === 'wet')) { antiUpsetAffinity += 5; antiUpsetReasons.push('外檔後上'); }
+            if (isAWT && goingMode !== 'good' && isFrontStyle) { antiUpsetAffinity += 5; antiUpsetReasons.push('濕泥前領'); }
+            if (h.wetProven && goingMode !== 'good') { antiUpsetAffinity += 6; antiUpsetReasons.push('合變化地'); }
             if (divergenceBonus >= 4) { antiUpsetAffinity += 6; antiUpsetReasons.push('賠率背馳'); }
             if (dropPct != null && dropPct >= 15) { antiUpsetAffinity += 9; antiUpsetReasons.push(`落飛-${dropPct.toFixed(0)}%`); }
             if (isLiveDrop) { antiUpsetAffinity += 10; antiUpsetReasons.push('臨場重飛'); }
@@ -1266,6 +1358,7 @@
             if (wt <= 120) tags.push({ text: `🪶 輕磅 ${wt}磅`, cls: 'b-gold' });
             if (isYoungProgressive) tags.push({ text: '🌱 質新', cls: 'b-green' });
             if (isOuterCloser) tags.push({ text: '🌊 外檔後上·零懲罰', cls: 'b-blue' });
+            weatherTags.forEach(t => tags.push(t));
             if (dropPct != null && dropPct >= 20 && h.winOdds <= 15) {
               tags.push({ text: `💎 落飛價值 -${dropPct.toFixed(0)}%`, cls: 'b-red' });
             } else if (dropPct != null && dropPct >= 20) {
@@ -1294,6 +1387,7 @@
                 tips: tipsBonus,
                 divergence: divergenceBonus,
                 wtQual: Math.round(weightQualityBonus * 10) / 10,
+                weather: weatherAdj,
                 earlyDrop: earlyDropBonus,
                 liveDrop: liveDropBonus
               },
@@ -1332,17 +1426,19 @@
           if (state.filterClass5 && isClass5) excludedReasons.push('五班避戰');
           if (state.filterLong2000 && isLong2000) excludedReasons.push('2000m+ 大長途濾網');
 
-          // Conviction score for Parlay banker selection
+          // Conviction score for Parlay banker selection (slightly dampened on wet/yielding tracks)
+          const wetConvPenalty = goingMode === 'wet' ? 4 : (goingMode === 'yielding' ? 1.5 : 0);
           const conviction = top1
-            ? Math.round((scoreGap * 2.1 + top1.totalScore * 0.45 + (top1.tipsRank === 1 ? 6 : 0) - closeContenders * 2.5) * 10) / 10
+            ? Math.round((scoreGap * 2.1 + top1.totalScore * 0.45 + (top1.tipsRank === 1 ? 6 : 0) - closeContenders * 2.5 - wetConvPenalty) * 10) / 10
             : 0;
 
-          // v4.2.2 Fixed non-saturating Chaos score for Six Up anti-upset double banker selection
+          // v4.2.4 Non-saturating Chaos score (adds wet-track upset risk for heavy top-weights / wet AWT closers)
           const hasBigSmartMover = scoredHorses.slice(0, 6).some(h => (h.dropPct != null && h.dropPct >= 20) || h.isLiveDrop);
           const favOddsTerm = top1 ? Math.min(28, Number(top1.winOdds || 5) * 3.0) : 15;
           const lowTop1Term = top1 ? Math.max(0, 76 - top1.totalScore) * 1.1 : 10;
           const gapTerm = Math.max(0, 35 - Math.min(35, scoreGap)) * 0.7;
-          const chaosScore = Math.round((favOddsTerm + lowTop1Term + gapTerm + closeContenders * 3.0 + (hasBigSmartMover ? 5 : 0)) * 10) / 10;
+          const wetChaosTerm = (goingMode === 'wet' && top1 && ((!isAWT && Number(top1.weight) >= 130) || (isAWT && top1.runStyle === '後上'))) ? 6.0 : (goingMode === 'yielding' && top1 && !isAWT && Number(top1.weight) >= 132 ? 2.5 : 0);
+          const chaosScore = Math.round((favOddsTerm + lowTop1Term + gapTerm + closeContenders * 3.0 + (hasBigSmartMover ? 5 : 0) + wetChaosTerm) * 10) / 10;
 
           return {
             ...race,
@@ -1475,6 +1571,48 @@
       /* =====================================================================
        * 6. RENDERERS
        * ===================================================================== */
+      function buildWeatherAlertBanner(compact = false) {
+        const w = getActiveWeatherInfo();
+        const gm = state.goingMode || 'good';
+        if (gm === 'wet') {
+          return `
+            <div style="margin-bottom:12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(56,189,248,0.45);background:rgba(56,189,248,0.09);font-size:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <strong style="color:var(--info);">🌧️ 變化地警戒模式已啟用（大雨／黏軟地／濕慢泥）</strong>
+                <div class="muted" style="margin-top:2px;">已微調：草地輕磅 +3 / 重磅 -2.5、濕泥前領 +4 / 後上 -3、曾合變化地馬 +3；<strong>風控建議：過關優先買位置 (P×P) 或減半注碼，重點跟進臨場落飛！</strong></div>
+              </div>
+              <button class="btn btn-sm" data-action="set-going-mode" data-mode="good">☀️ 恢復好地</button>
+            </div>`;
+        }
+        if (gm === 'yielding') {
+          return `
+            <div style="margin-bottom:12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(234,179,8,0.4);background:rgba(234,179,8,0.08);font-size:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <strong style="color:var(--gold);">🌦️ 微雨／好至黏地模式已啟用</strong>
+                <div class="muted" style="margin-top:2px;">已輕微調整：草地輕磅 +1.5 / 重磅 -1、泥地濕地前領 +2 / 後上 -1.5、合變化地馬 +2；請留意馬會最新場地掛牌。</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button class="btn btn-sm" data-action="set-going-mode" data-mode="wet">🌧️ 轉大雨模式</button>
+                <button class="btn btn-sm" data-action="set-going-mode" data-mode="good">☀️ 恢復好地</button>
+              </div>
+            </div>`;
+        }
+        // In 'good' mode, proactively alert if HKO detects rain at the racecourse district (>= 2mm)
+        if (!compact && w && w.rainfallMm >= 2) {
+          const suggestMode = w.rainfallMm >= 10 ? 'wet' : 'yielding';
+          const suggestTxt = w.rainfallMm >= 10 ? '🌧️ 切換大雨／黏地模式' : '🌦️ 切換微雨／好至黏模式';
+          return `
+            <div style="margin-bottom:12px;padding:10px 12px;border-radius:10px;border:1px solid rgba(56,189,248,0.4);background:rgba(56,189,248,0.08);font-size:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <strong style="color:var(--info);">📡 天文台偵測到${esc(w.district)}錄得降雨 ${w.rainfallMm}mm</strong>
+                <span class="muted">（目前仍為「☀️ 好地 0 調整」，可按馬會現場掛牌一鍵切換）</span>
+              </div>
+              <button class="btn btn-primary btn-sm" data-action="set-going-mode" data-mode="${suggestMode}">${suggestTxt}</button>
+            </div>`;
+        }
+        return '';
+      }
+
       function renderAll() {
         const analysis = analyzeMeeting(state.meeting);
         // Ensure activeRaceNo exists
@@ -1482,11 +1620,25 @@
           state.activeRaceNo = analysis.races[0] ? analysis.races[0].raceNo : 1;
         }
 
-        // Update header subtitle & preset selector
+        // Update header subtitle, preset selector & going selector
         document.getElementById('meeting-subtitle').textContent =
           `${state.meeting.date} ${state.meeting.venue} · ${state.meeting.track} — ${state.meeting.stageLabel || ''}`;
         const presetSel = document.getElementById('preset-select');
         if (PRESETS[state.presetKey]) presetSel.value = state.presetKey;
+        const goingSel = document.getElementById('going-select');
+        if (goingSel) goingSel.value = state.goingMode || 'good';
+
+        const hkoBar = document.getElementById('hko-weather-bar');
+        if (hkoBar) {
+          const w = getActiveWeatherInfo();
+          if (w) {
+            const rainIcon = w.rainfallMm >= 10 ? '🌧️' : (w.rainfallMm > 0 ? '🌦️' : '☀️');
+            const warnTxt = (w.warnings && w.warnings.length) ? ` · ⚠️ ${esc(w.warnings[0])}` : '';
+            hkoBar.innerHTML = `${rainIcon} ${esc(w.source)}（${esc(w.district)}）：雨量 <strong class="tabular">${w.rainfallMm}mm</strong>${w.tempC != null ? ` · ${w.tempC}°C` : ''}${warnTxt}`;
+          } else {
+            hkoBar.textContent = '';
+          }
+        }
 
         document.getElementById('theme-btn').textContent = state.theme === 'dark' ? '☀️ 淺色' : '🌙 深色';
 
@@ -1654,7 +1806,7 @@
                 <div class="score-val tabular" style="color:${h.aiRank === 1 ? 'var(--primary)' : 'var(--text)'}">${h.totalScore.toFixed(1)}</div>
                 <div class="mini-bar"><div class="mini-bar-fill" style="width:${pctBar}%;background:${h.isLiveDrop ? 'var(--warning)' : (h.aiRank === 1 ? 'var(--primary)' : 'var(--info)')}"></div></div>
                 <div class="score-breakdown tabular">
-                  基${h.breakdown.base} + 貼${h.breakdown.tips} + 背${h.breakdown.divergence} + 磅${h.breakdown.wtQual}${h.breakdown.earlyDrop ? ` + 早${h.breakdown.earlyDrop}` : ''}${h.breakdown.liveDrop ? ` + 臨${h.breakdown.liveDrop}` : ''}
+                  基${h.breakdown.base} + 貼${h.breakdown.tips} + 背${h.breakdown.divergence} + 磅${h.breakdown.wtQual}${h.breakdown.weather ? ` ${h.breakdown.weather > 0 ? '+' : ''}天${h.breakdown.weather}` : ''}${h.breakdown.earlyDrop ? ` + 早${h.breakdown.earlyDrop}` : ''}${h.breakdown.liveDrop ? ` + 臨${h.breakdown.liveDrop}` : ''}
                 </div>
               </td>
               <td>
@@ -1694,6 +1846,7 @@
         })() : '';
 
         container.innerHTML = `
+          ${buildWeatherAlertBanner(false)}
           ${stripHtml}
           <div class="card">
             <div class="card-header">
@@ -1835,6 +1988,7 @@
         }).join('');
 
         container.innerHTML = `
+          ${buildWeatherAlertBanner(true)}
           <!-- Risk Control Bar -->
           <div class="card" style="margin-bottom:14px;">
             <div class="card-header" style="margin-bottom:8px;">
@@ -2523,6 +2677,8 @@
               lastPosGain: h.lastPosGain != null ? Number(h.lastPosGain) : undefined,
               lastRaceDate: h.lastRaceDate || undefined,
               lastRaceUrl: h.lastRaceUrl || undefined,
+              wetProven: !!h.wetProven,
+              wetRecord: h.wetRecord || undefined,
               scratched: !!h.scratched,
               age: Number(h.age ?? 5),
               starts: h.starts != null ? Number(h.starts) : 12,
@@ -2548,8 +2704,10 @@
           meetingId,
           date: String(raw.date || new Date().toISOString().slice(0, 10)),
           venue: String(raw.venue || '香港賽馬'),
+          venueCode: raw.venueCode || undefined,
           track: String(raw.track || '官方賽道'),
           stageLabel: String(raw.stageLabel || '自訂匯入 JSON 數據'),
+          weatherHint: raw.weatherHint || undefined,
           hasOfficialResults: normalizedRaces.some(r => r.horses.some(h => h.finishPos != null)),
           races: normalizedRaces
         };
@@ -2957,6 +3115,18 @@
           return;
         }
 
+        if (action === 'set-going-mode') {
+          const mode = actEl.dataset.mode || 'good';
+          if (['good', 'yielding', 'wet'].includes(mode)) {
+            state.goingMode = mode;
+            persist();
+            renderAll();
+            const labels = { good: '☀️ 已恢復好地／好至快（0 調整）', yielding: '🌦️ 已切換至微雨／好至黏地微調模式', wet: '🌧️ 已切換至大雨／變化地警戒模式，已同步重算評分與六環彩' };
+            showToast(labels[mode]);
+          }
+          return;
+        }
+
         if (action === 'copy-schema') {
           const pre = document.getElementById('schema-preview');
           if (pre && navigator.clipboard) {
@@ -2966,6 +3136,18 @@
       });
 
       document.addEventListener('change', function (e) {
+        if (e.target.id === 'going-select') {
+          const mode = e.target.value;
+          if (['good', 'yielding', 'wet'].includes(mode)) {
+            state.goingMode = mode;
+            persist();
+            renderAll();
+            const labels = { good: '☀️ 已設為好地／好至快（0 調整）', yielding: '🌦️ 已切換微雨／好至黏地微調', wet: '🌧️ 已切換大雨／變化地警戒，已重算所有評分與防爆冷配置' };
+            showToast(labels[mode]);
+          }
+          return;
+        }
+
         if (e.target.id === 'preset-select') {
           const key = e.target.value;
           if (PRESETS[key]) {
@@ -3036,6 +3218,7 @@
       loadPersisted();
       renderAll();
       detectRuntimeMode();
+      fetchLiveHkoWeather();
 
       if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
         window.addEventListener('load', function () {
