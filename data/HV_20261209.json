@@ -4,12 +4,19 @@
   "venue": "跑馬地夜賽 (HV)",
   "venueCode": "HV",
   "track": "草地（B）",
-  "stageLabel": "官方排位已抓取（2026-12-07 10:34 · 馬會彩池尚未開售，開盤後按一鍵更新賠率）",
+  "stageLabel": "官方排位已抓取（2026-12-08 00:37 · 馬會彩池尚未開售，開盤後按一鍵更新賠率）",
   "oddsOpenRaces": 0,
   "totalRaces": 9,
-  "fetchedAt": "2026-12-07 10:34",
+  "fetchedAt": "2026-12-08 00:37",
   "hkjcLastUpdate": "",
   "hasBaseline": false,
+  "weatherHint": {
+    "district": "灣仔",
+    "rainfallMm": 0.0,
+    "tempC": 26,
+    "warnings": [],
+    "updatedAt": "2026-12-08T08:02:00+08:00"
+  },
   "races": [
     {
       "raceNo": 1,
