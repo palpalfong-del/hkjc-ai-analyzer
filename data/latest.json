@@ -4,18 +4,18 @@
   "venue": "跑馬地夜賽 (HV)",
   "venueCode": "HV",
   "track": "草地（B）",
-  "stageLabel": "階段一 · 官方早盤基準已抓取並鎖定（2026-12-08 13:50）",
+  "stageLabel": "階段二 · 官方實時賠率已更新並對比早盤基準（2026-12-09 11:46）",
   "oddsOpenRaces": 9,
   "totalRaces": 9,
-  "fetchedAt": "2026-12-08 13:50",
-  "hkjcLastUpdate": "2026-12-08T21:45:45.571+08:00",
+  "fetchedAt": "2026-12-09 11:46",
+  "hkjcLastUpdate": "2026-12-09T19:45:09.595+08:00",
   "hasBaseline": true,
   "weatherHint": {
     "district": "灣仔",
     "rainfallMm": 0.0,
-    "tempC": 27,
+    "tempC": 24,
     "warnings": [],
-    "updatedAt": "2026-12-08T21:02:00+08:00"
+    "updatedAt": "2026-12-09T19:02:00+08:00"
   },
   "races": [
     {
@@ -41,8 +41,8 @@
           "rating": 40,
           "ratingDelta": 2,
           "runStyle": "後上",
-          "winOdds": 5.9,
-          "placeOdds": 2.2,
+          "winOdds": 3.3,
+          "placeOdds": 1.4,
           "tipsIndex": 59.7,
           "styleSource": "official",
           "styleRuns": 3,
@@ -52,7 +52,8 @@
           "lastPosGain": 4,
           "lastFinishPos": 2,
           "lastRaceDate": "2026-11-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=2"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=2",
+          "earlyOdds": 5.9
         },
         {
           "no": 2,
@@ -67,8 +68,8 @@
           "rating": 40,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 4.3,
-          "placeOdds": 2.3,
+          "winOdds": 9.8,
+          "placeOdds": 3.9,
           "tipsIndex": 48.3,
           "styleSource": "official",
           "styleRuns": 3,
@@ -78,7 +79,8 @@
           "lastPosGain": 1,
           "lastFinishPos": 10,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=6"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=6",
+          "earlyOdds": 4.3
         },
         {
           "no": 3,
@@ -93,8 +95,8 @@
           "rating": 40,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 9.3,
-          "placeOdds": 3.5,
+          "winOdds": 17.0,
+          "placeOdds": 4.2,
           "tipsIndex": 50.0,
           "styleSource": "official",
           "styleRuns": 5,
@@ -104,7 +106,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 8,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=3"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=3",
+          "earlyOdds": 9.3
         },
         {
           "no": 4,
@@ -119,8 +122,8 @@
           "rating": 40,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 5.7,
-          "placeOdds": 2.1,
+          "winOdds": 6.9,
+          "placeOdds": 2.4,
           "tipsIndex": 56.8,
           "styleSource": "official",
           "styleRuns": 3,
@@ -130,7 +133,8 @@
           "lastPosGain": 1,
           "lastFinishPos": 3,
           "lastRaceDate": "2026-11-22",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/22&Racecourse=ST&RaceNo=1"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/22&Racecourse=ST&RaceNo=1",
+          "earlyOdds": 5.7
         },
         {
           "no": 5,
@@ -145,8 +149,8 @@
           "rating": 37,
           "ratingDelta": -2,
           "runStyle": "前領",
-          "winOdds": 9.4,
-          "placeOdds": 2.7,
+          "winOdds": 8.6,
+          "placeOdds": 2.8,
           "tipsIndex": 52.9,
           "styleSource": "official",
           "styleRuns": 3,
@@ -156,7 +160,8 @@
           "lastPosGain": -9,
           "lastFinishPos": 10,
           "lastRaceDate": "2026-11-14",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=2"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=2",
+          "earlyOdds": 9.4
         },
         {
           "no": 6,
@@ -171,8 +176,8 @@
           "rating": 36,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 27.0,
-          "placeOdds": 6.6,
+          "winOdds": 49.0,
+          "placeOdds": 10.0,
           "tipsIndex": 47.7,
           "styleSource": "official",
           "styleRuns": 3,
@@ -182,7 +187,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 10,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=2"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=2",
+          "earlyOdds": 27.0
         },
         {
           "no": 7,
@@ -197,8 +203,8 @@
           "rating": 35,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 16.0,
-          "placeOdds": 4.4,
+          "winOdds": 14.0,
+          "placeOdds": 3.8,
           "tipsIndex": 50.4,
           "styleSource": "official",
           "styleRuns": 3,
@@ -208,7 +214,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 9,
           "lastRaceDate": "2026-12-02",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/02&Racecourse=HV&RaceNo=1"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/02&Racecourse=HV&RaceNo=1",
+          "earlyOdds": 16.0
         },
         {
           "no": 8,
@@ -223,8 +230,8 @@
           "rating": 32,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 19.0,
-          "placeOdds": 4.2,
+          "winOdds": 33.0,
+          "placeOdds": 7.4,
           "tipsIndex": 51.6,
           "styleSource": "official",
           "styleRuns": 4,
@@ -234,7 +241,8 @@
           "lastPosGain": -2,
           "lastFinishPos": 13,
           "lastRaceDate": "2026-11-14",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=2"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=2",
+          "earlyOdds": 19.0
         },
         {
           "no": 9,
@@ -249,8 +257,8 @@
           "rating": 31,
           "ratingDelta": -2,
           "runStyle": "前領",
-          "winOdds": 26.0,
-          "placeOdds": 6.6,
+          "winOdds": 22.0,
+          "placeOdds": 5.7,
           "tipsIndex": 53.5,
           "styleSource": "official",
           "styleRuns": 5,
@@ -260,7 +268,8 @@
           "lastPosGain": -11,
           "lastFinishPos": 12,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=2"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=2",
+          "earlyOdds": 26.0
         },
         {
           "no": 10,
@@ -275,8 +284,8 @@
           "rating": 29,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 18.0,
-          "placeOdds": 4.8,
+          "winOdds": 22.0,
+          "placeOdds": 5.3,
           "tipsIndex": 47.7,
           "styleSource": "official",
           "styleRuns": 1,
@@ -286,7 +295,8 @@
           "lastPosGain": -1,
           "lastFinishPos": 9,
           "lastRaceDate": "2026-10-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/10/11&Racecourse=ST&RaceNo=2"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/10/11&Racecourse=ST&RaceNo=2",
+          "earlyOdds": 18.0
         },
         {
           "no": 11,
@@ -301,8 +311,8 @@
           "rating": 28,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 7.4,
-          "placeOdds": 2.1,
+          "winOdds": 4.5,
+          "placeOdds": 1.6,
           "tipsIndex": 61.6,
           "styleSource": "official",
           "styleRuns": 5,
@@ -312,7 +322,8 @@
           "lastPosGain": 4,
           "lastFinishPos": 7,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=2"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=2",
+          "earlyOdds": 7.4
         },
         {
           "no": 12,
@@ -327,8 +338,8 @@
           "rating": 23,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 20.0,
-          "placeOdds": 5.1,
+          "winOdds": 18.0,
+          "placeOdds": 4.7,
           "tipsIndex": 58.4,
           "styleSource": "official",
           "styleRuns": 3,
@@ -338,7 +349,8 @@
           "lastPosGain": 8,
           "lastFinishPos": 4,
           "lastRaceDate": "2026-11-14",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=2"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=2",
+          "earlyOdds": 20.0
         }
       ],
       "paceSummary": {
@@ -373,8 +385,8 @@
           "rating": 60,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 7.6,
-          "placeOdds": 2.7,
+          "winOdds": 11.0,
+          "placeOdds": 3.3,
           "tipsIndex": 50.4,
           "styleSource": "official",
           "styleRuns": 2,
@@ -384,7 +396,8 @@
           "lastPosGain": 6,
           "lastFinishPos": 5,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=7"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=7",
+          "earlyOdds": 7.6
         },
         {
           "no": 2,
@@ -399,8 +412,8 @@
           "rating": 60,
           "ratingDelta": 6,
           "runStyle": "後上",
-          "winOdds": 4.3,
-          "placeOdds": 2.0,
+          "winOdds": 6.0,
+          "placeOdds": 1.9,
           "tipsIndex": 56.3,
           "styleSource": "official",
           "styleRuns": 3,
@@ -410,7 +423,8 @@
           "lastPosGain": 3,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-01",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/01&Racecourse=HV&RaceNo=2"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/01&Racecourse=HV&RaceNo=2",
+          "earlyOdds": 4.3
         },
         {
           "no": 3,
@@ -426,7 +440,7 @@
           "ratingDelta": -2,
           "runStyle": "後上",
           "winOdds": 13.0,
-          "placeOdds": 3.8,
+          "placeOdds": 3.6,
           "tipsIndex": 55.8,
           "styleSource": "official",
           "styleRuns": 4,
@@ -436,7 +450,8 @@
           "lastPosGain": -4,
           "lastFinishPos": 7,
           "lastRaceDate": "2026-11-29",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/29&Racecourse=ST&RaceNo=8"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/29&Racecourse=ST&RaceNo=8",
+          "earlyOdds": 13.0
         },
         {
           "no": 4,
@@ -451,8 +466,8 @@
           "rating": 53,
           "ratingDelta": 5,
           "runStyle": "前領",
-          "winOdds": 18.0,
-          "placeOdds": 4.5,
+          "winOdds": 11.0,
+          "placeOdds": 3.1,
           "tipsIndex": 55.4,
           "styleSource": "official",
           "styleRuns": 3,
@@ -462,7 +477,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=5"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=5",
+          "earlyOdds": 18.0
         },
         {
           "no": 5,
@@ -477,8 +493,8 @@
           "rating": 52,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 21.0,
-          "placeOdds": 5.4,
+          "winOdds": 19.0,
+          "placeOdds": 5.1,
           "tipsIndex": 61.2,
           "styleSource": "official",
           "styleRuns": 1,
@@ -488,7 +504,8 @@
           "lastPosGain": -3,
           "lastFinishPos": 9,
           "lastRaceDate": "2026-10-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/10/11&Racecourse=ST&RaceNo=8"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/10/11&Racecourse=ST&RaceNo=8",
+          "earlyOdds": 21.0
         },
         {
           "no": 6,
@@ -503,8 +520,8 @@
           "rating": 52,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 46.0,
-          "placeOdds": 8.7,
+          "winOdds": 48.0,
+          "placeOdds": 9.1,
           "tipsIndex": 55.0,
           "styleSource": "official",
           "styleRuns": 1,
@@ -514,7 +531,8 @@
           "lastPosGain": -2,
           "lastFinishPos": 11,
           "lastRaceDate": "2026-11-08",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/08&Racecourse=ST&RaceNo=6"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/08&Racecourse=ST&RaceNo=6",
+          "earlyOdds": 46.0
         },
         {
           "no": 7,
@@ -529,8 +547,8 @@
           "rating": 50,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 2.6,
-          "placeOdds": 1.2,
+          "winOdds": 2.4,
+          "placeOdds": 1.3,
           "tipsIndex": 57.0,
           "styleSource": "official",
           "styleRuns": 4,
@@ -540,7 +558,8 @@
           "lastPosGain": -1,
           "lastFinishPos": 5,
           "lastRaceDate": "2026-10-14",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/10/14&Racecourse=HV&RaceNo=3"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/10/14&Racecourse=HV&RaceNo=3",
+          "earlyOdds": 2.6
         },
         {
           "no": 8,
@@ -555,8 +574,8 @@
           "rating": 48,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 11.0,
-          "placeOdds": 2.5,
+          "winOdds": 9.3,
+          "placeOdds": 2.6,
           "tipsIndex": 70.0,
           "styleSource": "official",
           "styleRuns": 3,
@@ -566,7 +585,8 @@
           "lastPosGain": 2,
           "lastFinishPos": 4,
           "lastRaceDate": "2026-11-04",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=6"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=6",
+          "earlyOdds": 11.0
         },
         {
           "no": 9,
@@ -581,8 +601,8 @@
           "rating": 48,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 9.2,
-          "placeOdds": 2.9,
+          "winOdds": 8.7,
+          "placeOdds": 2.7,
           "tipsIndex": 64.7,
           "styleSource": "official",
           "styleRuns": 3,
@@ -592,7 +612,8 @@
           "lastPosGain": 4,
           "lastFinishPos": 7,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=5"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=5",
+          "earlyOdds": 9.2
         },
         {
           "no": 10,
@@ -607,8 +628,8 @@
           "rating": 47,
           "ratingDelta": -1,
           "runStyle": "後上",
-          "winOdds": 49.0,
-          "placeOdds": 9.7,
+          "winOdds": 47.0,
+          "placeOdds": 8.9,
           "tipsIndex": 59.8,
           "styleSource": "official",
           "styleRuns": 2,
@@ -618,7 +639,8 @@
           "lastPosGain": 2,
           "lastFinishPos": 10,
           "lastRaceDate": "2026-10-28",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/10/28&Racecourse=ST&RaceNo=4"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/10/28&Racecourse=ST&RaceNo=4",
+          "earlyOdds": 49.0
         },
         {
           "no": 11,
@@ -633,8 +655,8 @@
           "rating": 46,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 27.0,
-          "placeOdds": 5.5,
+          "winOdds": 15.0,
+          "placeOdds": 4.0,
           "tipsIndex": 48.3,
           "styleSource": "official",
           "styleRuns": 2,
@@ -644,7 +666,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 10,
           "lastRaceDate": "2026-11-14",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=4"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=4",
+          "earlyOdds": 27.0
         },
         {
           "no": 12,
@@ -659,8 +682,8 @@
           "rating": 44,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 40.0,
-          "placeOdds": 7.0,
+          "winOdds": 90.0,
+          "placeOdds": 17.0,
           "tipsIndex": 59.8,
           "styleSource": "official",
           "styleRuns": 2,
@@ -670,7 +693,8 @@
           "lastPosGain": -3,
           "lastFinishPos": 12,
           "lastRaceDate": "2026-11-04",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=4"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=4",
+          "earlyOdds": 40.0
         }
       ],
       "paceSummary": {
@@ -705,8 +729,8 @@
           "rating": 60,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 5.3,
-          "placeOdds": 1.9,
+          "winOdds": 6.4,
+          "placeOdds": 1.7,
           "tipsIndex": 51.3,
           "styleSource": "official",
           "styleRuns": 3,
@@ -716,7 +740,8 @@
           "lastPosGain": 3,
           "lastFinishPos": 3,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=5"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=5",
+          "earlyOdds": 5.3
         },
         {
           "no": 2,
@@ -732,7 +757,7 @@
           "ratingDelta": -2,
           "runStyle": "後上",
           "winOdds": 15.0,
-          "placeOdds": 4.8,
+          "placeOdds": 4.3,
           "tipsIndex": 58.4,
           "styleSource": "official",
           "styleRuns": 3,
@@ -742,7 +767,8 @@
           "lastPosGain": 3,
           "lastFinishPos": 9,
           "lastRaceDate": "2026-10-28",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/10/28&Racecourse=ST&RaceNo=5"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/10/28&Racecourse=ST&RaceNo=5",
+          "earlyOdds": 15.0
         },
         {
           "no": 3,
@@ -757,8 +783,8 @@
           "rating": 55,
           "ratingDelta": -1,
           "runStyle": "前置",
-          "winOdds": 10.0,
-          "placeOdds": 3.5,
+          "winOdds": 18.0,
+          "placeOdds": 4.7,
           "tipsIndex": 55.1,
           "styleSource": "official",
           "styleRuns": 4,
@@ -768,7 +794,8 @@
           "lastPosGain": 3,
           "lastFinishPos": 5,
           "lastRaceDate": "2026-11-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=4"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=4",
+          "earlyOdds": 10.0
         },
         {
           "no": 4,
@@ -784,7 +811,7 @@
           "ratingDelta": -2,
           "runStyle": "後上",
           "winOdds": 16.0,
-          "placeOdds": 3.6,
+          "placeOdds": 3.7,
           "tipsIndex": 65.2,
           "styleSource": "official",
           "styleRuns": 3,
@@ -794,7 +821,8 @@
           "lastPosGain": -8,
           "lastFinishPos": 14,
           "lastRaceDate": "2026-11-08",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/08&Racecourse=ST&RaceNo=6"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/08&Racecourse=ST&RaceNo=6",
+          "earlyOdds": 16.0
         },
         {
           "no": 5,
@@ -809,8 +837,8 @@
           "rating": 54,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 30.0,
-          "placeOdds": 8.3,
+          "winOdds": 74.0,
+          "placeOdds": 16.0,
           "tipsIndex": 69.8,
           "styleSource": "official",
           "styleRuns": 4,
@@ -820,7 +848,8 @@
           "lastPosGain": 1,
           "lastFinishPos": 8,
           "lastRaceDate": "2026-11-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=7"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=7",
+          "earlyOdds": 30.0
         },
         {
           "no": 6,
@@ -835,7 +864,7 @@
           "rating": 54,
           "ratingDelta": 2,
           "runStyle": "前置",
-          "winOdds": 3.3,
+          "winOdds": 3.2,
           "placeOdds": 1.3,
           "tipsIndex": 80.1,
           "styleSource": "official",
@@ -846,7 +875,8 @@
           "lastPosGain": 1,
           "lastFinishPos": 2,
           "lastRaceDate": "2026-11-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=7"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=7",
+          "earlyOdds": 3.3
         },
         {
           "no": 7,
@@ -861,8 +891,8 @@
           "rating": 53,
           "ratingDelta": -2,
           "runStyle": "前置",
-          "winOdds": 28.0,
-          "placeOdds": 6.3,
+          "winOdds": 26.0,
+          "placeOdds": 5.8,
           "tipsIndex": 55.2,
           "styleSource": "official",
           "styleRuns": 1,
@@ -872,7 +902,8 @@
           "lastPosGain": -4,
           "lastFinishPos": 8,
           "lastRaceDate": "2026-11-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=5"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=5",
+          "earlyOdds": 28.0
         },
         {
           "no": 8,
@@ -887,8 +918,8 @@
           "rating": 52,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 48.0,
-          "placeOdds": 8.6,
+          "winOdds": 81.0,
+          "placeOdds": 19.0,
           "tipsIndex": 55.0,
           "styleSource": "official",
           "styleRuns": 1,
@@ -898,7 +929,8 @@
           "lastPosGain": -3,
           "lastFinishPos": 11,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=5"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=5",
+          "earlyOdds": 48.0
         },
         {
           "no": 9,
@@ -913,8 +945,8 @@
           "rating": 56,
           "ratingDelta": 1,
           "runStyle": "後上",
-          "winOdds": 3.7,
-          "placeOdds": 1.5,
+          "winOdds": 2.5,
+          "placeOdds": 1.3,
           "tipsIndex": 75.9,
           "styleSource": "official",
           "styleRuns": 3,
@@ -924,7 +956,8 @@
           "lastPosGain": 4,
           "lastFinishPos": 2,
           "lastRaceDate": "2026-12-02",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/02&Racecourse=HV&RaceNo=5"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/02&Racecourse=HV&RaceNo=5",
+          "earlyOdds": 3.7
         },
         {
           "no": 10,
@@ -939,8 +972,8 @@
           "rating": 43,
           "ratingDelta": -1,
           "runStyle": "居中",
-          "winOdds": 11.0,
-          "placeOdds": 2.9,
+          "winOdds": 13.0,
+          "placeOdds": 2.8,
           "tipsIndex": 62.8,
           "styleSource": "official",
           "styleRuns": 4,
@@ -950,7 +983,8 @@
           "lastPosGain": 2,
           "lastFinishPos": 3,
           "lastRaceDate": "2026-11-08",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/08&Racecourse=ST&RaceNo=4"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/08&Racecourse=ST&RaceNo=4",
+          "earlyOdds": 11.0
         },
         {
           "no": 11,
@@ -965,8 +999,8 @@
           "rating": 41,
           "ratingDelta": -2,
           "runStyle": "前置",
-          "winOdds": 32.0,
-          "placeOdds": 6.5,
+          "winOdds": 47.0,
+          "placeOdds": 8.5,
           "tipsIndex": 53.2,
           "styleSource": "official",
           "styleRuns": 4,
@@ -976,7 +1010,8 @@
           "lastPosGain": -1,
           "lastFinishPos": 7,
           "lastRaceDate": "2026-11-22",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/22&Racecourse=ST&RaceNo=2"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/22&Racecourse=ST&RaceNo=2",
+          "earlyOdds": 32.0
         },
         {
           "no": 12,
@@ -991,8 +1026,8 @@
           "rating": 41,
           "ratingDelta": -2,
           "runStyle": "前領",
-          "winOdds": 50.0,
-          "placeOdds": 10.0,
+          "winOdds": 88.0,
+          "placeOdds": 17.0,
           "tipsIndex": 61.4,
           "styleSource": "official",
           "styleRuns": 4,
@@ -1002,7 +1037,8 @@
           "lastPosGain": -6,
           "lastFinishPos": 9,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=5"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=5",
+          "earlyOdds": 50.0
         }
       ],
       "paceSummary": {
@@ -1037,8 +1073,8 @@
           "rating": 60,
           "ratingDelta": 0,
           "runStyle": "前領",
-          "winOdds": 5.7,
-          "placeOdds": 2.2,
+          "winOdds": 4.2,
+          "placeOdds": 2.0,
           "tipsIndex": 82.5,
           "styleSource": "official",
           "styleRuns": 2,
@@ -1048,7 +1084,8 @@
           "lastPosGain": -7,
           "lastFinishPos": 8,
           "lastRaceDate": "2026-10-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/10/25&Racecourse=ST&RaceNo=1"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/10/25&Racecourse=ST&RaceNo=1",
+          "earlyOdds": 5.7
         },
         {
           "no": 2,
@@ -1063,8 +1100,8 @@
           "rating": 60,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 8.2,
-          "placeOdds": 2.7,
+          "winOdds": 8.0,
+          "placeOdds": 2.1,
           "tipsIndex": 64.3,
           "styleSource": "official",
           "styleRuns": 5,
@@ -1074,7 +1111,8 @@
           "lastPosGain": 1,
           "lastFinishPos": 6,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=6"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=6",
+          "earlyOdds": 8.2
         },
         {
           "no": 3,
@@ -1089,8 +1127,8 @@
           "rating": 59,
           "ratingDelta": 0,
           "runStyle": "前領",
-          "winOdds": 19.0,
-          "placeOdds": 5.0,
+          "winOdds": 20.0,
+          "placeOdds": 4.1,
           "tipsIndex": 56.5,
           "styleSource": "official",
           "styleRuns": 3,
@@ -1100,7 +1138,8 @@
           "lastPosGain": -1,
           "lastFinishPos": 3,
           "lastRaceDate": "2026-11-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=7"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=7",
+          "earlyOdds": 19.0
         },
         {
           "no": 4,
@@ -1115,7 +1154,7 @@
           "rating": 57,
           "ratingDelta": 1,
           "runStyle": "前領",
-          "winOdds": 6.4,
+          "winOdds": 7.2,
           "placeOdds": 2.1,
           "tipsIndex": 78.5,
           "styleSource": "official",
@@ -1126,7 +1165,8 @@
           "lastPosGain": -1,
           "lastFinishPos": 3,
           "lastRaceDate": "2026-11-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=5"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=5",
+          "earlyOdds": 6.4
         },
         {
           "no": 5,
@@ -1141,8 +1181,8 @@
           "rating": 55,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 15.0,
-          "placeOdds": 5.3,
+          "winOdds": 18.0,
+          "placeOdds": 4.8,
           "tipsIndex": 51.6,
           "styleSource": "official",
           "styleRuns": 3,
@@ -1152,7 +1192,8 @@
           "lastPosGain": 3,
           "lastFinishPos": 5,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=3"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=3",
+          "earlyOdds": 15.0
         },
         {
           "no": 6,
@@ -1167,8 +1208,8 @@
           "rating": 53,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 16.0,
-          "placeOdds": 4.5,
+          "winOdds": 17.0,
+          "placeOdds": 4.4,
           "tipsIndex": 52.3,
           "styleSource": "official",
           "styleRuns": 6,
@@ -1178,7 +1219,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 9,
           "lastRaceDate": "2026-11-22",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/22&Racecourse=ST&RaceNo=2"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/22&Racecourse=ST&RaceNo=2",
+          "earlyOdds": 16.0
         },
         {
           "no": 7,
@@ -1193,8 +1235,8 @@
           "rating": 52,
           "ratingDelta": 2,
           "runStyle": "前置",
-          "winOdds": 3.2,
-          "placeOdds": 1.3,
+          "winOdds": 3.0,
+          "placeOdds": 1.8,
           "tipsIndex": 64.3,
           "styleSource": "official",
           "styleRuns": 5,
@@ -1204,7 +1246,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 2,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=6"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=6",
+          "earlyOdds": 3.2
         },
         {
           "no": 8,
@@ -1219,8 +1262,8 @@
           "rating": 50,
           "ratingDelta": 0,
           "runStyle": "前置",
-          "winOdds": 20.0,
-          "placeOdds": 6.2,
+          "winOdds": 25.0,
+          "placeOdds": 5.7,
           "tipsIndex": 62.1,
           "styleSource": "official",
           "styleRuns": 5,
@@ -1230,7 +1273,8 @@
           "lastPosGain": 1,
           "lastFinishPos": 3,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=6"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=6",
+          "earlyOdds": 20.0
         },
         {
           "no": 9,
@@ -1245,8 +1289,8 @@
           "rating": 48,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 18.0,
-          "placeOdds": 5.7,
+          "winOdds": 21.0,
+          "placeOdds": 4.8,
           "tipsIndex": 52.4,
           "styleSource": "official",
           "styleRuns": 4,
@@ -1256,7 +1300,8 @@
           "lastPosGain": -1,
           "lastFinishPos": 6,
           "lastRaceDate": "2026-11-22",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/22&Racecourse=ST&RaceNo=2"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/22&Racecourse=ST&RaceNo=2",
+          "earlyOdds": 18.0
         },
         {
           "no": 10,
@@ -1271,8 +1316,8 @@
           "rating": 46,
           "ratingDelta": -1,
           "runStyle": "前領",
-          "winOdds": 20.0,
-          "placeOdds": 4.7,
+          "winOdds": 21.0,
+          "placeOdds": 4.2,
           "tipsIndex": 62.3,
           "styleSource": "official",
           "styleRuns": 3,
@@ -1282,7 +1327,8 @@
           "lastPosGain": -1,
           "lastFinishPos": 4,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=6"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=6",
+          "earlyOdds": 20.0
         },
         {
           "no": 11,
@@ -1297,8 +1343,8 @@
           "rating": 43,
           "ratingDelta": 5,
           "runStyle": "居中",
-          "winOdds": 12.0,
-          "placeOdds": 3.9,
+          "winOdds": 22.0,
+          "placeOdds": 5.8,
           "tipsIndex": 59.7,
           "styleSource": "official",
           "styleRuns": 3,
@@ -1308,7 +1354,8 @@
           "lastPosGain": 5,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-04",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=1"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=1",
+          "earlyOdds": 12.0
         },
         {
           "no": 12,
@@ -1323,8 +1370,8 @@
           "rating": 43,
           "ratingDelta": 5,
           "runStyle": "前置",
-          "winOdds": 22.0,
-          "placeOdds": 5.0,
+          "winOdds": 27.0,
+          "placeOdds": 5.7,
           "tipsIndex": 68.5,
           "styleSource": "official",
           "styleRuns": 3,
@@ -1334,7 +1381,8 @@
           "lastPosGain": 5,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=2"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=2",
+          "earlyOdds": 22.0
         }
       ],
       "paceSummary": {
@@ -1369,7 +1417,7 @@
           "rating": 60,
           "ratingDelta": -1,
           "runStyle": "後上",
-          "winOdds": 9.1,
+          "winOdds": 7.9,
           "placeOdds": 2.7,
           "tipsIndex": 75.2,
           "styleSource": "official",
@@ -1380,7 +1428,8 @@
           "lastPosGain": 2,
           "lastFinishPos": 6,
           "lastRaceDate": "2026-11-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=8"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=8",
+          "earlyOdds": 9.1
         },
         {
           "no": 2,
@@ -1395,8 +1444,8 @@
           "rating": 58,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 9.4,
-          "placeOdds": 2.9,
+          "winOdds": 11.0,
+          "placeOdds": 3.8,
           "tipsIndex": 70.0,
           "styleSource": "official",
           "styleRuns": 3,
@@ -1406,7 +1455,8 @@
           "lastPosGain": -3,
           "lastFinishPos": 8,
           "lastRaceDate": "2026-11-14",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=4"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=4",
+          "earlyOdds": 9.4
         },
         {
           "no": 3,
@@ -1422,7 +1472,7 @@
           "ratingDelta": 0,
           "runStyle": "前置",
           "winOdds": 13.0,
-          "placeOdds": 4.1,
+          "placeOdds": 3.6,
           "tipsIndex": 79.7,
           "styleSource": "official",
           "styleRuns": 2,
@@ -1432,7 +1482,8 @@
           "lastPosGain": -7,
           "lastFinishPos": 10,
           "lastRaceDate": "2026-11-01",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/01&Racecourse=HV&RaceNo=6"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/01&Racecourse=HV&RaceNo=6",
+          "earlyOdds": 13.0
         },
         {
           "no": 4,
@@ -1447,7 +1498,7 @@
           "rating": 56,
           "ratingDelta": 6,
           "runStyle": "後上",
-          "winOdds": 8.9,
+          "winOdds": 8.6,
           "placeOdds": 3.5,
           "tipsIndex": 69.2,
           "styleSource": "official",
@@ -1458,7 +1509,8 @@
           "lastPosGain": 9,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=6"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=6",
+          "earlyOdds": 8.9
         },
         {
           "no": 5,
@@ -1474,7 +1526,7 @@
           "ratingDelta": -1,
           "runStyle": "後上",
           "winOdds": 12.0,
-          "placeOdds": 4.4,
+          "placeOdds": 3.8,
           "tipsIndex": 58.8,
           "styleSource": "official",
           "styleRuns": 4,
@@ -1484,7 +1536,8 @@
           "lastPosGain": 5,
           "lastFinishPos": 7,
           "lastRaceDate": "2026-11-29",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/29&Racecourse=ST&RaceNo=6"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/29&Racecourse=ST&RaceNo=6",
+          "earlyOdds": 12.0
         },
         {
           "no": 6,
@@ -1499,7 +1552,7 @@
           "rating": 52,
           "ratingDelta": 0,
           "runStyle": "前置",
-          "winOdds": 9.3,
+          "winOdds": 9.5,
           "placeOdds": 3.2,
           "tipsIndex": 60.8,
           "styleSource": "official",
@@ -1510,7 +1563,8 @@
           "lastPosGain": 3,
           "lastFinishPos": 4,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=4"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=4",
+          "earlyOdds": 9.3
         },
         {
           "no": 7,
@@ -1525,8 +1579,8 @@
           "rating": 52,
           "ratingDelta": 6,
           "runStyle": "前領",
-          "winOdds": 19.0,
-          "placeOdds": 5.8,
+          "winOdds": 18.0,
+          "placeOdds": 4.9,
           "tipsIndex": 57.5,
           "styleSource": "official",
           "styleRuns": 3,
@@ -1536,7 +1590,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=4"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=4",
+          "earlyOdds": 19.0
         },
         {
           "no": 8,
@@ -1551,8 +1606,8 @@
           "rating": 51,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 8.3,
-          "placeOdds": 3.0,
+          "winOdds": 7.2,
+          "placeOdds": 2.6,
           "tipsIndex": 61.9,
           "styleSource": "official",
           "styleRuns": 4,
@@ -1562,7 +1617,8 @@
           "lastPosGain": 10,
           "lastFinishPos": 2,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=4"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=4",
+          "earlyOdds": 8.3
         },
         {
           "no": 9,
@@ -1577,8 +1633,8 @@
           "rating": 51,
           "ratingDelta": 1,
           "runStyle": "前領",
-          "winOdds": 5.0,
-          "placeOdds": 2.1,
+          "winOdds": 4.6,
+          "placeOdds": 2.0,
           "tipsIndex": 73.8,
           "styleSource": "official",
           "styleRuns": 6,
@@ -1588,7 +1644,8 @@
           "lastPosGain": -1,
           "lastFinishPos": 2,
           "lastRaceDate": "2026-11-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=6"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=6",
+          "earlyOdds": 5.0
         },
         {
           "no": 10,
@@ -1603,8 +1660,8 @@
           "rating": 51,
           "ratingDelta": 5,
           "runStyle": "前領",
-          "winOdds": 8.5,
-          "placeOdds": 2.4,
+          "winOdds": 13.0,
+          "placeOdds": 4.2,
           "tipsIndex": 63.9,
           "styleSource": "official",
           "styleRuns": 2,
@@ -1614,7 +1671,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-04",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=4"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=4",
+          "earlyOdds": 8.5
         },
         {
           "no": 11,
@@ -1629,7 +1687,7 @@
           "rating": 45,
           "ratingDelta": 1,
           "runStyle": "居中",
-          "winOdds": 16.0,
+          "winOdds": 20.0,
           "placeOdds": 4.6,
           "tipsIndex": 65.7,
           "styleSource": "official",
@@ -1640,7 +1698,8 @@
           "lastPosGain": 3,
           "lastFinishPos": 3,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=4"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=4",
+          "earlyOdds": 16.0
         },
         {
           "no": 12,
@@ -1655,8 +1714,8 @@
           "rating": 44,
           "ratingDelta": 2,
           "runStyle": "前領",
-          "winOdds": 14.0,
-          "placeOdds": 3.5,
+          "winOdds": 11.0,
+          "placeOdds": 2.8,
           "tipsIndex": 57.8,
           "styleSource": "official",
           "styleRuns": 3,
@@ -1666,7 +1725,8 @@
           "lastPosGain": -1,
           "lastFinishPos": 2,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=4"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=4",
+          "earlyOdds": 14.0
         }
       ],
       "paceSummary": {
@@ -1701,8 +1761,8 @@
           "rating": 55,
           "ratingDelta": 0,
           "runStyle": "前領",
-          "winOdds": 10.0,
-          "placeOdds": 4.0,
+          "winOdds": 8.1,
+          "placeOdds": 2.1,
           "tipsIndex": 54.8,
           "styleSource": "official",
           "styleRuns": 4,
@@ -1712,7 +1772,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 2,
           "lastRaceDate": "2026-11-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=4"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=4",
+          "earlyOdds": 10.0
         },
         {
           "no": 2,
@@ -1727,8 +1788,8 @@
           "rating": 53,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 4.8,
-          "placeOdds": 2.4,
+          "winOdds": 4.5,
+          "placeOdds": 2.2,
           "tipsIndex": 64.9,
           "styleSource": "official",
           "styleRuns": 3,
@@ -1738,7 +1799,8 @@
           "lastPosGain": 1,
           "lastFinishPos": 7,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=6"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=6",
+          "earlyOdds": 4.8
         },
         {
           "no": 3,
@@ -1753,8 +1815,8 @@
           "rating": 53,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 12.0,
-          "placeOdds": 4.3,
+          "winOdds": 11.0,
+          "placeOdds": 4.7,
           "tipsIndex": 68.5,
           "styleSource": "official",
           "styleRuns": 3,
@@ -1764,7 +1826,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 7,
           "lastRaceDate": "2026-11-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=4"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=4",
+          "earlyOdds": 12.0
         },
         {
           "no": 4,
@@ -1779,8 +1842,8 @@
           "rating": 53,
           "ratingDelta": -1,
           "runStyle": "後上",
-          "winOdds": 9.5,
-          "placeOdds": 3.3,
+          "winOdds": 8.6,
+          "placeOdds": 2.5,
           "tipsIndex": 62.3,
           "styleSource": "official",
           "styleRuns": 3,
@@ -1790,7 +1853,8 @@
           "lastPosGain": 5,
           "lastFinishPos": 4,
           "lastRaceDate": "2026-11-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=4"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=4",
+          "earlyOdds": 9.5
         },
         {
           "no": 5,
@@ -1805,8 +1869,8 @@
           "rating": 51,
           "ratingDelta": -1,
           "runStyle": "前領",
-          "winOdds": 19.0,
-          "placeOdds": 6.5,
+          "winOdds": 26.0,
+          "placeOdds": 7.2,
           "tipsIndex": 64.5,
           "styleSource": "official",
           "styleRuns": 3,
@@ -1816,7 +1880,8 @@
           "lastPosGain": -4,
           "lastFinishPos": 5,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=3"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=3",
+          "earlyOdds": 19.0
         },
         {
           "no": 6,
@@ -1831,10 +1896,11 @@
           "rating": 51,
           "ratingDelta": -1,
           "runStyle": "居中",
-          "winOdds": 5.2,
-          "placeOdds": 1.6,
+          "winOdds": 5.8,
+          "placeOdds": 3.0,
           "tipsIndex": 54.5,
-          "styleSource": "estimated"
+          "styleSource": "estimated",
+          "earlyOdds": 5.2
         },
         {
           "no": 7,
@@ -1849,8 +1915,8 @@
           "rating": 47,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 15.0,
-          "placeOdds": 4.9,
+          "winOdds": 18.0,
+          "placeOdds": 5.0,
           "tipsIndex": 52.6,
           "styleSource": "official",
           "styleRuns": 2,
@@ -1860,7 +1926,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 7,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=3"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=3",
+          "earlyOdds": 15.0
         },
         {
           "no": 8,
@@ -1875,8 +1942,8 @@
           "rating": 47,
           "ratingDelta": 0,
           "runStyle": "前領",
-          "winOdds": 9.5,
-          "placeOdds": 2.8,
+          "winOdds": 7.9,
+          "placeOdds": 2.4,
           "tipsIndex": 57.3,
           "styleSource": "official",
           "styleRuns": 3,
@@ -1886,7 +1953,8 @@
           "lastPosGain": -4,
           "lastFinishPos": 5,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=5"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=5",
+          "earlyOdds": 9.5
         },
         {
           "no": 9,
@@ -1901,8 +1969,8 @@
           "rating": 45,
           "ratingDelta": -2,
           "runStyle": "居中",
-          "winOdds": 12.0,
-          "placeOdds": 3.6,
+          "winOdds": 9.7,
+          "placeOdds": 2.9,
           "tipsIndex": 65.2,
           "styleSource": "official",
           "styleRuns": 3,
@@ -1912,7 +1980,8 @@
           "lastPosGain": -1,
           "lastFinishPos": 8,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=3"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=3",
+          "earlyOdds": 12.0
         },
         {
           "no": 10,
@@ -1927,8 +1996,8 @@
           "rating": 45,
           "ratingDelta": 5,
           "runStyle": "後上",
-          "winOdds": 16.0,
-          "placeOdds": 4.7,
+          "winOdds": 13.0,
+          "placeOdds": 3.0,
           "tipsIndex": 75.4,
           "styleSource": "official",
           "styleRuns": 5,
@@ -1938,7 +2007,8 @@
           "lastPosGain": 2,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=2"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=2",
+          "earlyOdds": 16.0
         },
         {
           "no": 11,
@@ -1953,8 +2023,8 @@
           "rating": 45,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 8.0,
-          "placeOdds": 2.2,
+          "winOdds": 15.0,
+          "placeOdds": 4.6,
           "tipsIndex": 51.2,
           "styleSource": "official",
           "styleRuns": 3,
@@ -1964,7 +2034,8 @@
           "lastPosGain": 1,
           "lastFinishPos": 10,
           "lastRaceDate": "2026-11-04",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=5"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=5",
+          "earlyOdds": 8.0
         },
         {
           "no": 12,
@@ -1979,8 +2050,8 @@
           "rating": 41,
           "ratingDelta": -2,
           "runStyle": "前置",
-          "winOdds": 21.0,
-          "placeOdds": 5.6,
+          "winOdds": 28.0,
+          "placeOdds": 6.1,
           "tipsIndex": 59.3,
           "styleSource": "official",
           "styleRuns": 3,
@@ -1990,7 +2061,8 @@
           "lastPosGain": -1,
           "lastFinishPos": 5,
           "lastRaceDate": "2026-11-22",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/22&Racecourse=ST&RaceNo=3"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/22&Racecourse=ST&RaceNo=3",
+          "earlyOdds": 21.0
         }
       ],
       "paceSummary": {
@@ -2025,8 +2097,8 @@
           "rating": 78,
           "ratingDelta": 0,
           "runStyle": "前領",
-          "winOdds": 10.0,
-          "placeOdds": 3.3,
+          "winOdds": 9.6,
+          "placeOdds": 3.0,
           "tipsIndex": 53.8,
           "styleSource": "official",
           "styleRuns": 4,
@@ -2036,7 +2108,8 @@
           "lastPosGain": -3,
           "lastFinishPos": 5,
           "lastRaceDate": "2026-11-04",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=7"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=7",
+          "earlyOdds": 10.0
         },
         {
           "no": 2,
@@ -2051,8 +2124,8 @@
           "rating": 77,
           "ratingDelta": -1,
           "runStyle": "居中",
-          "winOdds": 19.0,
-          "placeOdds": 6.2,
+          "winOdds": 18.0,
+          "placeOdds": 3.7,
           "tipsIndex": 75.5,
           "styleSource": "official",
           "styleRuns": 3,
@@ -2062,7 +2135,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 7,
           "lastRaceDate": "2026-11-14",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=10"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=10",
+          "earlyOdds": 19.0
         },
         {
           "no": 3,
@@ -2077,8 +2151,8 @@
           "rating": 74,
           "ratingDelta": 7,
           "runStyle": "前領",
-          "winOdds": 22.0,
-          "placeOdds": 4.5,
+          "winOdds": 26.0,
+          "placeOdds": 5.6,
           "tipsIndex": 66.9,
           "styleSource": "official",
           "styleRuns": 3,
@@ -2088,7 +2162,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-08",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/08&Racecourse=ST&RaceNo=9"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/08&Racecourse=ST&RaceNo=9",
+          "earlyOdds": 22.0
         },
         {
           "no": 4,
@@ -2104,7 +2179,7 @@
           "ratingDelta": 7,
           "runStyle": "前領",
           "winOdds": 4.5,
-          "placeOdds": 1.5,
+          "placeOdds": 2.3,
           "tipsIndex": 64.4,
           "styleSource": "official",
           "styleRuns": 4,
@@ -2114,7 +2189,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=7"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=7",
+          "earlyOdds": 4.5
         },
         {
           "no": 5,
@@ -2129,8 +2205,8 @@
           "rating": 71,
           "ratingDelta": 6,
           "runStyle": "前領",
-          "winOdds": 16.0,
-          "placeOdds": 4.7,
+          "winOdds": 14.0,
+          "placeOdds": 4.1,
           "tipsIndex": 77.0,
           "styleSource": "official",
           "styleRuns": 3,
@@ -2140,7 +2216,8 @@
           "lastPosGain": 5,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-04",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=7"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=7",
+          "earlyOdds": 16.0
         },
         {
           "no": 6,
@@ -2155,8 +2232,8 @@
           "rating": 71,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 6.9,
-          "placeOdds": 2.5,
+          "winOdds": 5.8,
+          "placeOdds": 2.2,
           "tipsIndex": 62.5,
           "styleSource": "official",
           "styleRuns": 2,
@@ -2166,7 +2243,8 @@
           "lastPosGain": 7,
           "lastFinishPos": 2,
           "lastRaceDate": "2026-11-14",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=11"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=11",
+          "earlyOdds": 6.9
         },
         {
           "no": 7,
@@ -2181,8 +2259,8 @@
           "rating": 69,
           "ratingDelta": 6,
           "runStyle": "後上",
-          "winOdds": 6.5,
-          "placeOdds": 2.6,
+          "winOdds": 6.0,
+          "placeOdds": 2.3,
           "tipsIndex": 71.1,
           "styleSource": "official",
           "styleRuns": 1,
@@ -2192,7 +2270,8 @@
           "lastPosGain": 7,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-10-07",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/10/07&Racecourse=HV&RaceNo=8"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/10/07&Racecourse=HV&RaceNo=8",
+          "earlyOdds": 6.5
         },
         {
           "no": 8,
@@ -2207,7 +2286,7 @@
           "rating": 69,
           "ratingDelta": -1,
           "runStyle": "後上",
-          "winOdds": 5.2,
+          "winOdds": 5.6,
           "placeOdds": 2.4,
           "tipsIndex": 70.6,
           "styleSource": "official",
@@ -2218,7 +2297,8 @@
           "lastPosGain": 1,
           "lastFinishPos": 4,
           "lastRaceDate": "2026-11-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=8"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=8",
+          "earlyOdds": 5.2
         },
         {
           "no": 9,
@@ -2233,8 +2313,8 @@
           "rating": 66,
           "ratingDelta": -1,
           "runStyle": "後上",
-          "winOdds": 10.0,
-          "placeOdds": 3.1,
+          "winOdds": 14.0,
+          "placeOdds": 4.0,
           "tipsIndex": 73.5,
           "styleSource": "official",
           "styleRuns": 4,
@@ -2244,7 +2324,8 @@
           "lastPosGain": 3,
           "lastFinishPos": 5,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=8"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=8",
+          "earlyOdds": 10.0
         },
         {
           "no": 10,
@@ -2259,7 +2340,7 @@
           "rating": 65,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 26.0,
+          "winOdds": 29.0,
           "placeOdds": 6.6,
           "tipsIndex": 53.8,
           "styleSource": "official",
@@ -2270,7 +2351,8 @@
           "lastPosGain": -1,
           "lastFinishPos": 4,
           "lastRaceDate": "2026-11-14",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=10"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=10",
+          "earlyOdds": 26.0
         },
         {
           "no": 11,
@@ -2285,8 +2367,8 @@
           "rating": 63,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 14.0,
-          "placeOdds": 3.8,
+          "winOdds": 17.0,
+          "placeOdds": 4.3,
           "tipsIndex": 67.6,
           "styleSource": "official",
           "styleRuns": 3,
@@ -2296,7 +2378,8 @@
           "lastPosGain": 2,
           "lastFinishPos": 7,
           "lastRaceDate": "2026-11-25",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=8"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/25&Racecourse=HV&RaceNo=8",
+          "earlyOdds": 14.0
         },
         {
           "no": 12,
@@ -2311,8 +2394,8 @@
           "rating": 62,
           "ratingDelta": 0,
           "runStyle": "居中",
-          "winOdds": 23.0,
-          "placeOdds": 5.5,
+          "winOdds": 19.0,
+          "placeOdds": 4.0,
           "tipsIndex": 65.8,
           "styleSource": "official",
           "styleRuns": 4,
@@ -2322,7 +2405,8 @@
           "lastPosGain": 2,
           "lastFinishPos": 3,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=7"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=7",
+          "earlyOdds": 23.0
         }
       ],
       "paceSummary": {
@@ -2357,8 +2441,8 @@
           "rating": 80,
           "ratingDelta": 0,
           "runStyle": "前領",
-          "winOdds": 12.0,
-          "placeOdds": 4.9,
+          "winOdds": 10.0,
+          "placeOdds": 3.6,
           "tipsIndex": 59.7,
           "styleSource": "official",
           "styleRuns": 3,
@@ -2368,7 +2452,8 @@
           "lastPosGain": -7,
           "lastFinishPos": 8,
           "lastRaceDate": "2026-11-14",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=7"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/14&Racecourse=ST&RaceNo=7",
+          "earlyOdds": 12.0
         },
         {
           "no": 2,
@@ -2383,8 +2468,8 @@
           "rating": 77,
           "ratingDelta": 2,
           "runStyle": "前領",
-          "winOdds": 12.0,
-          "placeOdds": 4.8,
+          "winOdds": 16.0,
+          "placeOdds": 5.3,
           "tipsIndex": 63.5,
           "styleSource": "official",
           "styleRuns": 3,
@@ -2394,7 +2479,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 2,
           "lastRaceDate": "2026-12-02",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/02&Racecourse=HV&RaceNo=8"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/02&Racecourse=HV&RaceNo=8",
+          "earlyOdds": 12.0
         },
         {
           "no": 3,
@@ -2409,10 +2495,11 @@
           "rating": 76,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 16.0,
-          "placeOdds": 4.8,
+          "winOdds": 13.0,
+          "placeOdds": 2.8,
           "tipsIndex": 73.3,
-          "styleSource": "estimated"
+          "styleSource": "estimated",
+          "earlyOdds": 16.0
         },
         {
           "no": 4,
@@ -2428,7 +2515,7 @@
           "ratingDelta": 7,
           "runStyle": "前置",
           "winOdds": 10.0,
-          "placeOdds": 3.2,
+          "placeOdds": 2.8,
           "tipsIndex": 91.1,
           "styleSource": "official",
           "styleRuns": 3,
@@ -2438,7 +2525,8 @@
           "lastPosGain": 2,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=7"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=7",
+          "earlyOdds": 10.0
         },
         {
           "no": 5,
@@ -2453,8 +2541,8 @@
           "rating": 76,
           "ratingDelta": 2,
           "runStyle": "後上",
-          "winOdds": 2.7,
-          "placeOdds": 1.3,
+          "winOdds": 2.4,
+          "placeOdds": 1.4,
           "tipsIndex": 88.3,
           "styleSource": "official",
           "styleRuns": 1,
@@ -2464,7 +2552,8 @@
           "lastPosGain": 6,
           "lastFinishPos": 2,
           "lastRaceDate": "2026-09-09",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/09/09&Racecourse=HV&RaceNo=8"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/09/09&Racecourse=HV&RaceNo=8",
+          "earlyOdds": 2.7
         },
         {
           "no": 6,
@@ -2479,8 +2568,8 @@
           "rating": 75,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 11.0,
-          "placeOdds": 3.5,
+          "winOdds": 13.0,
+          "placeOdds": 4.4,
           "tipsIndex": 68.9,
           "styleSource": "official",
           "styleRuns": 5,
@@ -2490,7 +2579,8 @@
           "lastPosGain": 6,
           "lastFinishPos": 6,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=9"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=9",
+          "earlyOdds": 11.0
         },
         {
           "no": 7,
@@ -2505,8 +2595,8 @@
           "rating": 73,
           "ratingDelta": 2,
           "runStyle": "後上",
-          "winOdds": 7.0,
-          "placeOdds": 1.7,
+          "winOdds": 6.6,
+          "placeOdds": 1.8,
           "tipsIndex": 72.4,
           "styleSource": "official",
           "styleRuns": 3,
@@ -2516,7 +2606,8 @@
           "lastPosGain": -1,
           "lastFinishPos": 2,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=9"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=9",
+          "earlyOdds": 7.0
         },
         {
           "no": 8,
@@ -2531,8 +2622,8 @@
           "rating": 72,
           "ratingDelta": 6,
           "runStyle": "後上",
-          "winOdds": 15.0,
-          "placeOdds": 5.0,
+          "winOdds": 24.0,
+          "placeOdds": 7.4,
           "tipsIndex": 62.1,
           "styleSource": "official",
           "styleRuns": 3,
@@ -2542,7 +2633,8 @@
           "lastPosGain": 4,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=8"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=8",
+          "earlyOdds": 15.0
         },
         {
           "no": 9,
@@ -2557,8 +2649,8 @@
           "rating": 70,
           "ratingDelta": 7,
           "runStyle": "後上",
-          "winOdds": 15.0,
-          "placeOdds": 4.4,
+          "winOdds": 16.0,
+          "placeOdds": 4.5,
           "tipsIndex": 58.9,
           "styleSource": "official",
           "styleRuns": 4,
@@ -2568,7 +2660,8 @@
           "lastPosGain": 7,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-18",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=9"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/18&Racecourse=HV&RaceNo=9",
+          "earlyOdds": 15.0
         },
         {
           "no": 10,
@@ -2583,7 +2676,7 @@
           "rating": 68,
           "ratingDelta": 8,
           "runStyle": "前領",
-          "winOdds": 23.0,
+          "winOdds": 28.0,
           "placeOdds": 5.4,
           "tipsIndex": 62.8,
           "styleSource": "official",
@@ -2594,7 +2687,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-04",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=6"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=6",
+          "earlyOdds": 23.0
         },
         {
           "no": 11,
@@ -2609,8 +2703,8 @@
           "rating": 66,
           "ratingDelta": 6,
           "runStyle": "居中",
-          "winOdds": 11.0,
-          "placeOdds": 3.3,
+          "winOdds": 17.0,
+          "placeOdds": 4.3,
           "tipsIndex": 75.4,
           "styleSource": "official",
           "styleRuns": 3,
@@ -2620,7 +2714,8 @@
           "lastPosGain": 2,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-04",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=3"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/04&Racecourse=HV&RaceNo=3",
+          "earlyOdds": 11.0
         },
         {
           "no": 12,
@@ -2636,7 +2731,7 @@
           "ratingDelta": 0,
           "runStyle": "居中",
           "winOdds": 23.0,
-          "placeOdds": 5.5,
+          "placeOdds": 4.9,
           "tipsIndex": 69.9,
           "styleSource": "official",
           "styleRuns": 4,
@@ -2646,7 +2741,8 @@
           "lastPosGain": 0,
           "lastFinishPos": 4,
           "lastRaceDate": "2026-12-02",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/02&Racecourse=HV&RaceNo=8"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/02&Racecourse=HV&RaceNo=8",
+          "earlyOdds": 23.0
         }
       ],
       "paceSummary": {
@@ -2682,7 +2778,7 @@
           "ratingDelta": -2,
           "runStyle": "前領",
           "winOdds": 11.0,
-          "placeOdds": 2.6,
+          "placeOdds": 3.3,
           "tipsIndex": 69.8,
           "styleSource": "official",
           "styleRuns": 4,
@@ -2692,7 +2788,8 @@
           "lastPosGain": -6,
           "lastFinishPos": 7,
           "lastRaceDate": "2026-11-08",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/08&Racecourse=ST&RaceNo=8"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/08&Racecourse=ST&RaceNo=8",
+          "earlyOdds": 11.0
         },
         {
           "no": 2,
@@ -2707,7 +2804,7 @@
           "rating": 90,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 6.7,
+          "winOdds": 5.9,
           "placeOdds": 2.3,
           "tipsIndex": 75.3,
           "styleSource": "official",
@@ -2718,7 +2815,8 @@
           "lastPosGain": 2,
           "lastFinishPos": 5,
           "lastRaceDate": "2026-11-08",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/08&Racecourse=ST&RaceNo=8"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/08&Racecourse=ST&RaceNo=8",
+          "earlyOdds": 6.7
         },
         {
           "no": 3,
@@ -2733,8 +2831,8 @@
           "rating": 84,
           "ratingDelta": 1,
           "runStyle": "後上",
-          "winOdds": 7.3,
-          "placeOdds": 2.6,
+          "winOdds": 8.7,
+          "placeOdds": 2.5,
           "tipsIndex": 69.1,
           "styleSource": "official",
           "styleRuns": 5,
@@ -2744,7 +2842,8 @@
           "lastPosGain": 8,
           "lastFinishPos": 2,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=9"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=9",
+          "earlyOdds": 7.3
         },
         {
           "no": 4,
@@ -2759,8 +2858,8 @@
           "rating": 84,
           "ratingDelta": 6,
           "runStyle": "後上",
-          "winOdds": 7.9,
-          "placeOdds": 3.1,
+          "winOdds": 9.2,
+          "placeOdds": 2.4,
           "tipsIndex": 75.5,
           "styleSource": "official",
           "styleRuns": 4,
@@ -2770,7 +2869,8 @@
           "lastPosGain": 2,
           "lastFinishPos": 1,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=8"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=8",
+          "earlyOdds": 7.9
         },
         {
           "no": 5,
@@ -2785,8 +2885,8 @@
           "rating": 83,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 4.9,
-          "placeOdds": 1.8,
+          "winOdds": 4.5,
+          "placeOdds": 1.7,
           "tipsIndex": 67.0,
           "styleSource": "official",
           "styleRuns": 1,
@@ -2796,7 +2896,8 @@
           "lastPosGain": 5,
           "lastFinishPos": 3,
           "lastRaceDate": "2026-11-22",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/22&Racecourse=ST&RaceNo=11"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/22&Racecourse=ST&RaceNo=11",
+          "earlyOdds": 4.9
         },
         {
           "no": 6,
@@ -2811,7 +2912,7 @@
           "rating": 82,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 16.0,
+          "winOdds": 20.0,
           "placeOdds": 5.7,
           "tipsIndex": 50.6,
           "styleSource": "official",
@@ -2822,7 +2923,8 @@
           "lastPosGain": 2,
           "lastFinishPos": 10,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=9"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=9",
+          "earlyOdds": 16.0
         },
         {
           "no": 7,
@@ -2837,8 +2939,8 @@
           "rating": 82,
           "ratingDelta": -2,
           "runStyle": "前領",
-          "winOdds": 9.6,
-          "placeOdds": 3.5,
+          "winOdds": 10.0,
+          "placeOdds": 3.3,
           "tipsIndex": 58.9,
           "styleSource": "official",
           "styleRuns": 5,
@@ -2848,7 +2950,8 @@
           "lastPosGain": 6,
           "lastFinishPos": 4,
           "lastRaceDate": "2026-11-29",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/29&Racecourse=ST&RaceNo=7"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/29&Racecourse=ST&RaceNo=7",
+          "earlyOdds": 9.6
         },
         {
           "no": 8,
@@ -2863,8 +2966,8 @@
           "rating": 82,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 15.0,
-          "placeOdds": 5.2,
+          "winOdds": 21.0,
+          "placeOdds": 6.7,
           "tipsIndex": 74.7,
           "styleSource": "official",
           "styleRuns": 1,
@@ -2874,7 +2977,8 @@
           "lastPosGain": -1,
           "lastFinishPos": 12,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=9"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=9",
+          "earlyOdds": 15.0
         },
         {
           "no": 9,
@@ -2889,8 +2993,8 @@
           "rating": 81,
           "ratingDelta": 1,
           "runStyle": "後上",
-          "winOdds": 8.0,
-          "placeOdds": 2.5,
+          "winOdds": 5.5,
+          "placeOdds": 2.7,
           "tipsIndex": 66.1,
           "styleSource": "official",
           "styleRuns": 3,
@@ -2900,7 +3004,8 @@
           "lastPosGain": 7,
           "lastFinishPos": 2,
           "lastRaceDate": "2026-11-01",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/01&Racecourse=HV&RaceNo=9"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/01&Racecourse=HV&RaceNo=9",
+          "earlyOdds": 8.0
         },
         {
           "no": 10,
@@ -2915,8 +3020,8 @@
           "rating": 81,
           "ratingDelta": -2,
           "runStyle": "後上",
-          "winOdds": 21.0,
-          "placeOdds": 6.1,
+          "winOdds": 20.0,
+          "placeOdds": 5.2,
           "tipsIndex": 51.0,
           "styleSource": "official",
           "styleRuns": 2,
@@ -2926,7 +3031,8 @@
           "lastPosGain": -3,
           "lastFinishPos": 7,
           "lastRaceDate": "2026-11-22",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/22&Racecourse=ST&RaceNo=6"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/22&Racecourse=ST&RaceNo=6",
+          "earlyOdds": 21.0
         },
         {
           "no": 11,
@@ -2941,8 +3047,8 @@
           "rating": 80,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 20.0,
-          "placeOdds": 6.4,
+          "winOdds": 24.0,
+          "placeOdds": 5.5,
           "tipsIndex": 73.2,
           "styleSource": "official",
           "styleRuns": 4,
@@ -2952,7 +3058,8 @@
           "lastPosGain": -1,
           "lastFinishPos": 8,
           "lastRaceDate": "2026-11-11",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=9"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/11&Racecourse=HV&RaceNo=9",
+          "earlyOdds": 20.0
         },
         {
           "no": 12,
@@ -2967,8 +3074,8 @@
           "rating": 80,
           "ratingDelta": 0,
           "runStyle": "後上",
-          "winOdds": 16.0,
-          "placeOdds": 5.0,
+          "winOdds": 20.0,
+          "placeOdds": 5.9,
           "tipsIndex": 57.0,
           "styleSource": "official",
           "styleRuns": 1,
@@ -2978,7 +3085,8 @@
           "lastPosGain": -2,
           "lastFinishPos": 11,
           "lastRaceDate": "2026-11-22",
-          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/22&Racecourse=ST&RaceNo=10"
+          "lastRaceUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/11/22&Racecourse=ST&RaceNo=10",
+          "earlyOdds": 16.0
         }
       ],
       "paceSummary": {
