@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-12-09 15:40",
+  "generatedAt": "2026-12-09 17:02",
   "version": "v4.2.3",
   "disciplineReady": false,
   "totals": {
     "completedMeetings": 2,
     "targetMeetings": 3,
     "totalRaces": 20,
-    "nonClass5Races": 16,
+    "nonClass5Races": 17,
     "top1Wins": 4,
-    "top1Places": 10,
-    "top1WinStake": 160.0,
+    "top1Places": 11,
+    "top1WinStake": 170.0,
     "top1WinReturn": 130.5,
-    "top1PlaceStake": 160.0,
-    "top1PlaceReturn": 154.0,
-    "smartDrop20Count": 25,
+    "top1PlaceStake": 170.0,
+    "top1PlaceReturn": 172.0,
+    "smartDrop20Count": 26,
     "smartDrop20Wins": 7,
-    "smartDrop20Places": 14,
+    "smartDrop20Places": 15,
     "smartDrop20WinReturn": 445.0,
-    "drifter20Count": 86,
+    "drifter20Count": 90,
     "drifter20Wins": 1,
     "drifter20Places": 10,
     "surfaceStyle": {
       "草地": {
         "前領/前置": 5,
         "居中": 5,
-        "後上": 3
+        "後上": 4
       },
       "泥地": {
         "前領/前置": 4,
@@ -34,14 +34,14 @@
     },
     "drawZones": {
       "內檔(1-5)": 8,
-      "中檔(6-8)": 8,
+      "中檔(6-8)": 9,
       "外檔(9-14)": 3
     },
-    "top1WinRate": 25.0,
-    "top1PlaceRate": 62.5,
-    "top1WinROI": -18.4,
-    "top1PlaceROI": -3.8,
-    "smartDrop20WinROI": 78.0
+    "top1WinRate": 23.5,
+    "top1PlaceRate": 64.7,
+    "top1WinROI": -23.2,
+    "top1PlaceROI": 1.2,
+    "smartDrop20WinROI": 71.2
   },
   "meetings": [
     {
@@ -51,12 +51,12 @@
       "venueCode": "HV",
       "track": "草地（B）",
       "totalRaces": 9,
-      "nonClass5Races": 7,
+      "nonClass5Races": 8,
       "top1Wins": 2,
-      "top1Places": 3,
-      "top3WinnerHits": 5,
-      "winROI": -24.3,
-      "placeROI": -41.4,
+      "top1Places": 4,
+      "top3WinnerHits": 6,
+      "winROI": -33.8,
+      "placeROI": -26.2,
       "parlay2Summary": "1勝/2入位 (共2關)",
       "sixUpHits": "2/6",
       "raceComparisons": [
@@ -841,14 +841,14 @@
           "course": "B",
           "isClass5": false,
           "is2000m": false,
-          "scoreGap": 8.2,
+          "scoreGap": 8.1,
           "parlayRole": "",
           "sixUp": {
             "isDouble": false,
             "primary": {
               "no": 9,
               "name": "一定超",
-              "finishPos": null
+              "finishPos": 3
             },
             "backup": null,
             "hit": false
@@ -858,41 +858,78 @@
               "rank": 1,
               "no": 9,
               "name": "一定超",
-              "score": 74.1,
+              "score": 74.3,
               "odds": 5.6,
               "dropPct": 30.0,
-              "finishPos": null,
+              "finishPos": 3,
               "winDiv": null,
-              "placeDiv": null
+              "placeDiv": 18.0
             },
             {
               "rank": 2,
               "no": 5,
               "name": "天道鐵驥",
-              "score": 65.9,
+              "score": 66.2,
               "odds": 4.5,
               "dropPct": 8.2,
-              "finishPos": null,
-              "winDiv": null,
-              "placeDiv": null
+              "finishPos": 1,
+              "winDiv": 54.0,
+              "placeDiv": 23.0
             },
             {
               "rank": 3,
               "no": 2,
               "name": "極光之子",
-              "score": 60.8,
+              "score": 61.0,
               "odds": 5.8,
               "dropPct": 13.4,
-              "finishPos": null,
+              "finishPos": 4,
               "winDiv": null,
               "placeDiv": null
             }
           ],
-          "officialTop3": [],
+          "officialTop3": [
+            {
+              "pos": 1,
+              "no": 5,
+              "name": "天道鐵驥",
+              "draw": 7,
+              "odds": 5.4,
+              "style": "後上",
+              "aiRank": 2,
+              "dropPct": 8.2,
+              "winDiv": 54.0,
+              "placeDiv": 23.0
+            },
+            {
+              "pos": 2,
+              "no": 4,
+              "name": "幸運派彩",
+              "draw": 3,
+              "odds": 5.2,
+              "style": "後上",
+              "aiRank": 4,
+              "dropPct": -15.2,
+              "winDiv": null,
+              "placeDiv": 18.5
+            },
+            {
+              "pos": 3,
+              "no": 9,
+              "name": "一定超",
+              "draw": 6,
+              "odds": 4.7,
+              "style": "居中",
+              "aiRank": 1,
+              "dropPct": 30.0,
+              "winDiv": null,
+              "placeDiv": 18.0
+            }
+          ],
           "top1Win": false,
-          "top1Place": false,
-          "top3HitWinner": false,
-          "top3HitCount": 0,
+          "top1Place": true,
+          "top3HitWinner": true,
+          "top3HitCount": 2,
           "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/09&Racecourse=HV&RaceNo=9"
         }
       ]
