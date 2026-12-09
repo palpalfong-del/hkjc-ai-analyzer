@@ -4,7 +4,7 @@
   "venue": "跑馬地夜賽 (HV)",
   "venueCode": "HV",
   "track": "草地（B）",
-  "stageLabel": "✅ 官方賽果已核對（2026-12-09 15:22 · 含沿途走位與實際派彩）",
+  "stageLabel": "✅ 官方賽果已核對（2026-12-09 15:25 · 含沿途走位與實際派彩）",
   "oddsOpenRaces": 9,
   "totalRaces": 9,
   "fetchedAt": "2026-12-09 12:16",
@@ -4143,5 +4143,5 @@
     }
   ],
   "hasOfficialResults": true,
-  "resultsFetchedAt": "2026-12-09 15:22"
+  "resultsFetchedAt": "2026-12-09 15:25"
 }
