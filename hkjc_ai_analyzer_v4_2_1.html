@@ -2375,11 +2375,15 @@
 
       function renderRacesTab(analysis) {
         const container = document.getElementById('tab-races');
+        const prevStrip = container.querySelector('.race-strip');
+        const prevScrollLeft = prevStrip ? prevStrip.scrollLeft : null;
+        const prevActiveRace = container.dataset.renderedRaceNo ? Number(container.dataset.renderedRaceNo) : null;
         const currentRace = analysis.races.find(r => r.raceNo === state.activeRaceNo) || analysis.races[0];
         if (!currentRace) {
           container.innerHTML = '<div class="card">暫無賽事資料。</div>';
           return;
         }
+        container.dataset.renderedRaceNo = String(currentRace.raceNo);
 
         const sixLeg = analysis.sixUpLegs.find(l => l.race.raceNo === currentRace.raceNo);
         const stripHtml = `<div class="race-strip">` + analysis.races.map(r => {
@@ -2669,6 +2673,19 @@
             ${asideHtml}
           </div>
         `;
+
+        const newStrip = container.querySelector('.race-strip');
+        if (newStrip) {
+          if (prevScrollLeft !== null && prevActiveRace === currentRace.raceNo) {
+            newStrip.scrollLeft = prevScrollLeft;
+          } else {
+            const activePill = newStrip.querySelector('.race-pill.active');
+            if (activePill) {
+              const targetLeft = activePill.offsetLeft - (newStrip.clientWidth / 2) + (activePill.offsetWidth / 2);
+              newStrip.scrollLeft = Math.max(0, targetLeft);
+            }
+          }
+        }
       }
 
       function renderBetsTab(analysis) {
