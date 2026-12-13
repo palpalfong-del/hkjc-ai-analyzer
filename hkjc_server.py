@@ -20,6 +20,7 @@ import datetime
 import gzip
 import html as html_lib
 import json
+import math
 import os
 import re
 import sys
@@ -1130,8 +1131,56 @@ def parse_sectional_times(date_slash: str, race_no: int) -> dict:
     return out
 
 
-def score_race_v421(race: dict) -> list:
-    """Exact Python mirror of HKJC Quant Engine v4.5 for objective backtesting."""
+# v4.5-fixed: weights mirror ENGINE_V45 in index.html (code values are the
+# backtested ones; engine_config_v4_5.json is aligned to these).
+ENGINE_V45 = {
+    "light_weight_multiplier": 1.25, "light_weight_max_lbs": 122,
+    "hv_inside_draw_bonus": 3, "hv_on_pace_bonus": 2, "hv_wide_closer_penalty": -4,
+    "golden_box_bonus": 3, "golden_box_course": "A+3", "golden_box_dist": (1200, 1600),
+    "tactical_jockey_bonus": 1.5, "drift_veto_pct": -20,
+    "six_up_unit": 10, "six_up_default_budget": 120,
+    "solo_score_gap_min": 15, "solo_rating_gap_min": 15,
+}
+
+
+def _race_class_num(race: dict) -> int:
+    try:
+        n = int(race.get("raceClass") or 0)
+    except (TypeError, ValueError):
+        n = 0
+    if 1 <= n <= 5:
+        return n
+    label = str(race.get("classLabel") or "")
+    for k, v in (("一", 1), ("二", 2), ("三", 3), ("四", 4), ("五", 5)):
+        if k + "班" in label:
+            return v
+    m = re.search(r"class\s*([1-5])", label, re.I)
+    return int(m.group(1)) if m else 0
+
+
+def _pace_code(race: dict, horses: list) -> str:
+    ps = race.get("paceSummary") or {}
+    if ps.get("code"):
+        return ps["code"]
+    styled = [h for h in horses if h.get("runStyle")]
+    if len(styled) < max(4, len(horses) * 0.5):
+        return "unknown"
+    leaders = sum(1 for h in styled if h.get("runStyle") in ("前領", "領放"))
+    on_pace = sum(1 for h in styled if h.get("runStyle") == "前置")
+    if leaders >= 3 or leaders + on_pace >= 6:
+        return "fast"
+    if leaders <= 1 and leaders + on_pace <= 3:
+        return "slow"
+    return "normal"
+
+
+def score_race_v421(race: dict, meeting: dict = None, manual_signals: dict = None) -> list:
+    """Exact Python mirror of HKJC Quant Engine v4.5-fixed for objective backtesting.
+
+    meeting: parent meeting dict (venue/venueCode live there, not on race).
+    manual_signals: {horse_no: {doubleGreen/placeGreen/worldPool: bool}} -
+    lamp signals have no data feed, so they are manual flags only, no score.
+    """
     horses = [h for h in (race.get("horses") or []) if not h.get("scratched")]
     if not horses:
         return []
@@ -1139,11 +1188,21 @@ def score_race_v421(race: dict) -> list:
     inv_sum = sum((1.0 / float(h["winOdds"])) for h in horses if float(h.get("winOdds") or 0) > 0) or 1.0
     surface = str(race.get("surface") or "")
     is_awt = "泥" in surface
-    venue_str = str(race.get("venue") or "")
-    is_hv = "跑馬地" in venue_str or "HV" in venue_str.upper()
+    # v4.5-fixed bug#2: venue lives on the meeting (venue/venueCode), not race.
+    venue_src = meeting or race
+    venue_str = str(venue_src.get("venue") or "")
+    is_hv = "跑馬地" in venue_str or str(venue_src.get("venueCode") or "").upper() == "HV"
     dist = int(race.get("distance") or 1200)
-    cls_str = str(race.get("class") or "")
-    is_handicap_c234 = any(k in cls_str for k in ("二班", "三班", "四班", "Class 2", "Class 3", "Class 4"))
+    # v4.5-fixed bug#1: class field is raceClass/classLabel, not "class".
+    class_num = _race_class_num(race)
+    is_handicap_c234 = 2 <= class_num <= 4
+    is_graded = class_num == 1 or "一級" in str(race.get("classLabel") or "")
+    pace_code = _pace_code(race, horses)
+    rated = sorted([h for h in horses if float(h.get("rating") or 0) > 0],
+                   key=lambda h: -float(h.get("rating") or 0))
+    rating_leader_no = rated[0]["no"] if rated else None
+    rating_gap = (float(rated[0]["rating"]) - float(rated[1]["rating"])) if len(rated) >= 2 else 0.0
+    manual_signals = manual_signals or {}
 
     by_tips = sorted(horses, key=lambda h: (-float(h.get("tipsIndex") or 0), float(h.get("winOdds") or 99)))
     by_odds = sorted(horses, key=lambda h: (float(h.get("winOdds") or 99), -float(h.get("tipsIndex") or 0)))
@@ -1175,8 +1234,8 @@ def score_race_v421(race: dict) -> list:
 
         wt = float(h.get("weight") or 126)
         light_wt = min(7.0, (124.0 - wt) * 0.75) if wt <= 122 else 0.0
-        if is_handicap_c234 and wt <= 122:
-            light_wt *= 1.25  # v4.5 Handicap Light-Weight Lock multiplier
+        if is_handicap_c234 and wt <= ENGINE_V45["light_weight_max_lbs"]:
+            light_wt *= ENGINE_V45["light_weight_multiplier"]
         age = int(h.get("age") or 5)
         starts = int(h.get("starts") if h.get("starts") is not None else 12)
         qual = 4.0 if (age <= 4 and starts <= 10) else 0.0
@@ -1204,25 +1263,31 @@ def score_race_v421(race: dict) -> list:
         draw = int(h.get("draw") or 0)
         awt_pace_bonus = 3.0 if (is_awt and run_style in ("領放", "前置", "前領")) else 0.0
 
-        # v4.5 Track & Pace Branching
+        # v4.5 Track & Pace Branching (bug#3: golden box = ST A+3, 前置 only;
+        # "守好位" is not a real runStyle value. Missing course -> fallback apply.)
+        course_str = str(race.get("course") or "").strip()
+        golden_course_ok = (not course_str) or course_str == ENGINE_V45["golden_box_course"]
+        golden_box = False
         track_pace_bonus = 0.0
         if not is_awt:
             if is_hv:
                 if 1 <= draw <= 4:
-                    track_pace_bonus += 3.0
+                    track_pace_bonus += ENGINE_V45["hv_inside_draw_bonus"]
                 if run_style in ("領放", "前置", "前領"):
-                    track_pace_bonus += 2.0
+                    track_pace_bonus += ENGINE_V45["hv_on_pace_bonus"]
                 elif draw >= 10 and run_style == "後上":
-                    track_pace_bonus -= 4.0
-            else:
-                if 1200 <= dist <= 1600 and run_style in ("前置", "守好位"):
-                    track_pace_bonus += 3.0  # Golden Box Pace Bonus
+                    track_pace_bonus += ENGINE_V45["hv_wide_closer_penalty"]
+            elif golden_course_ok and ENGINE_V45["golden_box_dist"][0] <= dist <= ENGINE_V45["golden_box_dist"][1] and run_style == "前置":
+                track_pace_bonus += ENGINE_V45["golden_box_bonus"]
+                golden_box = True
 
         # v4.5 Dynamic Jockey Edge (ST tactical)
         jockey = str(h.get("jockey") or "")
-        jockey_bonus = 1.5 if (not is_hv and not is_awt and any(j in jockey for j in ("巴度", "艾兆禮", "麥文堅"))) else 0.0
+        jockey_bonus = ENGINE_V45["tactical_jockey_bonus"] if (not is_hv and not is_awt and any(j in jockey for j in ("巴度", "艾兆禮", "麥文堅"))) else 0.0
 
-        total = round(base_score + tips_bonus + div_bonus + light_wt + qual + early_bonus + awt_pace_bonus + track_pace_bonus + jockey_bonus, 1)
+        # JS Math.round is half-up; Python round() is banker's - match JS exactly
+        _raw = base_score + tips_bonus + div_bonus + light_wt + qual + early_bonus + awt_pace_bonus + track_pace_bonus + jockey_bonus
+        total = math.floor(_raw * 10 + 0.5) / 10
         is_outer_closer = int(h.get("draw") or 0) >= 8 and h.get("runStyle") in ("後上", "居中")
         anti_aff = total
         if wt <= 120:
@@ -1236,6 +1301,35 @@ def score_race_v421(race: dict) -> list:
         if drop_pct is not None and drop_pct <= -20:
             anti_aff -= 12.0  # Do not waste Six Up anti-upset pick on cold drifters
 
+        # v4.5-fixed banker-eligibility flags (mirror of index.html, not score)
+        manual = manual_signals.get(no) or {}
+        flags = []
+        if drop_pct is not None and drop_pct <= ENGINE_V45["drift_veto_pct"]:
+            flags.append("drift_veto")
+        is_closer = run_style == "後上"
+        if is_closer and pace_code != "fast":
+            flags.append("closer_pace_unconfirmed" if pace_code == "unknown" else "deep_closer_no_solo")
+        if dist >= 2000 and is_closer:
+            flags.append("stayer_closer_no_solo")
+        if manual.get("worldPool") and dist >= 2000 and is_closer:
+            flags.append("world_pool_stayer_no_anchor")
+        recent_placed = any(p <= 3 for p in form_nums[:4])
+        if is_handicap_c234 and wt <= ENGINE_V45["light_weight_max_lbs"] and recent_placed and not is_closer:
+            flags.append("light_lock")
+        if is_graded and no == rating_leader_no and float(h.get("rating") or 0) > 0:
+            flags.append("intl_rating_leader")
+        if is_graded and 2000 <= dist <= 2400 and wt <= 122 and age <= 3:
+            flags.append("young_allowance")
+        if manual.get("doubleGreen"):
+            flags.append("manual_double_green")
+        if manual.get("placeGreen"):
+            flags.append("place_q_anchor")
+        if manual.get("worldPool"):
+            flags.append("manual_world_pool")
+        solo_blocked = any(f in flags for f in (
+            "drift_veto", "deep_closer_no_solo", "closer_pace_unconfirmed",
+            "stayer_closer_no_solo", "world_pool_stayer_no_anchor"))
+
         scored.append(
             {
                 **h,
@@ -1243,11 +1337,80 @@ def score_race_v421(race: dict) -> list:
                 "tipsRank": tips_rank,
                 "dropPct": drop_pct,
                 "antiUpsetAffinity": anti_aff,
+                "bankerFlags": flags,
+                "soloBlocked": solo_blocked,
+                "goldenBox": golden_box,
+                "paceCode": pace_code,
+                "ratingGap": rating_gap,
+                "ratingLeaderNo": rating_leader_no,
             }
         )
 
     scored.sort(key=lambda x: (-x["totalScore"], float(x.get("winOdds") or 99)))
     return scored
+
+
+def six_up_legs_v45(evaluated_races: list, budget: float = None) -> list:
+    """Mirror of index.html Six Up v4.5-fixed allocation.
+
+    evaluated_races: [{raceNo, distance, chaos, gap, scored}] for last 6 races.
+    Returns [{raceNo, selections:[horse...], soloOk, combos}] per leg.
+    """
+    budget = budget or ENGINE_V45["six_up_default_budget"]
+    max_combos = max(1, int(budget // ENGINE_V45["six_up_unit"]))
+    plans = []
+    for x in evaluated_races[-6:]:
+        scored = x["scored"]
+        primary = scored[0] if scored else None
+        candidates = sorted(
+            [h for h in scored[1:7] if "drift_veto" not in (h.get("bankerFlags") or [])],
+            key=lambda h: -h["antiUpsetAffinity"])
+        solo_ok = bool(primary and not primary.get("soloBlocked")
+                       and x.get("gap", 0) >= ENGINE_V45["solo_score_gap_min"]
+                       and (_race_class_num(x) != 1
+                            or (primary["no"] == primary.get("ratingLeaderNo")
+                                and (primary.get("ratingGap") or 0) >= ENGINE_V45["solo_rating_gap_min"])))
+        plans.append({"x": x, "primary": primary, "candidates": candidates,
+                      "soloOk": solo_ok, "selections": [primary] if primary else []})
+
+    def combos():
+        p = 1
+        for pl in plans:
+            p *= max(1, len(pl["selections"]))
+        return p
+
+    def add(plan, horse):
+        if not horse or any(h["no"] == horse["no"] for h in plan["selections"]):
+            return False
+        if combos() * (len(plan["selections"]) + 1) / max(1, len(plan["selections"])) > max_combos:
+            return False
+        plan["selections"].append(horse)
+        return True
+
+    for plan in plans:
+        x = plan["x"]
+        if plan["primary"] and plan["primary"].get("soloBlocked") and plan["candidates"]:
+            add(plan, plan["candidates"][0])
+        if int(x.get("distance") or 0) >= 2000 and not any(
+                h.get("runStyle") in ("前領", "領放", "前置") for h in plan["selections"]):
+            nxt = next((h for h in plan["candidates"]
+                        if h.get("runStyle") in ("前領", "領放", "前置")), None)
+            add(plan, nxt or (plan["candidates"][0] if plan["candidates"] else None))
+        lock = next((h for h in x["scored"][:3] if "light_lock" in (h.get("bankerFlags") or [])), None)
+        if lock:
+            add(plan, lock)
+    for plan in sorted(plans, key=lambda p: -p["x"].get("chaos", 0)):
+        guard = 0
+        while not plan["soloOk"] and len(plan["selections"]) < 3 and guard < 3:
+            guard += 1
+            nxt = next((h for h in plan["candidates"]
+                        if all(s["no"] != h["no"] for s in plan["selections"])), None)
+            if not nxt or not add(plan, nxt):
+                break
+            if len(plan["selections"]) >= 2 and plan["x"].get("chaos", 0) < 45:
+                break
+    return [{"raceNo": p["x"]["raceNo"], "selections": p["selections"],
+             "soloOk": p["soloOk"], "combos": combos()} for p in plans]
 
 
 def rebuild_backtest_summary() -> dict:
@@ -1304,7 +1467,7 @@ def rebuild_backtest_summary() -> dict:
         evaluated_races = []
 
         for r in m_races:
-            scored = score_race_v421(r)
+            scored = score_race_v421(r, meeting=m)
             if not scored:
                 continue
             top1 = scored[0]
@@ -1377,6 +1540,7 @@ def rebuild_backtest_summary() -> dict:
             evaluated_races.append(
                 {
                     "raceNo": r["raceNo"],
+                    "raceClass": r.get("raceClass"),
                     "classLabel": r.get("classLabel", ""),
                     "distance": int(r.get("distance") or 0),
                     "surface": r.get("surface", ""),
@@ -1401,17 +1565,14 @@ def rebuild_backtest_summary() -> dict:
         p2_wins = sum(1 for x in p2 if x["scored"][0].get("finishPos") == 1)
 
         last6 = evaluated_races[-6:]
-        dbl_nos = set(x["raceNo"] for x in sorted(last6, key=lambda x: -x["chaos"])[:2])
+        six_legs = {leg["raceNo"]: leg for leg in six_up_legs_v45(evaluated_races)}
         six_hits = 0
         six_by_rno = {}
         for x in last6:
             p1 = x["scored"][0]
-            backup = None
-            picks = [p1]
-            is_dbl = x["raceNo"] in dbl_nos and len(x["scored"]) > 1
-            if is_dbl:
-                backup = sorted(x["scored"][1:7], key=lambda h: -h["antiUpsetAffinity"])[0]
-                picks.append(backup)
+            picks = six_legs[x["raceNo"]]["selections"] or [p1]
+            backup = picks[1] if len(picks) > 1 else None
+            is_dbl = len(picks) >= 2
             leg_hit = any((pk.get("finishPos") or 99) <= 2 for pk in picks)
             if leg_hit:
                 six_hits += 1
@@ -1533,7 +1694,7 @@ def rebuild_backtest_summary() -> dict:
 
     summary = {
         "generatedAt": datetime.datetime.now().strftime("%Y-%m-%d %H:%M"),
-        "version": "v4.2.3",
+        "version": "v4.5-fixed",
         "disciplineReady": totals["completedMeetings"] >= 3,
         "totals": {
             **totals,
@@ -1570,7 +1731,7 @@ def rebuild_backtest_summary() -> dict:
         f"- **頭馬檔位分佈**：內檔 (1–5) `{t['drawZones']['內檔(1-5)']}`｜中檔 (6–8) `{t['drawZones']['中檔(6-8)']}`｜外檔 (9–14) `{t['drawZones']['外檔(9-14)']}`",
         "",
         "## 三、各賽日實戰紀錄",
-        "| 日期 | 場地 | 場數 (非五班) | Top-1 獨贏/位置 | 獨贏 ROI | 位置 ROI | 穩陣 2 串 1 | $40 六環彩 |",
+        "| 日期 | 場地 | 場數 (非五班) | Top-1 獨贏/位置 | 獨贏 ROI | 位置 ROI | 穩陣 2 串 1 | 六環彩($120) |",
         "|---|---|---|---|---|---|---|---|",
     ]
     for mr in meeting_rows:

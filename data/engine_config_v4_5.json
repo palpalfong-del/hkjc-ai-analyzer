@@ -1,18 +1,35 @@
 {
-  "engine_version": "4.5.0",
+  "engine_version": "4.5.0-fixed",
   "calibrated_date": "2026-12-13",
   "track_profiles": {
     "ST_TURF_A_PLUS_3": {
       "wide_draw_penalty_10_to_14": 0.0,
-      "preferred_running_position_1200_1600": [2, 3, 4, 5],
+      "preferred_running_position_1200_1600": [
+        2,
+        3,
+        4,
+        5
+      ],
       "deep_closer_solo_banker_allowed": false,
       "soft_to_yielding_light_weight_threshold_lbs": 122,
-      "light_weight_bonus_multiplier": 1.25
+      "light_weight_bonus_multiplier": 1.25,
+      "golden_box_bonus": 3,
+      "golden_box_distance_m": [
+        1200,
+        1600
+      ],
+      "golden_box_style": "前置 (positions 2-5 proxy; 前領 is position 1, excluded)",
+      "course_fallback": "if course missing, apply and flag 待確認"
     },
     "HV_TURF": {
-      "inside_draw_bonus_1_to_4": 1.20,
-      "wide_draw_penalty_10_to_12": -0.25,
-      "preferred_running_position": [1, 2, 3]
+      "inside_draw_bonus_1_to_4": 3,
+      "on_pace_bonus": 2,
+      "wide_draw_closer_penalty_10_plus": -4,
+      "preferred_running_position": [
+        1,
+        2,
+        3
+      ]
     }
   },
   "distance_risk_filters": {
@@ -22,23 +39,48 @@
     "require_pace_setter_or_stalker": true
   },
   "odds_and_pool_signals": {
-    "overnight_drift_veto_threshold": -0.20,
+    "overnight_drift_veto_threshold": -0.2,
     "double_green_signal_weight": 1.35,
-    "place_only_green_signal_strategy": "PLACE_Q_ANCHOR",
+    "place_only_green_signal_strategy": "PLACE_Q_ANCHOR (manual flag)",
     "world_pool_rules": {
       "each_way_place_compression_discount": true,
       "disable_solo_anchor_for_stayer_closers": true
-    }
+    },
+    "double_green_status": "MANUAL FLAG ONLY - no lamp feed, weight not applied to score until validated",
+    "manual_signals": [
+      "doubleGreen",
+      "placeGreen",
+      "worldPool"
+    ]
   },
   "jockey_weights": {
-    "tier_1_power": ["潘頓", "麥道朗", "莫雷拉"],
-    "tier_1_tactical_st_straight": ["巴度", "艾兆禮", "麥文堅"]
+    "tier_1_power": [
+      "潘頓",
+      "麥道朗",
+      "莫雷拉"
+    ],
+    "tier_1_tactical_st_straight": [
+      "巴度",
+      "艾兆禮",
+      "麥文堅"
+    ]
   },
   "six_up_allocation": {
     "target_budget_hkd": 120,
     "unit_bet_hkd": 10,
     "max_combinations": 12,
     "solo_banker_rating_gap_min": 15,
-    "lock_handicap_light_weight_picks": true
+    "lock_handicap_light_weight_picks": true,
+    "solo_score_gap_min": 15,
+    "note": "solo only if score gap>=15 (graded also rating gap>=15 + rating leader) and primary not flag-blocked; greedy coverage to budget cap"
+  },
+  "_note": "v4.5-fixed: numbers aligned to CODE values (ENGINE_V45 in index.html/hkjc_server.py), because code values are the ones actually backtested; previous config HV +1.20/-0.25 never ran. Config is documentation mirror, code is source of truth.",
+  "banker_flags": {
+    "drift_veto": "drop<=-20% no solo",
+    "deep_closer_no_solo": "後上 + pace slow/normal (paceSummary or style counts; unknown=待確認)",
+    "stayer_closer_no_solo": "2000m+ 後上",
+    "light_lock": "C2-4 <=122lb + placed last4 + non-closer (proxy; same class/dist history not in feed)",
+    "intl_rating_leader": "graded top rating",
+    "young_allowance": "graded 2000-2400m age<=3 <=122lb"
   }
 }

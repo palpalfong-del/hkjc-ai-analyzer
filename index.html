@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
   <title>香港賽馬 AI 統一分析器 v4.5 · iPhone / iPad 多頁實戰版</title>
-  <meta name="description" content="香港賽馬 AI 量化分析系統 v4.5：專為 iPhone 與 iPad 優化之多頁式賽馬分析器，整合 ST 統一評分、聰明錢落飛雷達、分段步速、天文台天氣掛牌、過關與 $40 六環彩。" />
+  <meta name="description" content="香港賽馬 AI 量化分析系統 v4.5：專為 iPhone 與 iPad 優化之多頁式賽馬分析器，整合 ST 統一評分、聰明錢落飛雷達、分段步速、天文台天氣掛牌、過關與六環彩 ($120)。" />
   <!-- PWA & iOS Home Screen App Icon -->
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" id="meta-theme-color" content="#111921" />
@@ -1155,7 +1155,7 @@
         <nav class="sidebar-nav" id="sidebar-tabs" role="tablist">
           <button class="side-tab active" data-tab="races"><span class="side-tab-left"><span>🏇</span><span>逐場排位與評分</span></span></button>
           <button class="side-tab" data-tab="radar"><span class="side-tab-left"><span>📉</span><span>聰明錢落飛雷達</span></span><span class="side-badge hidden" id="side-radar-badge">0</span></button>
-          <button class="side-tab" data-tab="bets"><span class="side-tab-left"><span>🎯</span><span>過關與 $40 六環彩</span></span></button>
+          <button class="side-tab" data-tab="bets"><span class="side-tab-left"><span>🎯</span><span>過關與六環彩 ($120)</span></span></button>
           <button class="side-tab" data-tab="review"><span class="side-tab-left"><span>📊</span><span>覆盤與全季大數據</span></span></button>
           <button class="side-tab" data-tab="workflow"><span class="side-tab-left"><span>⚙️</span><span>設定與數據流程</span></span></button>
         </nav>
@@ -1553,6 +1553,9 @@
         activeRaceNo: 5,
         // Map: `${meetingId}_R${raceNo}_H${horseNo}` -> boolean
         liveDrops: {},
+        // v4.5-fixed manual pool signals (no lamp data in feed): key -> {doubleGreen,placeGreen,worldPool}
+        manualSignals: {},
+        sixUpBudget: 120, // v4.5 default $120 = 12 x $10, adjustable in bets tab
         // Map: `${meetingId}_R${raceNo}_H${horseNo}` -> number (snapshotted earlyOdds)
         lockedBaselines: {},
         baselineMeta: {}, // meetingId -> { time, count }
@@ -1629,6 +1632,8 @@
           }
         }
         if (!['good', 'yielding', 'wet'].includes(state.goingMode)) state.goingMode = 'good';
+        if (!state.manualSignals || typeof state.manualSignals !== 'object') state.manualSignals = {};
+        if (!(Number(state.sixUpBudget) >= 10)) state.sixUpBudget = 120;
         document.documentElement.setAttribute('data-theme', state.theme || 'dark');
       }
 
@@ -1649,6 +1654,42 @@
         return parts.length > 0 && parts[0] <= 3;
       }
 
+      // v4.5-fixed: single source of truth for weights. Values are the CODE values
+      // that were actually backtested; engine_config_v4_5.json is aligned to these
+      // (config's HV +1.20/-0.25 never ran, so code wins - see changelog).
+      const ENGINE_V45 = {
+        lightWeightMultiplier: 1.25, lightWeightMaxLbs: 122,
+        hvInsideDrawBonus: 3, hvOnPaceBonus: 2, hvWideCloserPenalty: -4,
+        goldenBoxBonus: 3, goldenBoxCourse: 'A+3', goldenBoxDist: [1200, 1600],
+        tacticalJockeyBonus: 1.5, driftVetoPct: -20,
+        sixUpUnit: 10, sixUpDefaultBudget: 120, soloScoreGapMin: 15, soloRatingGapMin: 15
+      };
+      function raceClassNum(race) {
+        const n = Number(race && race.raceClass);
+        if (n >= 1 && n <= 5) return n;
+        const label = String((race && race.classLabel) || '');
+        const map = { '一': 1, '二': 2, '三': 3, '四': 4, '五': 5 };
+        for (const k in map) if (label.includes(k + '班')) return map[k];
+        const m = label.match(/class\s*([1-5])/i);
+        return m ? Number(m[1]) : 0;
+      }
+      // Pace scenario: prefer fetched race.paceSummary (from official running styles);
+      // else derive from runStyle counts; if styles are mostly missing, return
+      // 'unknown' so closer flags are marked 待確認 instead of guessed.
+      function paceCodeForRace(race, horses) {
+        if (race.paceSummary && race.paceSummary.code) return race.paceSummary.code;
+        const styled = horses.filter(h => h.runStyle);
+        if (styled.length < Math.max(4, horses.length * 0.5)) return 'unknown';
+        const leaders = styled.filter(h => h.runStyle === '前領' || h.runStyle === '領放').length;
+        const onPace = styled.filter(h => h.runStyle === '前置').length;
+        if (leaders >= 3 || leaders + onPace >= 6) return 'fast';
+        if (leaders <= 1 && leaders + onPace <= 3) return 'slow';
+        return 'normal';
+      }
+      function formPositions(formStr) {
+        return String(formStr || '').split(/[-,/ ]+/).map(Number).filter(n => !isNaN(n) && n > 0);
+      }
+
       function analyzeMeeting(meeting) {
         const allRadarMovers = [];
         const goingMode = state.goingMode || 'good';
@@ -1665,6 +1706,12 @@
           const tipsRankMap = new Map(byTips.map((h, i) => [h.no, i + 1]));
           const oddsRankMap = new Map(byOdds.map((h, i) => [h.no, i + 1]));
 
+          const paceCode = paceCodeForRace(race, horses);
+          const classNum = raceClassNum(race);
+          const isGraded = classNum === 1 || String(race.classLabel || '').includes('一級');
+          const ratedHorses = horses.filter(h => Number(h.rating) > 0).sort((a, b) => Number(b.rating) - Number(a.rating));
+          const ratingLeaderNo = ratedHorses.length ? ratedHorses[0].no : null;
+          const ratingGap = ratedHorses.length >= 2 ? Number(ratedHorses[0].rating) - Number(ratedHorses[1].rating) : 0;
           const scoredHorses = horses.map(h => {
             const key = horseKey(meeting.meetingId, race.raceNo, h.no);
             const tipsRank = tipsRankMap.get(h.no) || horses.length;
@@ -1704,9 +1751,9 @@
             // 4. 輕磅／質新加權 (Light Weight & Progressive Quality)
             const wt = Number(h.weight) || 126;
             let lightWtBonus = wt <= 122 ? Math.min(7, (124 - wt) * 0.75) : 0;
-            const clsStr = String(race.class || '');
-            const isHandicapC234 = /二班|三班|四班|Class 2|Class 3|Class 4/i.test(clsStr);
-            if (isHandicapC234 && wt <= 122) lightWtBonus *= 1.25;
+            // v4.5-fixed bug#1: data field is raceClass/classLabel, not race.class
+            const isHandicapC234 = classNum >= 2 && classNum <= 4;
+            if (isHandicapC234 && wt <= ENGINE_V45.lightWeightMaxLbs) lightWtBonus *= ENGINE_V45.lightWeightMultiplier;
             let qualityBonus = 0;
             const age = Number(h.age) || 5;
             const starts = h.starts != null ? Number(h.starts) : 12;
@@ -1740,17 +1787,26 @@
             const dist = Number(race.distance) || 1200;
             const drawNum = Number(h.draw) || 0;
             let trackPaceBonus = 0;
+            // v4.5-fixed bug#3: golden box needs ST A+3 course; '守好位' is not a real
+            // runStyle value (real: 前領/前置/居中/後上). Preferred positions 2-5 map to
+            // 前置 (stalker); 前領/領放 is position 1, outside the box. If course is
+            // missing from the data we fall back to applying it and flag the fallback.
+            const courseStr = String(race.course || '').trim();
+            const goldenCourseOk = !courseStr || courseStr === ENGINE_V45.goldenBoxCourse;
+            const goldenCourseFallback = !courseStr;
+            let goldenBox = false;
             if (!isAWT) {
               if (isHV) {
-                if (drawNum >= 1 && drawNum <= 4) trackPaceBonus += 3;
-                if (h.runStyle === '領放' || h.runStyle === '前置' || h.runStyle === '前領') trackPaceBonus += 2;
-                else if (drawNum >= 10 && h.runStyle === '後上') trackPaceBonus -= 4;
-              } else if (dist >= 1200 && dist <= 1600 && (h.runStyle === '前置' || h.runStyle === '守好位')) {
-                trackPaceBonus += 3;
+                if (drawNum >= 1 && drawNum <= 4) trackPaceBonus += ENGINE_V45.hvInsideDrawBonus;
+                if (h.runStyle === '領放' || h.runStyle === '前置' || h.runStyle === '前領') trackPaceBonus += ENGINE_V45.hvOnPaceBonus;
+                else if (drawNum >= 10 && h.runStyle === '後上') trackPaceBonus += ENGINE_V45.hvWideCloserPenalty;
+              } else if (goldenCourseOk && dist >= ENGINE_V45.goldenBoxDist[0] && dist <= ENGINE_V45.goldenBoxDist[1] && h.runStyle === '前置') {
+                trackPaceBonus += ENGINE_V45.goldenBoxBonus;
+                goldenBox = true;
               }
             }
             const jockeyStr = String(h.jockey || '');
-            const jockeyBonus = (!isHV && !isAWT && /巴度|艾兆禮|麥文堅/.test(jockeyStr)) ? 1.5 : 0;
+            const jockeyBonus = (!isHV && !isAWT && /巴度|艾兆禮|麥文堅/.test(jockeyStr)) ? ENGINE_V45.tacticalJockeyBonus : 0;
             earlyDropBonus += awtPaceBonus + trackPaceBonus + jockeyBonus;
 
             // 7. Layer 3 Smart Money: 閘前 5 分鐘臨場落飛 (+14 分即時加權)
@@ -1803,6 +1859,29 @@
             if (isLiveDrop) { antiUpsetAffinity += 10; antiUpsetReasons.push('臨場重飛'); }
             if (dropPct != null && dropPct <= -20) { antiUpsetAffinity -= 12; }
 
+            // ---- v4.5-fixed banker-eligibility flags (資格旗標, NOT ranking score) ----
+            // New document rules are deliberately flags/combination rules only, so a
+            // single upset day cannot distort the score. Manual lamp signals have no
+            // data feed: user toggles them (state.manualSignals), nothing auto-detected.
+            const manual = (state.manualSignals && state.manualSignals[key]) || {};
+            const bankerFlags = [];
+            if (dropPct != null && dropPct <= ENGINE_V45.driftVetoPct) bankerFlags.push('drift_veto');
+            const isCloser = h.runStyle === '後上';
+            if (isCloser && paceCode !== 'fast') bankerFlags.push(paceCode === 'unknown' ? 'closer_pace_unconfirmed' : 'deep_closer_no_solo');
+            if (dist >= 2000 && isCloser) bankerFlags.push('stayer_closer_no_solo');
+            if (manual.worldPool && dist >= 2000 && isCloser) bankerFlags.push('world_pool_stayer_no_anchor');
+            // Light-weight lock proxy: C2-4, <=122lb, placed in last 4 (form string),
+            // on-pace/mid style. Same-class/same-distance history is not in the feed,
+            // so this is a proxy flag, not the full document condition.
+            const recentPlaced = formPositions(h.form).slice(0, 4).some(p => p <= 3);
+            if (isHandicapC234 && wt <= ENGINE_V45.lightWeightMaxLbs && recentPlaced && !isCloser) bankerFlags.push('light_lock');
+            if (isGraded && h.no === ratingLeaderNo && Number(h.rating) > 0) bankerFlags.push('intl_rating_leader');
+            if (isGraded && dist >= 2000 && dist <= 2400 && wt <= 122 && age <= 3) bankerFlags.push('young_allowance');
+            if (manual.doubleGreen) bankerFlags.push('manual_double_green');
+            if (manual.placeGreen) bankerFlags.push('place_q_anchor');
+            if (manual.worldPool) bankerFlags.push('manual_world_pool');
+            const soloBlocked = bankerFlags.some(f => ['drift_veto', 'deep_closer_no_solo', 'closer_pace_unconfirmed', 'stayer_closer_no_solo', 'world_pool_stayer_no_anchor'].includes(f));
+
             const tags = [];
             if (tipsRank === 1) tags.push({ text: '👑 貼士#1保留', cls: 'b-green' });
             if (divergenceTag) tags.push({ text: divergenceTag, cls: divergenceBonus > 0 ? 'b-blue' : 'b-gray' });
@@ -1821,6 +1900,17 @@
             }
             if (h.styleSource === 'official') tags.push({ text: '📍 實戰走位', cls: 'b-gray' });
             if (isLiveDrop) tags.push({ text: '🔥 臨場+14', cls: 'b-orange' });
+            if (goldenBox) tags.push({ text: goldenCourseFallback ? '📦 黃金包廂(跑道待確認)' : '📦 黃金包廂A+3', cls: 'b-blue' });
+            if (bankerFlags.includes('light_lock')) tags.push({ text: '🔒 輕磅鎖定', cls: 'b-gold' });
+            if (bankerFlags.includes('drift_veto')) tags.push({ text: '⛔ 回飛veto禁單膽', cls: 'b-red' });
+            if (bankerFlags.includes('deep_closer_no_solo')) tags.push({ text: '⛔ 後上慢步速禁單膽', cls: 'b-red' });
+            if (bankerFlags.includes('closer_pace_unconfirmed')) tags.push({ text: '⚠️ 後上步速待確認', cls: 'b-orange' });
+            if (bankerFlags.includes('stayer_closer_no_solo')) tags.push({ text: '⛔ 長途後上禁單膽', cls: 'b-red' });
+            if (bankerFlags.includes('intl_rating_leader')) tags.push({ text: `🌍 評分最高 ${h.rating}`, cls: 'b-purple' });
+            if (bankerFlags.includes('young_allowance')) tags.push({ text: '🎂 三歲受讓', cls: 'b-blue' });
+            if (manual.doubleGreen) tags.push({ text: '🟢🟢 手動雙燈', cls: 'b-green' });
+            if (manual.placeGreen) tags.push({ text: '🟢 位置綠格·位置Q膽', cls: 'b-green' });
+            if (manual.worldPool) tags.push({ text: '🌐 World Pool', cls: 'b-gray' });
 
             const evaluated = {
               ...h,
@@ -1843,6 +1933,10 @@
                 liveDrop: liveDropBonus
               },
               totalScore,
+              bankerFlags,
+              soloBlocked,
+              manualSignals: manual,
+              goldenBox,
               antiUpsetAffinity,
               antiUpsetReasons,
               tags
@@ -1900,6 +1994,9 @@
             closeContenders,
             isClass5,
             isLong2000,
+            paceCode,
+            ratingGap,
+            ratingLeaderNo,
             isOpenChaosRace,
             excludedReasons,
             parlayEligible: excludedReasons.length === 0,
@@ -1909,33 +2006,64 @@
           };
         });
 
-        // Six Up calculation: Lock onto last 6 races
+        // Six Up v4.5-fixed: default budget $120 (12 x $10), adjustable.
+        // Solo banker only when score gap >=15 (and, in graded races, rating gap
+        // >=15 with the top pick being rating leader) and primary not flag-blocked.
+        // Otherwise legs get extra selections greedily by chaos until the
+        // combination cap (budget/unit) is reached. 2000m+ legs must include an
+        // on-pace horse; light-lock horses in the top 3 are never dropped.
         const last6 = evaluatedRaces.slice(-6);
+        const sixBudget = Math.max(ENGINE_V45.sixUpUnit, Number(state.sixUpBudget) || ENGINE_V45.sixUpDefaultBudget);
+        const maxCombos = Math.max(1, Math.floor(sixBudget / ENGINE_V45.sixUpUnit));
         const manualDouble = state.sixUpOverride[meeting.meetingId];
-        let doubleLegNos = [];
-        if (manualDouble && Array.isArray(manualDouble)) {
-          doubleLegNos = manualDouble.filter(rn => last6.some(r => r.raceNo === rn));
-        } else {
-          // Auto-select top 2 most chaotic legs among last 6
-          const sortedByChaos = [...last6].sort((a, b) => (b.chaosScore - a.chaosScore) || (a.scoreGap - b.scoreGap));
-          doubleLegNos = sortedByChaos.slice(0, 2).map(r => r.raceNo);
-        }
+        const manualSet = (manualDouble && Array.isArray(manualDouble))
+          ? new Set(manualDouble.filter(rn => last6.some(r => r.raceNo === rn))) : null;
 
-        const sixUpLegs = last6.map(r => {
-          const isDouble = doubleLegNos.includes(r.raceNo);
+        const legPlans = last6.map(r => {
           const primary = r.horses[0];
-          // v4.2.2: Scan ranks 2..7 prioritizing Smart Money / light wt / outer closer while penalizing drifters
-          const candidates = r.horses.slice(1, 7);
-          const backup = candidates.length
-            ? [...candidates].sort((a, b) => b.antiUpsetAffinity - a.antiUpsetAffinity)[0]
-            : null;
-          return {
-            race: r,
-            isDouble,
-            primary,
-            backup
-          };
+          const candidates = r.horses.slice(1, 7)
+            .filter(h => !h.bankerFlags.includes('drift_veto'))
+            .sort((a, b) => b.antiUpsetAffinity - a.antiUpsetAffinity);
+          const soloOk = !!(primary && !primary.soloBlocked && r.scoreGap >= ENGINE_V45.soloScoreGapMin
+            && (!r.ratingLeaderNo || (primary.no === r.ratingLeaderNo && r.ratingGap >= ENGINE_V45.soloRatingGapMin) || raceClassNum(r) !== 1));
+          return { race: r, primary, candidates, soloOk, selections: primary ? [primary] : [] };
         });
+        const combosOf = () => legPlans.reduce((p, l) => p * Math.max(1, l.selections.length), 1);
+        const addSelection = (plan, horse) => {
+          if (!horse || plan.selections.some(h => h.no === horse.no)) return false;
+          if (combosOf() * (plan.selections.length + 1) / Math.max(1, plan.selections.length) > maxCombos) return false;
+          plan.selections.push(horse);
+          return true;
+        };
+        // Mandatory coverage first: flag-blocked primaries, 2000m+ on-pace, light locks
+        legPlans.forEach(plan => {
+          const r = plan.race;
+          if (plan.primary && plan.primary.soloBlocked) addSelection(plan, plan.candidates[0]);
+          if (r.isLong2000 && !plan.selections.some(h => ['前領', '領放', '前置'].includes(h.runStyle))) {
+            addSelection(plan, plan.candidates.find(h => ['前領', '領放', '前置'].includes(h.runStyle)) || plan.candidates[0]);
+          }
+          const lock = r.horses.slice(0, 3).find(h => h.bankerFlags.includes('light_lock'));
+          if (lock) addSelection(plan, lock);
+          if (manualSet && manualSet.has(r.raceNo) && plan.selections.length < 2) addSelection(plan, plan.candidates[0]);
+        });
+        // Greedy extra coverage by chaos for non-solo legs until cap
+        [...legPlans].sort((a, b) => b.race.chaosScore - a.race.chaosScore).forEach(plan => {
+          if (manualSet) return; // manual mode: only forced doubles above
+          let guard = 0;
+          while (!plan.soloOk && plan.selections.length < 3 && guard++ < 3) {
+            const next = plan.candidates.find(h => !plan.selections.some(s => s.no === h.no));
+            if (!next || !addSelection(plan, next)) break;
+            if (plan.selections.length >= 2 && plan.race.chaosScore < 45) break;
+          }
+        });
+        const sixUpLegs = legPlans.map(plan => ({
+          race: plan.race,
+          selections: plan.selections,
+          isDouble: plan.selections.length >= 2,
+          soloOk: plan.soloOk,
+          primary: plan.primary,
+          backup: plan.selections[1] || null
+        }));
 
         // Annotate radar movers with whether their race is a Six Up anti-upset leg
         allRadarMovers.sort((a, b) => b.horse.dropPct - a.horse.dropPct);
@@ -1958,7 +2086,9 @@
           topRadar,
           sixUpLegs,
           parlayPool,
-          totalLiveDrops: evaluatedRaces.reduce((s, r) => s + r.liveCount, 0)
+          totalLiveDrops: evaluatedRaces.reduce((s, r) => s + r.liveCount, 0),
+          sixUpCombos: sixUpLegs.reduce((p, l) => p * Math.max(1, l.selections.length), 1),
+          sixUpBudget: sixBudget
         };
       }
 
@@ -2351,6 +2481,11 @@
                 <button class="live-btn ${h.isLiveDrop ? 'on' : ''}" data-action="toggle-live" data-race="${currentRace.raceNo}" data-horse="${h.no}">
                   ${h.isLiveDrop ? '🔥 已落飛 +14' : '🔥 臨場落飛'}
                 </button>
+                <div style="display:flex;gap:3px;margin-top:3px;flex-wrap:wrap;">
+                  <button class="btn btn-xs ${h.manualSignals.doubleGreen ? 'btn-primary' : ''}" data-action="toggle-signal" data-signal="doubleGreen" data-race="${currentRace.raceNo}" data-horse="${h.no}" title="手動標記雙燈（獨贏+位置同步綠/紅），只做旗標唔入分">雙燈</button>
+                  <button class="btn btn-xs ${h.manualSignals.placeGreen ? 'btn-primary' : ''}" data-action="toggle-signal" data-signal="placeGreen" data-race="${currentRace.raceNo}" data-horse="${h.no}" title="手動標記單邊位置綠格，位置Q膽旗標">位綠</button>
+                  <button class="btn btn-xs ${h.manualSignals.worldPool ? 'btn-primary' : ''}" data-action="toggle-signal" data-signal="worldPool" data-race="${currentRace.raceNo}" data-horse="${h.no}" title="手動標記 World Pool 場次/位置壓縮，長途後上禁做鐵膽">WP</button>
+                </div>
               </td>
             </tr>`;
 
@@ -2396,6 +2531,11 @@
                 <button class="live-btn ${h.isLiveDrop ? 'on' : ''}" data-action="toggle-live" data-race="${currentRace.raceNo}" data-horse="${h.no}">
                   ${h.isLiveDrop ? '🔥 已落飛 +14' : '🔥 臨場落飛'}
                 </button>
+                <div style="display:flex;gap:3px;margin-top:3px;flex-wrap:wrap;">
+                  <button class="btn btn-xs ${h.manualSignals.doubleGreen ? 'btn-primary' : ''}" data-action="toggle-signal" data-signal="doubleGreen" data-race="${currentRace.raceNo}" data-horse="${h.no}" title="手動標記雙燈（獨贏+位置同步綠/紅），只做旗標唔入分">雙燈</button>
+                  <button class="btn btn-xs ${h.manualSignals.placeGreen ? 'btn-primary' : ''}" data-action="toggle-signal" data-signal="placeGreen" data-race="${currentRace.raceNo}" data-horse="${h.no}" title="手動標記單邊位置綠格，位置Q膽旗標">位綠</button>
+                  <button class="btn btn-xs ${h.manualSignals.worldPool ? 'btn-primary' : ''}" data-action="toggle-signal" data-signal="worldPool" data-race="${currentRace.raceNo}" data-horse="${h.no}" title="手動標記 World Pool 場次/位置壓縮，長途後上禁做鐵膽">WP</button>
+                </div>
               </div>
             </div>`;
         });
@@ -2449,7 +2589,7 @@
                 <span>首二分差 <strong class="tabular" style="color:var(--primary);">+${currentRace.scoreGap.toFixed(1)}</strong></span>
                 <span>過關信心 <strong class="tabular">${currentRace.parlayEligible ? currentRace.conviction.toFixed(1) : '避戰'}</strong></span>
               </div>
-              <button class="btn btn-sm" style="width:100%;margin-top:10px;" data-tab="bets">🎯 前往過關與 $40 六環彩</button>
+              <button class="btn btn-sm" style="width:100%;margin-top:10px;" data-tab="bets">🎯 前往過關與六環彩 ($120)</button>
             </div>
 
             <div class="card" style="padding:14px;">
@@ -2541,8 +2681,8 @@
         const excludedRaces = analysis.races.filter(r => !r.parlayEligible);
 
         // Six Up cost calc
-        const sixUnits = analysis.sixUpLegs.reduce((prod, l) => prod * (l.isDouble && l.backup ? 2 : 1), 1);
-        const sixCost = sixUnits * 10;
+        const sixUnits = analysis.sixUpCombos;
+        const sixCost = sixUnits * ENGINE_V45.sixUpUnit;
         const doubleCount = analysis.sixUpLegs.filter(l => l.isDouble).length;
 
         function renderParlayLegList(legs, modes, group) {
@@ -2589,7 +2729,7 @@
                   <span class="muted" style="font-size:12px;"> ${esc(r.classLabel)} ${r.distance}m ${esc(r.surface)}</span>
                 </div>
                 <button class="btn btn-xs ${leg.isDouble ? 'btn-gold' : ''}" data-action="toggle-sixup-double" data-race="${r.raceNo}" title="點擊手動切換單膽／雙膽">
-                  ${leg.isDouble ? '🛡️ 防爆冷雙膽' : '🎯 優勢單膽'}
+                  ${leg.selections.length} 腳${leg.isDouble ? ' 🛡️' : ' 🎯單膽'}
                 </button>
               </div>
               <div class="muted" style="font-size:11px;">
@@ -2603,17 +2743,18 @@
                   </div>
                   <span class="badge b-green">膽</span>
                 </div>` : ''}
-              ${leg.isDouble && p2 ? `
+              ${leg.selections.slice(1).map(p2 => `
                 <div class="pick-box" style="border-color:rgba(234,179,8,0.4);">
                   <div>
-                    <div style="font-weight:700;font-size:13px;">冷腳：#${p2.no} ${esc(p2.name)} ${p2Hit}</div>
-                    <div class="dim" style="font-size:11px;">${p2.draw}檔 · ${p2.weight}磅 · 獨贏 ${p2.winOdds} · ${p2.totalScore.toFixed(1)}分</div>
+                    <div style="font-weight:700;font-size:13px;">配腳：#${p2.no} ${esc(p2.name)} ${p2.finishPos != null ? (p2.finishPos <= 2 ? '✅' : `❌(第${p2.finishPos})`) : ''}</div>
+                    <div class="dim" style="font-size:11px;">${p2.draw}檔 · ${esc(p2.runStyle)} · ${p2.weight}磅 · 獨贏 ${p2.winOdds} · ${p2.totalScore.toFixed(1)}分</div>
                     <div class="tag-row">
                       ${(p2.antiUpsetReasons.length ? p2.antiUpsetReasons : ['次高綜合評分']).map(t => `<span class="badge b-gold">${esc(t)}</span>`).join('')}
                     </div>
                   </div>
                   <span class="badge b-gold">防冷</span>
-                </div>` : `<div class="dim" style="font-size:12px;padding:6px 4px;">優勢場次以單膽壓低注本（按右上可手動改雙膽）</div>`}
+                </div>`).join('')}
+              ${leg.selections.length < 2 ? `<div class="dim" style="font-size:12px;padding:6px 4px;">${leg.soloOk ? '分差達單膽門檻 (≥15)，單膽' : '預算上限內未加配腳（可加大預算或手動雙膽）'}</div>` : ''}
             </div>`;
         }).join('');
 
@@ -2683,15 +2824,16 @@
             <div class="card-header">
               <div>
                 <h2 class="card-title">
-                  🎫 驗證版 $40 六環彩結構（4 單膽 ＋ 2 防爆冷雙膽）
-                  <span class="badge ${sixCost === 40 ? 'b-green' : 'b-gold'} tabular">${sixUnits} 注 × $10 = $${sixCost}</span>
+                  🎫 v4.5 六環彩（預設 $120 / 12 注，單膽門檻分差 ≥15）
+                  <span class="badge ${sixCost <= state.sixUpBudget ? 'b-green' : 'b-gold'} tabular">${sixUnits} 注 × $10 = $${sixCost}</span>
                 </h2>
                 <div class="muted" style="font-size:12px;margin-top:3px;">
-                  自動鎖定全日最後 6 場（R${analysis.sixUpLegs[0]?.race.raceNo}–R${analysis.sixUpLegs[analysis.sixUpLegs.length - 1]?.race.raceNo}），於 ${6 - doubleCount} 場優勢關用單膽、${doubleCount} 場混戰關優先選輕磅／外檔後上／背馳／落飛馬防爆冷。
+                  自動鎖定全日最後 6 場（R${analysis.sixUpLegs[0]?.race.raceNo}–R${analysis.sixUpLegs[analysis.sixUpLegs.length - 1]?.race.raceNo}）；${doubleCount} 關有配腳。回飛 veto／後上慢步速／長途後上首選唔准單膽，2000m+ 關必須包前置馬，輕磅鎖定馬唔會被踢走。預算可調：
+                  <input type="number" class="input tabular" style="width:80px;padding:2px 6px;display:inline-block;" value="${state.sixUpBudget}" min="10" step="10" data-action="set-sixup-budget" /> 元
                 </div>
               </div>
               <div style="display:flex;gap:8px;flex-wrap:wrap;">
-                <button class="btn btn-sm" data-action="reset-sixup">↺ 恢復 AI 自動 4+2 配置</button>
+                <button class="btn btn-sm" data-action="reset-sixup">↺ 恢復 AI 自動配置</button>
                 <button class="btn btn-primary btn-sm" data-action="copy-slip">📋 複製注單摘要</button>
               </div>
             </div>
@@ -3663,6 +3805,22 @@
           return;
         }
 
+        if (action === 'toggle-signal') {
+          const rNo = Number(actEl.dataset.race);
+          const hNo = Number(actEl.dataset.horse);
+          const sig = actEl.dataset.signal;
+          const k = horseKey(state.meeting.meetingId, rNo, hNo);
+          if (!state.manualSignals) state.manualSignals = {};
+          const cur = state.manualSignals[k] || {};
+          cur[sig] = !cur[sig];
+          if (!cur[sig]) delete cur[sig];
+          if (Object.keys(cur).length) state.manualSignals[k] = cur; else delete state.manualSignals[k];
+          persist();
+          renderAll();
+          showToast(cur[sig] ? '已標記手動訊號（旗標，唔入分）' : '已取消手動訊號');
+          return;
+        }
+
         if (action === 'clear-live') {
           const prefix = `${state.meeting.meetingId}_`;
           Object.keys(state.liveDrops).forEach(k => { if (k.startsWith(prefix)) delete state.liveDrops[k]; });
@@ -3786,7 +3944,7 @@
           delete state.sixUpOverride[state.meeting.meetingId];
           persist();
           renderAll();
-          showToast('已恢復 AI 自動 4 單膽 ＋ 2 防爆冷雙膽配置');
+          showToast('已恢復 AI 自動六環彩配置');
           return;
         }
 
@@ -3795,14 +3953,12 @@
           const p2 = analysis.parlayPool.slice(0, 2);
           const p3 = analysis.parlayPool.slice(0, 3);
           const lines = [
-            `【香港賽馬 AI 統一分析器 v4.2.2 · ${state.meeting.date} ${state.meeting.venue}】`,
+            `【香港賽馬 AI 統一分析器 v4.5-fixed · ${state.meeting.date} ${state.meeting.venue}】`,
             `🛡️ 穩陣 2 串 1：${p2.map((r, i) => `R${r.raceNo} #${r.top1.no}${r.top1.name}(${state.parlay2Modes[i]})`).join(' × ')}`,
             `🔥 進取 3 串 1：${p3.map((r, i) => `R${r.raceNo} #${r.top1.no}${r.top1.name}(${state.parlay3Modes[i]})`).join(' × ')}`,
             `🎫 六環彩（最後 6 場）：`,
-            ...analysis.sixUpLegs.map((l, i) => {
-              const b = l.isDouble && l.backup ? ` / #${l.backup.no}${l.backup.name}[防冷]` : '';
-              return `  第${i + 1}關 R${l.race.raceNo}：#${l.primary.no}${l.primary.name}${b}`;
-            })
+            ...analysis.sixUpLegs.map((l, i) => `  第${i + 1}關 R${l.race.raceNo}：${l.selections.map(h => `#${h.no}${h.name}`).join(' / ')}`),
+            `  共 ${analysis.sixUpCombos} 注 × $10 = $${analysis.sixUpCombos * 10}（預算 $${state.sixUpBudget}）`
           ];
           const text = lines.join('\n');
           if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -3959,6 +4115,13 @@
           return;
         }
 
+        if (act === 'set-sixup-budget') {
+          state.sixUpBudget = Math.max(10, Math.round((Number(e.target.value) || 120) / 10) * 10);
+          delete state.sixUpOverride[state.meeting.meetingId];
+          persist();
+          renderAll();
+          return;
+        }
         if (act === 'set-stake') {
           const val = Math.max(10, Number(e.target.value) || 10);
           if (e.target.dataset.group === '2') state.parlay2Stake = val;
