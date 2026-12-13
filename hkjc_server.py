@@ -1131,13 +1131,19 @@ def parse_sectional_times(date_slash: str, race_no: int) -> dict:
 
 
 def score_race_v421(race: dict) -> list:
-    """Exact Python mirror of v4.3 ST Unified Enhanced Scoring Engine for objective backtesting."""
+    """Exact Python mirror of HKJC Quant Engine v4.5 for objective backtesting."""
     horses = [h for h in (race.get("horses") or []) if not h.get("scratched")]
     if not horses:
         return []
     max_tips = max([float(h.get("tipsIndex") or 0) for h in horses] + [1.0])
     inv_sum = sum((1.0 / float(h["winOdds"])) for h in horses if float(h.get("winOdds") or 0) > 0) or 1.0
-    is_awt = "泥" in str(race.get("surface") or "")
+    surface = str(race.get("surface") or "")
+    is_awt = "泥" in surface
+    venue_str = str(race.get("venue") or "")
+    is_hv = "跑馬地" in venue_str or "HV" in venue_str.upper()
+    dist = int(race.get("distance") or 1200)
+    cls_str = str(race.get("class") or "")
+    is_handicap_c234 = any(k in cls_str for k in ("二班", "三班", "四班", "Class 2", "Class 3", "Class 4"))
 
     by_tips = sorted(horses, key=lambda h: (-float(h.get("tipsIndex") or 0), float(h.get("winOdds") or 99)))
     by_odds = sorted(horses, key=lambda h: (float(h.get("winOdds") or 99), -float(h.get("tipsIndex") or 0)))
@@ -1169,6 +1175,8 @@ def score_race_v421(race: dict) -> list:
 
         wt = float(h.get("weight") or 126)
         light_wt = min(7.0, (124.0 - wt) * 0.75) if wt <= 122 else 0.0
+        if is_handicap_c234 and wt <= 122:
+            light_wt *= 1.25  # v4.5 Handicap Light-Weight Lock multiplier
         age = int(h.get("age") or 5)
         starts = int(h.get("starts") if h.get("starts") is not None else 12)
         qual = 4.0 if (age <= 4 and starts <= 10) else 0.0
@@ -1192,9 +1200,29 @@ def score_race_v421(race: dict) -> list:
             elif drop_pct <= -20:
                 early_bonus = -3.0
 
-        awt_pace_bonus = 3.0 if (is_awt and h.get("runStyle") in ("領放", "前置", "前領")) else 0.0
+        run_style = str(h.get("runStyle") or "")
+        draw = int(h.get("draw") or 0)
+        awt_pace_bonus = 3.0 if (is_awt and run_style in ("領放", "前置", "前領")) else 0.0
 
-        total = round(base_score + tips_bonus + div_bonus + light_wt + qual + early_bonus + awt_pace_bonus, 1)
+        # v4.5 Track & Pace Branching
+        track_pace_bonus = 0.0
+        if not is_awt:
+            if is_hv:
+                if 1 <= draw <= 4:
+                    track_pace_bonus += 3.0
+                if run_style in ("領放", "前置", "前領"):
+                    track_pace_bonus += 2.0
+                elif draw >= 10 and run_style == "後上":
+                    track_pace_bonus -= 4.0
+            else:
+                if 1200 <= dist <= 1600 and run_style in ("前置", "守好位"):
+                    track_pace_bonus += 3.0  # Golden Box Pace Bonus
+
+        # v4.5 Dynamic Jockey Edge (ST tactical)
+        jockey = str(h.get("jockey") or "")
+        jockey_bonus = 1.5 if (not is_hv and not is_awt and any(j in jockey for j in ("巴度", "艾兆禮", "麥文堅"))) else 0.0
+
+        total = round(base_score + tips_bonus + div_bonus + light_wt + qual + early_bonus + awt_pace_bonus + track_pace_bonus + jockey_bonus, 1)
         is_outer_closer = int(h.get("draw") or 0) >= 8 and h.get("runStyle") in ("後上", "居中")
         anti_aff = total
         if wt <= 120:

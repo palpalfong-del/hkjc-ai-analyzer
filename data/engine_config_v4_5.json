@@ -1,0 +1,44 @@
+{
+  "engine_version": "4.5.0",
+  "calibrated_date": "2026-12-13",
+  "track_profiles": {
+    "ST_TURF_A_PLUS_3": {
+      "wide_draw_penalty_10_to_14": 0.0,
+      "preferred_running_position_1200_1600": [2, 3, 4, 5],
+      "deep_closer_solo_banker_allowed": false,
+      "soft_to_yielding_light_weight_threshold_lbs": 122,
+      "light_weight_bonus_multiplier": 1.25
+    },
+    "HV_TURF": {
+      "inside_draw_bonus_1_to_4": 1.20,
+      "wide_draw_penalty_10_to_12": -0.25,
+      "preferred_running_position": [1, 2, 3]
+    }
+  },
+  "distance_risk_filters": {
+    "stayer_threshold_meters": 2000,
+    "allow_solo_banker_above_threshold": false,
+    "min_bankers_in_parlay": 2,
+    "require_pace_setter_or_stalker": true
+  },
+  "odds_and_pool_signals": {
+    "overnight_drift_veto_threshold": -0.20,
+    "double_green_signal_weight": 1.35,
+    "place_only_green_signal_strategy": "PLACE_Q_ANCHOR",
+    "world_pool_rules": {
+      "each_way_place_compression_discount": true,
+      "disable_solo_anchor_for_stayer_closers": true
+    }
+  },
+  "jockey_weights": {
+    "tier_1_power": ["潘頓", "麥道朗", "莫雷拉"],
+    "tier_1_tactical_st_straight": ["巴度", "艾兆禮", "麥文堅"]
+  },
+  "six_up_allocation": {
+    "target_budget_hkd": 120,
+    "unit_bet_hkd": 10,
+    "max_combinations": 12,
+    "solo_banker_rating_gap_min": 15,
+    "lock_handicap_light_weight_picks": true
+  }
+}

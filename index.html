@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
-  <title>香港賽馬 AI 統一分析器 v4.3 · iPhone / iPad 多頁實戰版</title>
-  <meta name="description" content="香港賽馬 AI 量化分析系統 v4.3：專為 iPhone 與 iPad 優化之多頁式賽馬分析器，整合 ST 統一評分、聰明錢落飛雷達、分段步速、天文台天氣掛牌、過關與 $40 六環彩。" />
+  <title>香港賽馬 AI 統一分析器 v4.5 · iPhone / iPad 多頁實戰版</title>
+  <meta name="description" content="香港賽馬 AI 量化分析系統 v4.5：專為 iPhone 與 iPad 優化之多頁式賽馬分析器，整合 ST 統一評分、聰明錢落飛雷達、分段步速、天文台天氣掛牌、過關與 $40 六環彩。" />
   <!-- PWA & iOS Home Screen App Icon -->
   <link rel="manifest" href="./manifest.json" />
   <meta name="theme-color" id="meta-theme-color" content="#111921" />
@@ -1147,7 +1147,7 @@
           <div class="brand-mark">HK</div>
           <div style="min-width:0;">
             <div style="font-weight:800;font-size:14.5px;line-height:1.2;">賽馬 AI 分析器</div>
-            <div style="margin-top:3px;"><span class="ver-tag">v4.3 · ST 統一版</span></div>
+            <div style="margin-top:3px;"><span class="ver-tag">v4.5 · ST 統一版</span></div>
           </div>
         </div>
         <div id="sidebar-meeting-sub" style="font-size:11.5px;color:var(--text-muted);margin-top:10px;line-height:1.4;"></div>
@@ -1189,7 +1189,7 @@
           <div class="mobile-brand">
             <div class="brand-mark" style="width:32px;height:32px;font-size:13px;">HK</div>
             <div style="min-width:0;">
-              <div class="mobile-title" id="meeting-subtitle">香港賽馬 AI v4.3</div>
+              <div class="mobile-title" id="meeting-subtitle">香港賽馬 AI v4.5</div>
               <div class="mobile-sub" id="hko-weather-bar">載入賽日與天文台天氣中...</div>
             </div>
           </div>
@@ -1704,6 +1704,9 @@
             // 4. 輕磅／質新加權 (Light Weight & Progressive Quality)
             const wt = Number(h.weight) || 126;
             let lightWtBonus = wt <= 122 ? Math.min(7, (124 - wt) * 0.75) : 0;
+            const clsStr = String(race.class || '');
+            const isHandicapC234 = /二班|三班|四班|Class 2|Class 3|Class 4/i.test(clsStr);
+            if (isHandicapC234 && wt <= 122) lightWtBonus *= 1.25;
             let qualityBonus = 0;
             const age = Number(h.age) || 5;
             const starts = h.starts != null ? Number(h.starts) : 12;
@@ -1712,7 +1715,7 @@
             if (hasTop3RecentForm(h.form)) qualityBonus += 2.5;
             const weightQualityBonus = lightWtBonus + qualityBonus;
 
-            // 5. 零外檔懲罰 (Zero Outer-Draw Penalty — strictly 0)
+            // 5. 零外檔懲罰 (Zero Outer-Draw Penalty — strictly 0 on ST)
             const drawPenalty = 0;
             const isOuterCloser = (Number(h.draw) >= 8) && (h.runStyle === '後上' || h.runStyle === '居中');
 
@@ -1733,7 +1736,22 @@
               else if (dropPct <= -20) earlyDropBonus = -3;
             }
             const awtPaceBonus = (isAWT && (h.runStyle === '領放' || h.runStyle === '前置' || h.runStyle === '前領')) ? 3 : 0;
-            earlyDropBonus += awtPaceBonus;
+            const isHV = String(meeting.venue || '').includes('跑馬地') || String(meeting.venueCode || '').toUpperCase() === 'HV';
+            const dist = Number(race.distance) || 1200;
+            const drawNum = Number(h.draw) || 0;
+            let trackPaceBonus = 0;
+            if (!isAWT) {
+              if (isHV) {
+                if (drawNum >= 1 && drawNum <= 4) trackPaceBonus += 3;
+                if (h.runStyle === '領放' || h.runStyle === '前置' || h.runStyle === '前領') trackPaceBonus += 2;
+                else if (drawNum >= 10 && h.runStyle === '後上') trackPaceBonus -= 4;
+              } else if (dist >= 1200 && dist <= 1600 && (h.runStyle === '前置' || h.runStyle === '守好位')) {
+                trackPaceBonus += 3;
+              }
+            }
+            const jockeyStr = String(h.jockey || '');
+            const jockeyBonus = (!isHV && !isAWT && /巴度|艾兆禮|麥文堅/.test(jockeyStr)) ? 1.5 : 0;
+            earlyDropBonus += awtPaceBonus + trackPaceBonus + jockeyBonus;
 
             // 7. Layer 3 Smart Money: 閘前 5 分鐘臨場落飛 (+14 分即時加權)
             const isLiveDrop = !!state.liveDrops[key];
@@ -2061,7 +2079,7 @@
 
         // Sync headers & sidebars
         const mSub = document.getElementById('meeting-subtitle');
-        if (mSub) mSub.textContent = `v4.3 · ${state.meeting.date.slice(5)} ${state.meeting.venue} · ${state.meeting.track}`;
+        if (mSub) mSub.textContent = `v4.5 · ${state.meeting.date.slice(5)} ${state.meeting.venue} · ${state.meeting.track}`;
         const sideSub = document.getElementById('sidebar-meeting-sub');
         if (sideSub) sideSub.textContent = `${state.meeting.date} ${state.meeting.venue} · ${state.meeting.track}`;
 
@@ -2604,7 +2622,7 @@
           <!-- Risk Control Bar -->
           <div class="card" style="margin-bottom:14px;">
             <div class="card-header" style="margin-bottom:8px;">
-              <h2 class="card-title">🛡️ 過關智能風控濾網（v4.3 預設紀律）</h2>
+              <h2 class="card-title">🛡️ 過關智能風控濾網（v4.5 預設紀律）</h2>
               <div style="display:flex;gap:12px;flex-wrap:wrap;font-size:13px;">
                 <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
                   <input type="checkbox" ${state.filterClass5 ? 'checked' : ''} data-action="toggle-filter" data-filter="filterClass5" />
