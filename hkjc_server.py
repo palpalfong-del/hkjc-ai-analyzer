@@ -1131,12 +1131,13 @@ def parse_sectional_times(date_slash: str, race_no: int) -> dict:
 
 
 def score_race_v421(race: dict) -> list:
-    """Exact Python mirror of v4.2.2 ST Unified Enhanced Scoring Engine for objective backtesting."""
+    """Exact Python mirror of v4.3 ST Unified Enhanced Scoring Engine for objective backtesting."""
     horses = [h for h in (race.get("horses") or []) if not h.get("scratched")]
     if not horses:
         return []
     max_tips = max([float(h.get("tipsIndex") or 0) for h in horses] + [1.0])
     inv_sum = sum((1.0 / float(h["winOdds"])) for h in horses if float(h.get("winOdds") or 0) > 0) or 1.0
+    is_awt = "泥" in str(race.get("surface") or "")
 
     by_tips = sorted(horses, key=lambda h: (-float(h.get("tipsIndex") or 0), float(h.get("winOdds") or 99)))
     by_odds = sorted(horses, key=lambda h: (float(h.get("winOdds") or 99), -float(h.get("tipsIndex") or 0)))
@@ -1181,15 +1182,19 @@ def score_race_v421(race: dict) -> list:
         if early_odds and float(early_odds) > 0 and win_odds > 0:
             drop_pct = (float(early_odds) - win_odds) / float(early_odds) * 100.0
             if drop_pct >= 30:
-                early_bonus = 14.0
+                early_bonus = 16.0
             elif drop_pct >= 20:
-                early_bonus = 10.0
+                early_bonus = 12.0
             elif drop_pct >= 12:
                 early_bonus = 5.0
             elif drop_pct <= -25:
+                early_bonus = -5.0
+            elif drop_pct <= -20:
                 early_bonus = -3.0
 
-        total = round(base_score + tips_bonus + div_bonus + light_wt + qual + early_bonus, 1)
+        awt_pace_bonus = 3.0 if (is_awt and h.get("runStyle") in ("領放", "前置", "前領")) else 0.0
+
+        total = round(base_score + tips_bonus + div_bonus + light_wt + qual + early_bonus + awt_pace_bonus, 1)
         is_outer_closer = int(h.get("draw") or 0) >= 8 and h.get("runStyle") in ("後上", "居中")
         anti_aff = total
         if wt <= 120:
