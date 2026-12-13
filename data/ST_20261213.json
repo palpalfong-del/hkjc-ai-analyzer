@@ -4,7 +4,7 @@
   "venue": "沙田日賽 (ST)",
   "venueCode": "ST",
   "track": "草地（A+3）",
-  "stageLabel": "✅ 官方賽果已核對（2026-12-13 11:08 · 含沿途走位與實際派彩）",
+  "stageLabel": "✅ 官方賽果已核對（2026-12-13 14:33 · 含沿途走位與實際派彩）",
   "oddsOpenRaces": 10,
   "totalRaces": 10,
   "fetchedAt": "2026-12-13 06:17",
@@ -4782,5 +4782,5 @@
     }
   ],
   "hasOfficialResults": true,
-  "resultsFetchedAt": "2026-12-13 11:08"
+  "resultsFetchedAt": "2026-12-13 14:33"
 }
