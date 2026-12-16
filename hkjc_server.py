@@ -1275,15 +1275,25 @@ def score_race_v421(race: dict, meeting: dict = None, manual_signals: dict = Non
                     track_pace_bonus += ENGINE_V45["hv_inside_draw_bonus"]
                 if run_style in ("領放", "前置", "前領"):
                     track_pace_bonus += ENGINE_V45["hv_on_pace_bonus"]
-                elif draw >= 10 and run_style == "後上":
-                    track_pace_bonus += ENGINE_V45["hv_wide_closer_penalty"]
+                elif 8 <= draw <= 11:
+                    track_pace_bonus -= 1.5  # v4.5.1-final HV C-course slight discount
+                if draw >= 10 and run_style == "後上":
+                    track_pace_bonus -= 2.5
             elif golden_course_ok and ENGINE_V45["golden_box_dist"][0] <= dist <= ENGINE_V45["golden_box_dist"][1] and run_style == "前置":
                 track_pace_bonus += ENGINE_V45["golden_box_bonus"]
                 golden_box = True
 
-        # v4.5 Dynamic Jockey Edge (ST tactical)
+        # v4.5.1-final Dynamic Jockey Edge (ST tactical + HV tactical)
         jockey = str(h.get("jockey") or "")
-        jockey_bonus = ENGINE_V45["tactical_jockey_bonus"] if (not is_hv and not is_awt and any(j in jockey for j in ("巴度", "艾兆禮", "麥文堅"))) else 0.0
+        if not is_awt:
+            if is_hv and any(j in jockey for j in ("楊明綸", "杜苑欣", "黃智弘", "蔡明紹", "黎應揚")):
+                jockey_bonus = ENGINE_V45["tactical_jockey_bonus"]
+            elif (not is_hv) and any(j in jockey for j in ("巴度", "艾兆禮", "麥文堅")):
+                jockey_bonus = ENGINE_V45["tactical_jockey_bonus"]
+            else:
+                jockey_bonus = 0.0
+        else:
+            jockey_bonus = 0.0
 
         # JS Math.round is half-up; Python round() is banker's - match JS exactly
         _raw = base_score + tips_bonus + div_bonus + light_wt + qual + early_bonus + awt_pace_bonus + track_pace_bonus + jockey_bonus

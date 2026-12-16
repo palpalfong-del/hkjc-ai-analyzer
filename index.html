@@ -1799,14 +1799,19 @@
               if (isHV) {
                 if (drawNum >= 1 && drawNum <= 4) trackPaceBonus += ENGINE_V45.hvInsideDrawBonus;
                 if (h.runStyle === '領放' || h.runStyle === '前置' || h.runStyle === '前領') trackPaceBonus += ENGINE_V45.hvOnPaceBonus;
-                else if (drawNum >= 10 && h.runStyle === '後上') trackPaceBonus += ENGINE_V45.hvWideCloserPenalty;
+                else if (drawNum >= 8 && drawNum <= 11) trackPaceBonus -= 1.5;
+                if (drawNum >= 10 && h.runStyle === '後上') trackPaceBonus -= 2.5;
               } else if (goldenCourseOk && dist >= ENGINE_V45.goldenBoxDist[0] && dist <= ENGINE_V45.goldenBoxDist[1] && h.runStyle === '前置') {
                 trackPaceBonus += ENGINE_V45.goldenBoxBonus;
                 goldenBox = true;
               }
             }
             const jockeyStr = String(h.jockey || '');
-            const jockeyBonus = (!isHV && !isAWT && /巴度|艾兆禮|麥文堅/.test(jockeyStr)) ? ENGINE_V45.tacticalJockeyBonus : 0;
+            let jockeyBonus = 0;
+            if (!isAWT) {
+              if (isHV && /楊明綸|杜苑欣|黃智弘|蔡明紹|黎應揚/.test(jockeyStr)) jockeyBonus = ENGINE_V45.tacticalJockeyBonus;
+              else if (!isHV && /巴度|艾兆禮|麥文堅/.test(jockeyStr)) jockeyBonus = ENGINE_V45.tacticalJockeyBonus;
+            }
             earlyDropBonus += awtPaceBonus + trackPaceBonus + jockeyBonus;
 
             // 7. Layer 3 Smart Money: 閘前 5 分鐘臨場落飛 (+14 分即時加權)
