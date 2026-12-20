@@ -1135,8 +1135,8 @@ def parse_sectional_times(date_slash: str, race_no: int) -> dict:
 # backtested ones; engine_config_v4_5.json is aligned to these).
 ENGINE_V45 = {
     "light_weight_multiplier": 1.25, "light_weight_max_lbs": 122,
-    "st_c3_light_weight_multiplier": 1.15, "st_c3_wide_draw_penalty": -1.5,
-    "st_awt_on_pace_bonus": 3.0, "st_awt_deep_closer_no_form_penalty": -3.0,
+    "st_c3_light_weight_multiplier": 1.15, "st_c3_wide_draw_penalty": 0.0,
+    "st_awt_on_pace_bonus": 3.0, "st_awt_deep_closer_no_form_penalty": -1.5,
     "hv_inside_draw_bonus": 3, "hv_on_pace_bonus": 2, "hv_wide_closer_penalty": -4,
     "golden_box_bonus": 3, "golden_box_course": "A+3", "golden_box_dist": (1200, 1600),
     "tactical_jockey_bonus": 1.5, "drift_veto_pct": -20,
@@ -1299,12 +1299,12 @@ def score_race_v421(race: dict, meeting: dict = None, manual_signals: dict = Non
                 track_pace_bonus += ENGINE_V45["golden_box_bonus"]
                 golden_box = True
 
-        # v4.5.1-final Dynamic Jockey Edge (ST tactical + HV tactical)
+        # v4.5.3-final Dynamic Jockey Edge (ST tactical + HV tactical)
         jockey = str(h.get("jockey") or "")
         if not is_awt:
             if is_hv and any(j in jockey for j in ("楊明綸", "杜苑欣", "黃智弘", "蔡明紹", "黎應揚")):
                 jockey_bonus = ENGINE_V45["tactical_jockey_bonus"]
-            elif (not is_hv) and any(j in jockey for j in ("巴度", "艾兆禮", "麥文堅")):
+            elif (not is_hv) and any(j in jockey for j in ("巴度", "艾兆禮", "麥文堅", "田泰安", "蔡明紹")):
                 jockey_bonus = ENGINE_V45["tactical_jockey_bonus"]
             else:
                 jockey_bonus = 0.0

@@ -1659,8 +1659,8 @@
       // (config's HV +1.20/-0.25 never ran, so code wins - see changelog).
       const ENGINE_V45 = {
         lightWeightMultiplier: 1.25, lightWeightMaxLbs: 122,
-        stC3LightWeightMultiplier: 1.15, stC3WideDrawPenalty: -1.5,
-        stAwtOnPaceBonus: 3, stAwtDeepCloserNoFormPenalty: -3,
+        stC3LightWeightMultiplier: 1.15, stC3WideDrawPenalty: 0,
+        stAwtOnPaceBonus: 3, stAwtDeepCloserNoFormPenalty: -1.5,
         hvInsideDrawBonus: 3, hvOnPaceBonus: 2, hvWideCloserPenalty: -4,
         goldenBoxBonus: 3, goldenBoxCourse: 'A+3', goldenBoxDist: [1200, 1600],
         tacticalJockeyBonus: 1.5, driftVetoPct: -20,
@@ -1821,7 +1821,7 @@
             let jockeyBonus = 0;
             if (!isAWT) {
               if (isHV && /楊明綸|杜苑欣|黃智弘|蔡明紹|黎應揚/.test(jockeyStr)) jockeyBonus = ENGINE_V45.tacticalJockeyBonus;
-              else if (!isHV && /巴度|艾兆禮|麥文堅/.test(jockeyStr)) jockeyBonus = ENGINE_V45.tacticalJockeyBonus;
+              else if (!isHV && /巴度|艾兆禮|麥文堅|田泰安|蔡明紹/.test(jockeyStr)) jockeyBonus = ENGINE_V45.tacticalJockeyBonus;
             }
             earlyDropBonus += awtPaceBonus + trackPaceBonus + jockeyBonus;
 
