@@ -1135,6 +1135,8 @@ def parse_sectional_times(date_slash: str, race_no: int) -> dict:
 # backtested ones; engine_config_v4_5.json is aligned to these).
 ENGINE_V45 = {
     "light_weight_multiplier": 1.25, "light_weight_max_lbs": 122,
+    "st_c3_light_weight_multiplier": 1.15, "st_c3_wide_draw_penalty": -1.5,
+    "st_awt_on_pace_bonus": 3.0, "st_awt_deep_closer_no_form_penalty": -3.0,
     "hv_inside_draw_bonus": 3, "hv_on_pace_bonus": 2, "hv_wide_closer_penalty": -4,
     "golden_box_bonus": 3, "golden_box_course": "A+3", "golden_box_dist": (1200, 1600),
     "tactical_jockey_bonus": 1.5, "drift_veto_pct": -20,
@@ -1233,9 +1235,12 @@ def score_race_v421(race: dict, meeting: dict = None, manual_signals: dict = Non
             div_bonus = -4.0
 
         wt = float(h.get("weight") or 126)
+        course_str = str(race.get("course") or "").strip()
+        is_st_c3 = (not is_awt) and (not is_hv) and ("C+3" in course_str)
         light_wt = min(7.0, (124.0 - wt) * 0.75) if wt <= 122 else 0.0
         if is_handicap_c234 and wt <= ENGINE_V45["light_weight_max_lbs"]:
-            light_wt *= ENGINE_V45["light_weight_multiplier"]
+            lw_mult = ENGINE_V45["st_c3_light_weight_multiplier"] if is_st_c3 else ENGINE_V45["light_weight_multiplier"]
+            light_wt *= lw_mult
         age = int(h.get("age") or 5)
         starts = int(h.get("starts") if h.get("starts") is not None else 12)
         qual = 4.0 if (age <= 4 and starts <= 10) else 0.0
@@ -1261,11 +1266,18 @@ def score_race_v421(race: dict, meeting: dict = None, manual_signals: dict = Non
 
         run_style = str(h.get("runStyle") or "")
         draw = int(h.get("draw") or 0)
-        awt_pace_bonus = 3.0 if (is_awt and run_style in ("領放", "前置", "前領")) else 0.0
+        has_awt_form = bool(h.get("awtProven") or h.get("dirtProven"))
+        if is_awt:
+            if run_style in ("領放", "前置", "前領"):
+                awt_pace_bonus = ENGINE_V45["st_awt_on_pace_bonus"]
+            elif run_style == "後上" and not has_awt_form:
+                awt_pace_bonus = ENGINE_V45["st_awt_deep_closer_no_form_penalty"]
+            else:
+                awt_pace_bonus = 0.0
+        else:
+            awt_pace_bonus = 0.0
 
-        # v4.5 Track & Pace Branching (bug#3: golden box = ST A+3, 前置 only;
-        # "守好位" is not a real runStyle value. Missing course -> fallback apply.)
-        course_str = str(race.get("course") or "").strip()
+        # v4.5.2 Track & Pace Branching
         golden_course_ok = (not course_str) or course_str == ENGINE_V45["golden_box_course"]
         golden_box = False
         track_pace_bonus = 0.0
@@ -1279,6 +1291,10 @@ def score_race_v421(race: dict, meeting: dict = None, manual_signals: dict = Non
                     track_pace_bonus -= 1.5  # v4.5.1-final HV C-course slight discount
                 if draw >= 10 and run_style == "後上":
                     track_pace_bonus -= 2.5
+            elif is_st_c3:
+                has_speed_or_kick = (run_style in ("領放", "前置", "前領")) or bool(form_nums and form_nums[0] <= 3) or bool(h.get("fastFinish"))
+                if 10 <= draw <= 14 and not has_speed_or_kick:
+                    track_pace_bonus += ENGINE_V45["st_c3_wide_draw_penalty"]
             elif golden_course_ok and ENGINE_V45["golden_box_dist"][0] <= dist <= ENGINE_V45["golden_box_dist"][1] and run_style == "前置":
                 track_pace_bonus += ENGINE_V45["golden_box_bonus"]
                 golden_box = True

@@ -1659,6 +1659,8 @@
       // (config's HV +1.20/-0.25 never ran, so code wins - see changelog).
       const ENGINE_V45 = {
         lightWeightMultiplier: 1.25, lightWeightMaxLbs: 122,
+        stC3LightWeightMultiplier: 1.15, stC3WideDrawPenalty: -1.5,
+        stAwtOnPaceBonus: 3, stAwtDeepCloserNoFormPenalty: -3,
         hvInsideDrawBonus: 3, hvOnPaceBonus: 2, hvWideCloserPenalty: -4,
         goldenBoxBonus: 3, goldenBoxCourse: 'A+3', goldenBoxDist: [1200, 1600],
         tacticalJockeyBonus: 1.5, driftVetoPct: -20,
@@ -1750,10 +1752,15 @@
 
             // 4. 輕磅／質新加權 (Light Weight & Progressive Quality)
             const wt = Number(h.weight) || 126;
+            const courseStr = String(race.course || '').trim();
+            const isHV = String(meeting.venue || '').includes('跑馬地') || String(meeting.venueCode || '').toUpperCase() === 'HV';
+            const isStC3 = !isAWT && !isHV && courseStr.includes('C+3');
             let lightWtBonus = wt <= 122 ? Math.min(7, (124 - wt) * 0.75) : 0;
             // v4.5-fixed bug#1: data field is raceClass/classLabel, not race.class
             const isHandicapC234 = classNum >= 2 && classNum <= 4;
-            if (isHandicapC234 && wt <= ENGINE_V45.lightWeightMaxLbs) lightWtBonus *= ENGINE_V45.lightWeightMultiplier;
+            if (isHandicapC234 && wt <= ENGINE_V45.lightWeightMaxLbs) {
+              lightWtBonus *= isStC3 ? ENGINE_V45.stC3LightWeightMultiplier : ENGINE_V45.lightWeightMultiplier;
+            }
             let qualityBonus = 0;
             const age = Number(h.age) || 5;
             const starts = h.starts != null ? Number(h.starts) : 12;
@@ -1762,7 +1769,7 @@
             if (hasTop3RecentForm(h.form)) qualityBonus += 2.5;
             const weightQualityBonus = lightWtBonus + qualityBonus;
 
-            // 5. 零外檔懲罰 (Zero Outer-Draw Penalty — strictly 0 on ST)
+            // 5. 零外檔懲罰 (Zero Outer-Draw Penalty — strictly 0 on ST A+3; C+3 patched below)
             const drawPenalty = 0;
             const isOuterCloser = (Number(h.draw) >= 8) && (h.runStyle === '後上' || h.runStyle === '居中');
 
@@ -1782,16 +1789,15 @@
               else if (dropPct <= -25) earlyDropBonus = -5;
               else if (dropPct <= -20) earlyDropBonus = -3;
             }
-            const awtPaceBonus = (isAWT && (h.runStyle === '領放' || h.runStyle === '前置' || h.runStyle === '前領')) ? 3 : 0;
-            const isHV = String(meeting.venue || '').includes('跑馬地') || String(meeting.venueCode || '').toUpperCase() === 'HV';
+            const hasAwtForm = !!(h.awtProven || h.dirtProven);
+            let awtPaceBonus = 0;
+            if (isAWT) {
+              if (h.runStyle === '領放' || h.runStyle === '前置' || h.runStyle === '前領') awtPaceBonus = ENGINE_V45.stAwtOnPaceBonus;
+              else if (h.runStyle === '後上' && !hasAwtForm) awtPaceBonus = ENGINE_V45.stAwtDeepCloserNoFormPenalty;
+            }
             const dist = Number(race.distance) || 1200;
             const drawNum = Number(h.draw) || 0;
             let trackPaceBonus = 0;
-            // v4.5-fixed bug#3: golden box needs ST A+3 course; '守好位' is not a real
-            // runStyle value (real: 前領/前置/居中/後上). Preferred positions 2-5 map to
-            // 前置 (stalker); 前領/領放 is position 1, outside the box. If course is
-            // missing from the data we fall back to applying it and flag the fallback.
-            const courseStr = String(race.course || '').trim();
             const goldenCourseOk = !courseStr || courseStr === ENGINE_V45.goldenBoxCourse;
             const goldenCourseFallback = !courseStr;
             let goldenBox = false;
@@ -1801,6 +1807,11 @@
                 if (h.runStyle === '領放' || h.runStyle === '前置' || h.runStyle === '前領') trackPaceBonus += ENGINE_V45.hvOnPaceBonus;
                 else if (drawNum >= 8 && drawNum <= 11) trackPaceBonus -= 1.5;
                 if (drawNum >= 10 && h.runStyle === '後上') trackPaceBonus -= 2.5;
+              } else if (isStC3) {
+                const hasSpeedOrKick = (h.runStyle === '領放' || h.runStyle === '前置' || h.runStyle === '前領') || hasTop3RecentForm(h.form) || !!h.fastFinish;
+                if (drawNum >= 10 && drawNum <= 14 && !hasSpeedOrKick) {
+                  trackPaceBonus += ENGINE_V45.stC3WideDrawPenalty;
+                }
               } else if (goldenCourseOk && dist >= ENGINE_V45.goldenBoxDist[0] && dist <= ENGINE_V45.goldenBoxDist[1] && h.runStyle === '前置') {
                 trackPaceBonus += ENGINE_V45.goldenBoxBonus;
                 goldenBox = true;

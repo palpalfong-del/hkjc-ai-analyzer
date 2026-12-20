@@ -1,6 +1,6 @@
 {
-  "engine_version": "4.5.1-final",
-  "calibrated_dates": ["2026-12-13", "2026-12-16"],
+  "engine_version": "4.5.2-patch",
+  "calibrated_dates": ["2026-12-13", "2026-12-16", "2026-12-20"],
   "track_profiles": {
     "ST_TURF_A_PLUS_3": {
       "wide_draw_penalty_10_to_14": 0.0,
@@ -16,6 +16,22 @@
       "preferred_running_position": [1, 2, 3, 4],
       "light_weight_threshold_lbs": 122,
       "light_weight_bonus_multiplier": 1.25
+    }
+  },
+  "track_profiles_patch": {
+    "ST_TURF_C_PLUS_3": {
+      "wide_draw_penalty_10_to_14": -0.05,
+      "wide_draw_exempt_if_early_speed_or_turn_of_foot": true,
+      "preferred_running_position": [1, 2, 3, 4],
+      "light_weight_threshold_lbs": 122,
+      "light_weight_locked_core": false,
+      "light_weight_bonus_multiplier": 1.15
+    },
+    "ST_AWT": {
+      "surface_form_weight": 1.30,
+      "preferred_running_position": [1, 2, 3],
+      "deep_closer_no_awt_form_penalty": -0.25,
+      "light_weight_locked_core": false
     }
   },
   "distance_risk_filters": {
@@ -45,5 +61,9 @@
     "max_combinations": 12,
     "solo_banker_rating_gap_min": 15,
     "lock_handicap_light_weight_picks": true
+  },
+  "six_up_patch": {
+    "c_plus_3_or_awt_reduce_solo_bankers": true,
+    "prefer_two_banker_hedge_in_chaotic_cards": true
   }
 }
