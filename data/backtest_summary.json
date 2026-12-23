@@ -1,30 +1,30 @@
 {
-  "generatedAt": "2026-12-20 13:59",
+  "generatedAt": "2026-12-23 16:12",
   "version": "v4.5-fixed",
   "disciplineReady": true,
   "totals": {
-    "completedMeetings": 5,
+    "completedMeetings": 6,
     "targetMeetings": 3,
-    "totalRaces": 50,
-    "nonClass5Races": 43,
-    "top1Wins": 5,
-    "top1Places": 21,
-    "top1WinStake": 430.0,
-    "top1WinReturn": 183.0,
-    "top1PlaceStake": 430.0,
-    "top1PlaceReturn": 353.0,
-    "smartDrop20Count": 71,
-    "smartDrop20Wins": 11,
-    "smartDrop20Places": 27,
-    "smartDrop20WinReturn": 679.0,
-    "drifter20Count": 238,
-    "drifter20Wins": 9,
-    "drifter20Places": 37,
+    "totalRaces": 59,
+    "nonClass5Races": 51,
+    "top1Wins": 10,
+    "top1Places": 28,
+    "top1WinStake": 510.0,
+    "top1WinReturn": 354.5,
+    "top1PlaceStake": 510.0,
+    "top1PlaceReturn": 463.5,
+    "smartDrop20Count": 84,
+    "smartDrop20Wins": 13,
+    "smartDrop20Places": 32,
+    "smartDrop20WinReturn": 761.5,
+    "drifter20Count": 288,
+    "drifter20Wins": 12,
+    "drifter20Places": 43,
     "surfaceStyle": {
       "草地": {
-        "前領/前置": 17,
-        "居中": 9,
-        "後上": 15
+        "前領/前置": 21,
+        "居中": 12,
+        "後上": 17
       },
       "泥地": {
         "前領/前置": 5,
@@ -33,15 +33,15 @@
       }
     },
     "drawZones": {
-      "內檔(1-5)": 17,
-      "中檔(6-8)": 13,
-      "外檔(9-14)": 19
+      "內檔(1-5)": 24,
+      "中檔(6-8)": 14,
+      "外檔(9-14)": 20
     },
-    "top1WinRate": 11.6,
-    "top1PlaceRate": 48.8,
-    "top1WinROI": -57.4,
-    "top1PlaceROI": -17.9,
-    "smartDrop20WinROI": -4.4
+    "top1WinRate": 19.6,
+    "top1PlaceRate": 54.9,
+    "top1WinROI": -30.5,
+    "top1PlaceROI": -9.1,
+    "smartDrop20WinROI": -9.3
   },
   "meetings": [
     {
@@ -1845,6 +1845,900 @@
       ]
     },
     {
+      "meetingId": "HV_20261223",
+      "date": "2026-12-23",
+      "venue": "跑馬地夜賽 (HV)",
+      "venueCode": "HV",
+      "track": "草地（C+3）",
+      "totalRaces": 9,
+      "nonClass5Races": 8,
+      "top1Wins": 5,
+      "top1Places": 7,
+      "top3WinnerHits": 6,
+      "winROI": 114.4,
+      "placeROI": 38.1,
+      "parlay2Summary": "1勝/2入位 (共2關)",
+      "sixUpHits": "5/6",
+      "raceComparisons": [
+        {
+          "raceNo": 1,
+          "classLabel": "五班",
+          "distance": 1650,
+          "surface": "草地",
+          "course": "C+3",
+          "isClass5": true,
+          "is2000m": false,
+          "scoreGap": 27.2,
+          "parlayRole": "五班避戰",
+          "sixUp": null,
+          "aiTop3": [
+            {
+              "rank": 1,
+              "no": 6,
+              "name": "鑽得勝",
+              "score": 80.8,
+              "odds": 3.7,
+              "dropPct": 66.4,
+              "finishPos": 11,
+              "winDiv": null,
+              "placeDiv": null
+            },
+            {
+              "rank": 2,
+              "no": 1,
+              "name": "富裕君子",
+              "score": 53.6,
+              "odds": 6.9,
+              "dropPct": -27.8,
+              "finishPos": 3,
+              "winDiv": null,
+              "placeDiv": 24.0
+            },
+            {
+              "rank": 3,
+              "no": 9,
+              "name": "銳一",
+              "score": 52.0,
+              "odds": 4.6,
+              "dropPct": 2.1,
+              "finishPos": 5,
+              "winDiv": null,
+              "placeDiv": null
+            }
+          ],
+          "officialTop3": [
+            {
+              "pos": 1,
+              "no": 11,
+              "name": "精算特殊",
+              "draw": 5,
+              "odds": 12.0,
+              "style": "後上",
+              "aiRank": 6,
+              "dropPct": -110.5,
+              "winDiv": 121.5,
+              "placeDiv": 34.5
+            },
+            {
+              "pos": 2,
+              "no": 8,
+              "name": "萬事勝利",
+              "draw": 10,
+              "odds": 7.4,
+              "style": "居中",
+              "aiRank": 5,
+              "dropPct": -7.2,
+              "winDiv": null,
+              "placeDiv": 25.5
+            },
+            {
+              "pos": 3,
+              "no": 1,
+              "name": "富裕君子",
+              "draw": 6,
+              "odds": 6.9,
+              "style": "後上",
+              "aiRank": 2,
+              "dropPct": -27.8,
+              "winDiv": null,
+              "placeDiv": 24.0
+            }
+          ],
+          "top1Win": false,
+          "top1Place": false,
+          "top3HitWinner": false,
+          "top3HitCount": 1,
+          "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/23&Racecourse=HV&RaceNo=1"
+        },
+        {
+          "raceNo": 2,
+          "classLabel": "四班",
+          "distance": 1650,
+          "surface": "草地",
+          "course": "C+3",
+          "isClass5": false,
+          "is2000m": false,
+          "scoreGap": 17.9,
+          "parlayRole": "穩陣2串1膽",
+          "sixUp": null,
+          "aiTop3": [
+            {
+              "rank": 1,
+              "no": 1,
+              "name": "北斗福星",
+              "score": 86.6,
+              "odds": 3.1,
+              "dropPct": 22.5,
+              "finishPos": 3,
+              "winDiv": null,
+              "placeDiv": 14.5
+            },
+            {
+              "rank": 2,
+              "no": 11,
+              "name": "愛心萬里",
+              "score": 68.7,
+              "odds": 6.7,
+              "dropPct": 23.0,
+              "finishPos": 5,
+              "winDiv": null,
+              "placeDiv": null
+            },
+            {
+              "rank": 3,
+              "no": 7,
+              "name": "頑童",
+              "score": 62.1,
+              "odds": 7.0,
+              "dropPct": 17.6,
+              "finishPos": 4,
+              "winDiv": null,
+              "placeDiv": null
+            }
+          ],
+          "officialTop3": [
+            {
+              "pos": 1,
+              "no": 12,
+              "name": "總統輝煌",
+              "draw": 2,
+              "odds": 10.0,
+              "style": "前置",
+              "aiRank": 5,
+              "dropPct": -33.3,
+              "winDiv": 106.0,
+              "placeDiv": 29.5
+            },
+            {
+              "pos": 2,
+              "no": 2,
+              "name": "三寶進財",
+              "draw": 10,
+              "odds": 18.0,
+              "style": "前領",
+              "aiRank": 8,
+              "dropPct": 5.3,
+              "winDiv": null,
+              "placeDiv": 49.0
+            },
+            {
+              "pos": 3,
+              "no": 1,
+              "name": "北斗福星",
+              "draw": 1,
+              "odds": 3.1,
+              "style": "居中",
+              "aiRank": 1,
+              "dropPct": 22.5,
+              "winDiv": null,
+              "placeDiv": 14.5
+            }
+          ],
+          "top1Win": false,
+          "top1Place": true,
+          "top3HitWinner": false,
+          "top3HitCount": 1,
+          "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/23&Racecourse=HV&RaceNo=2"
+        },
+        {
+          "raceNo": 3,
+          "classLabel": "三班",
+          "distance": 2200,
+          "surface": "草地",
+          "course": "C+3",
+          "isClass5": false,
+          "is2000m": true,
+          "scoreGap": 1.7,
+          "parlayRole": "2000m+避戰",
+          "sixUp": null,
+          "aiTop3": [
+            {
+              "rank": 1,
+              "no": 10,
+              "name": "幸運威龍",
+              "score": 79.3,
+              "odds": 5.7,
+              "dropPct": 19.7,
+              "finishPos": 4,
+              "winDiv": null,
+              "placeDiv": null
+            },
+            {
+              "rank": 2,
+              "no": 12,
+              "name": "捷威",
+              "score": 77.6,
+              "odds": 3.0,
+              "dropPct": 6.3,
+              "finishPos": 2,
+              "winDiv": null,
+              "placeDiv": 13.5
+            },
+            {
+              "rank": 3,
+              "no": 2,
+              "name": "好實力",
+              "score": 56.1,
+              "odds": 5.7,
+              "dropPct": -11.8,
+              "finishPos": 1,
+              "winDiv": 54.0,
+              "placeDiv": 17.5
+            }
+          ],
+          "officialTop3": [
+            {
+              "pos": 1,
+              "no": 2,
+              "name": "好實力",
+              "draw": 1,
+              "odds": 5.4,
+              "style": "居中",
+              "aiRank": 3,
+              "dropPct": -11.8,
+              "winDiv": 54.0,
+              "placeDiv": 17.5
+            },
+            {
+              "pos": 2,
+              "no": 12,
+              "name": "捷威",
+              "draw": 6,
+              "odds": 2.9,
+              "style": "前領",
+              "aiRank": 2,
+              "dropPct": 6.3,
+              "winDiv": null,
+              "placeDiv": 13.5
+            },
+            {
+              "pos": 3,
+              "no": 1,
+              "name": "展雄志",
+              "draw": 9,
+              "odds": 23.0,
+              "style": "後上",
+              "aiRank": 9,
+              "dropPct": 5.3,
+              "winDiv": null,
+              "placeDiv": 56.0
+            }
+          ],
+          "top1Win": false,
+          "top1Place": false,
+          "top3HitWinner": true,
+          "top3HitCount": 2,
+          "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/23&Racecourse=HV&RaceNo=3"
+        },
+        {
+          "raceNo": 4,
+          "classLabel": "四班",
+          "distance": 1200,
+          "surface": "草地",
+          "course": "C+3",
+          "isClass5": false,
+          "is2000m": false,
+          "scoreGap": 10.8,
+          "parlayRole": "",
+          "sixUp": {
+            "isDouble": true,
+            "primary": {
+              "no": 9,
+              "name": "天寶威威",
+              "finishPos": 1
+            },
+            "backup": {
+              "no": 6,
+              "name": "醒先生",
+              "finishPos": 3
+            },
+            "hit": true
+          },
+          "aiTop3": [
+            {
+              "rank": 1,
+              "no": 9,
+              "name": "天寶威威",
+              "score": 81.6,
+              "odds": 3.0,
+              "dropPct": 14.3,
+              "finishPos": 1,
+              "winDiv": 23.0,
+              "placeDiv": 12.5
+            },
+            {
+              "rank": 2,
+              "no": 6,
+              "name": "醒先生",
+              "score": 70.8,
+              "odds": 4.3,
+              "dropPct": 24.6,
+              "finishPos": 3,
+              "winDiv": null,
+              "placeDiv": 25.0
+            },
+            {
+              "rank": 3,
+              "no": 12,
+              "name": "快樂共濟",
+              "score": 60.8,
+              "odds": 9.1,
+              "dropPct": -31.9,
+              "finishPos": 8,
+              "winDiv": null,
+              "placeDiv": null
+            }
+          ],
+          "officialTop3": [
+            {
+              "pos": 1,
+              "no": 9,
+              "name": "天寶威威",
+              "draw": 1,
+              "odds": 2.3,
+              "style": "前領",
+              "aiRank": 1,
+              "dropPct": 14.3,
+              "winDiv": 23.0,
+              "placeDiv": 12.5
+            },
+            {
+              "pos": 2,
+              "no": 1,
+              "name": "首飾悟空",
+              "draw": 4,
+              "odds": 9.3,
+              "style": "前置",
+              "aiRank": 5,
+              "dropPct": -13.8,
+              "winDiv": null,
+              "placeDiv": 25.0
+            },
+            {
+              "pos": 3,
+              "no": 6,
+              "name": "醒先生",
+              "draw": 8,
+              "odds": 7.6,
+              "style": "後上",
+              "aiRank": 2,
+              "dropPct": 24.6,
+              "winDiv": null,
+              "placeDiv": 25.0
+            }
+          ],
+          "top1Win": true,
+          "top1Place": true,
+          "top3HitWinner": true,
+          "top3HitCount": 2,
+          "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/23&Racecourse=HV&RaceNo=4"
+        },
+        {
+          "raceNo": 5,
+          "classLabel": "四班",
+          "distance": 1650,
+          "surface": "草地",
+          "course": "C+3",
+          "isClass5": false,
+          "is2000m": false,
+          "scoreGap": 11.8,
+          "parlayRole": "",
+          "sixUp": {
+            "isDouble": false,
+            "primary": {
+              "no": 6,
+              "name": "步風雷",
+              "finishPos": 1
+            },
+            "backup": null,
+            "hit": true
+          },
+          "aiTop3": [
+            {
+              "rank": 1,
+              "no": 6,
+              "name": "步風雷",
+              "score": 69.1,
+              "odds": 4.6,
+              "dropPct": 22.0,
+              "finishPos": 1,
+              "winDiv": 57.0,
+              "placeDiv": 20.0
+            },
+            {
+              "rank": 2,
+              "no": 10,
+              "name": "巴閉仔",
+              "score": 57.3,
+              "odds": 13.0,
+              "dropPct": 13.3,
+              "finishPos": 3,
+              "winDiv": null,
+              "placeDiv": 29.0
+            },
+            {
+              "rank": 3,
+              "no": 9,
+              "name": "威力非凡",
+              "score": 55.1,
+              "odds": 12.0,
+              "dropPct": 7.7,
+              "finishPos": 8,
+              "winDiv": null,
+              "placeDiv": null
+            }
+          ],
+          "officialTop3": [
+            {
+              "pos": 1,
+              "no": 6,
+              "name": "步風雷",
+              "draw": 4,
+              "odds": 5.7,
+              "style": "居中",
+              "aiRank": 1,
+              "dropPct": 22.0,
+              "winDiv": 57.0,
+              "placeDiv": 20.0
+            },
+            {
+              "pos": 2,
+              "no": 5,
+              "name": "有情有義",
+              "draw": 5,
+              "odds": 4.0,
+              "style": "後上",
+              "aiRank": 4,
+              "dropPct": -8.7,
+              "winDiv": null,
+              "placeDiv": 15.5
+            },
+            {
+              "pos": 3,
+              "no": 10,
+              "name": "巴閉仔",
+              "draw": 3,
+              "odds": 10.0,
+              "style": "後上",
+              "aiRank": 2,
+              "dropPct": 13.3,
+              "winDiv": null,
+              "placeDiv": 29.0
+            }
+          ],
+          "top1Win": true,
+          "top1Place": true,
+          "top3HitWinner": true,
+          "top3HitCount": 2,
+          "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/23&Racecourse=HV&RaceNo=5"
+        },
+        {
+          "raceNo": 6,
+          "classLabel": "四班",
+          "distance": 1200,
+          "surface": "草地",
+          "course": "C+3",
+          "isClass5": false,
+          "is2000m": false,
+          "scoreGap": 12.4,
+          "parlayRole": "進取3串1膽",
+          "sixUp": {
+            "isDouble": true,
+            "primary": {
+              "no": 3,
+              "name": "莊家班",
+              "finishPos": 3
+            },
+            "backup": {
+              "no": 11,
+              "name": "同喜",
+              "finishPos": 11
+            },
+            "hit": false
+          },
+          "aiTop3": [
+            {
+              "rank": 1,
+              "no": 3,
+              "name": "莊家班",
+              "score": 85.2,
+              "odds": 3.2,
+              "dropPct": 23.8,
+              "finishPos": 3,
+              "winDiv": null,
+              "placeDiv": 17.5
+            },
+            {
+              "rank": 2,
+              "no": 9,
+              "name": "奇異歡星",
+              "score": 72.8,
+              "odds": 5.7,
+              "dropPct": 31.3,
+              "finishPos": 6,
+              "winDiv": null,
+              "placeDiv": null
+            },
+            {
+              "rank": 3,
+              "no": 11,
+              "name": "同喜",
+              "score": 56.6,
+              "odds": 16.0,
+              "dropPct": -14.3,
+              "finishPos": 11,
+              "winDiv": null,
+              "placeDiv": null
+            }
+          ],
+          "officialTop3": [
+            {
+              "pos": 1,
+              "no": 8,
+              "name": "鋼鐵安防",
+              "draw": 4,
+              "odds": 18.0,
+              "style": "前領",
+              "aiRank": 10,
+              "dropPct": -93.5,
+              "winDiv": 186.0,
+              "placeDiv": 46.5
+            },
+            {
+              "pos": 2,
+              "no": 1,
+              "name": "非凡時刻",
+              "draw": 10,
+              "odds": 14.0,
+              "style": "前置",
+              "aiRank": 8,
+              "dropPct": 0.0,
+              "winDiv": null,
+              "placeDiv": 35.0
+            },
+            {
+              "pos": 3,
+              "no": 3,
+              "name": "莊家班",
+              "draw": 3,
+              "odds": 3.9,
+              "style": "居中",
+              "aiRank": 1,
+              "dropPct": 23.8,
+              "winDiv": null,
+              "placeDiv": 17.5
+            }
+          ],
+          "top1Win": false,
+          "top1Place": true,
+          "top3HitWinner": false,
+          "top3HitCount": 1,
+          "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/23&Racecourse=HV&RaceNo=6"
+        },
+        {
+          "raceNo": 7,
+          "classLabel": "三班",
+          "distance": 1200,
+          "surface": "草地",
+          "course": "C+3",
+          "isClass5": false,
+          "is2000m": false,
+          "scoreGap": 12.2,
+          "parlayRole": "穩陣2串1膽",
+          "sixUp": {
+            "isDouble": true,
+            "primary": {
+              "no": 10,
+              "name": "明德輝煌",
+              "finishPos": 1
+            },
+            "backup": {
+              "no": 7,
+              "name": "烈焰光芒",
+              "finishPos": 3
+            },
+            "hit": true
+          },
+          "aiTop3": [
+            {
+              "rank": 1,
+              "no": 10,
+              "name": "明德輝煌",
+              "score": 82.3,
+              "odds": 3.2,
+              "dropPct": 15.8,
+              "finishPos": 1,
+              "winDiv": 38.0,
+              "placeDiv": 14.5
+            },
+            {
+              "rank": 2,
+              "no": 7,
+              "name": "烈焰光芒",
+              "score": 70.1,
+              "odds": 5.3,
+              "dropPct": 7.0,
+              "finishPos": 3,
+              "winDiv": null,
+              "placeDiv": 17.5
+            },
+            {
+              "rank": 3,
+              "no": 8,
+              "name": "喵喵怪",
+              "score": 57.4,
+              "odds": 6.4,
+              "dropPct": 1.5,
+              "finishPos": 2,
+              "winDiv": null,
+              "placeDiv": 16.5
+            }
+          ],
+          "officialTop3": [
+            {
+              "pos": 1,
+              "no": 10,
+              "name": "明德輝煌",
+              "draw": 7,
+              "odds": 3.8,
+              "style": "前置",
+              "aiRank": 1,
+              "dropPct": 15.8,
+              "winDiv": 38.0,
+              "placeDiv": 14.5
+            },
+            {
+              "pos": 2,
+              "no": 8,
+              "name": "喵喵怪",
+              "draw": 1,
+              "odds": 4.8,
+              "style": "前置",
+              "aiRank": 3,
+              "dropPct": 1.5,
+              "winDiv": null,
+              "placeDiv": 16.5
+            },
+            {
+              "pos": 3,
+              "no": 7,
+              "name": "烈焰光芒",
+              "draw": 4,
+              "odds": 3.8,
+              "style": "前領",
+              "aiRank": 2,
+              "dropPct": 7.0,
+              "winDiv": null,
+              "placeDiv": 17.5
+            }
+          ],
+          "top1Win": true,
+          "top1Place": true,
+          "top3HitWinner": true,
+          "top3HitCount": 3,
+          "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/23&Racecourse=HV&RaceNo=7"
+        },
+        {
+          "raceNo": 8,
+          "classLabel": "三班",
+          "distance": 1200,
+          "surface": "草地",
+          "course": "C+3",
+          "isClass5": false,
+          "is2000m": false,
+          "scoreGap": 0.7,
+          "parlayRole": "",
+          "sixUp": {
+            "isDouble": false,
+            "primary": {
+              "no": 1,
+              "name": "驕陽雄心",
+              "finishPos": 1
+            },
+            "backup": null,
+            "hit": true
+          },
+          "aiTop3": [
+            {
+              "rank": 1,
+              "no": 1,
+              "name": "驕陽雄心",
+              "score": 78.9,
+              "odds": 5.1,
+              "dropPct": 39.3,
+              "finishPos": 1,
+              "winDiv": 25.5,
+              "placeDiv": 18.0
+            },
+            {
+              "rank": 2,
+              "no": 4,
+              "name": "利高八斗",
+              "score": 78.2,
+              "odds": 4.2,
+              "dropPct": 14.3,
+              "finishPos": 4,
+              "winDiv": null,
+              "placeDiv": null
+            },
+            {
+              "rank": 3,
+              "no": 2,
+              "name": "粵港資駒",
+              "score": 62.8,
+              "odds": 3.6,
+              "dropPct": -12.5,
+              "finishPos": 3,
+              "winDiv": null,
+              "placeDiv": 13.0
+            }
+          ],
+          "officialTop3": [
+            {
+              "pos": 1,
+              "no": 1,
+              "name": "驕陽雄心",
+              "draw": 12,
+              "odds": 5.1,
+              "style": "後上",
+              "aiRank": 1,
+              "dropPct": 39.3,
+              "winDiv": 25.5,
+              "placeDiv": 18.0
+            },
+            {
+              "pos": 1,
+              "no": 9,
+              "name": "假面勇士",
+              "draw": 9,
+              "odds": 9.4,
+              "style": "後上",
+              "aiRank": 4,
+              "dropPct": 10.1,
+              "winDiv": 47.0,
+              "placeDiv": 24.5
+            },
+            {
+              "pos": 3,
+              "no": 2,
+              "name": "粵港資駒",
+              "draw": 1,
+              "odds": 3.3,
+              "style": "居中",
+              "aiRank": 3,
+              "dropPct": -12.5,
+              "winDiv": null,
+              "placeDiv": 13.0
+            }
+          ],
+          "top1Win": true,
+          "top1Place": true,
+          "top3HitWinner": true,
+          "top3HitCount": 2,
+          "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/23&Racecourse=HV&RaceNo=8"
+        },
+        {
+          "raceNo": 9,
+          "classLabel": "二班",
+          "distance": 1650,
+          "surface": "草地",
+          "course": "C+3",
+          "isClass5": false,
+          "is2000m": false,
+          "scoreGap": 0.0,
+          "parlayRole": "",
+          "sixUp": {
+            "isDouble": false,
+            "primary": {
+              "no": 5,
+              "name": "幸運派彩",
+              "finishPos": 1
+            },
+            "backup": null,
+            "hit": true
+          },
+          "aiTop3": [
+            {
+              "rank": 1,
+              "no": 5,
+              "name": "幸運派彩",
+              "score": 67.7,
+              "odds": 4.3,
+              "dropPct": 15.7,
+              "finishPos": 1,
+              "winDiv": 28.0,
+              "placeDiv": 13.5
+            },
+            {
+              "rank": 2,
+              "no": 12,
+              "name": "盈好威楓",
+              "score": 67.7,
+              "odds": 6.8,
+              "dropPct": 20.0,
+              "finishPos": 4,
+              "winDiv": null,
+              "placeDiv": null
+            },
+            {
+              "rank": 3,
+              "no": 2,
+              "name": "包裝福星",
+              "score": 57.0,
+              "odds": 9.0,
+              "dropPct": 30.8,
+              "finishPos": 6,
+              "winDiv": null,
+              "placeDiv": null
+            }
+          ],
+          "officialTop3": [
+            {
+              "pos": 1,
+              "no": 5,
+              "name": "幸運派彩",
+              "draw": 1,
+              "odds": 2.8,
+              "style": "居中",
+              "aiRank": 1,
+              "dropPct": 15.7,
+              "winDiv": 28.0,
+              "placeDiv": 13.5
+            },
+            {
+              "pos": 2,
+              "no": 8,
+              "name": "一起美麗",
+              "draw": 8,
+              "odds": 28.0,
+              "style": "前領",
+              "aiRank": 12,
+              "dropPct": -31.2,
+              "winDiv": null,
+              "placeDiv": 58.0
+            },
+            {
+              "pos": 3,
+              "no": 9,
+              "name": "觀眾之力",
+              "draw": 7,
+              "odds": 11.0,
+              "style": "後上",
+              "aiRank": 7,
+              "dropPct": -40.6,
+              "winDiv": null,
+              "placeDiv": 31.5
+            }
+          ],
+          "top1Win": true,
+          "top1Place": true,
+          "top3HitWinner": true,
+          "top3HitCount": 1,
+          "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/23&Racecourse=HV&RaceNo=9"
+        }
+      ]
+    },
+    {
       "meetingId": "ST_20261206",
       "date": "2026-12-06",
       "venue": "沙田日賽 (ST)",
@@ -1854,7 +2748,7 @@
       "nonClass5Races": 9,
       "top1Wins": 2,
       "top1Places": 7,
-      "top3WinnerHits": 8,
+      "top3WinnerHits": 7,
       "winROI": -13.9,
       "placeROI": 25.6,
       "parlay2Summary": "0勝/2入位 (共2關)",
@@ -1868,7 +2762,7 @@
           "course": "全天候",
           "isClass5": true,
           "is2000m": false,
-          "scoreGap": 18.8,
+          "scoreGap": 20.3,
           "parlayRole": "五班避戰",
           "sixUp": null,
           "aiTop3": [
@@ -1876,7 +2770,7 @@
               "rank": 1,
               "no": 7,
               "name": "爆熱",
-              "score": 79.2,
+              "score": 80.7,
               "odds": 3.9,
               "dropPct": 59.8,
               "finishPos": 6,
@@ -1926,7 +2820,7 @@
               "draw": 9,
               "odds": 19.0,
               "style": "後上",
-              "aiRank": 12,
+              "aiRank": 11,
               "dropPct": -72.7,
               "winDiv": null,
               "placeDiv": 45.5
@@ -1988,7 +2882,7 @@
               "rank": 3,
               "no": 12,
               "name": "知恩圖報",
-              "score": 39.5,
+              "score": 41.0,
               "odds": 11.0,
               "dropPct": -10.0,
               "finishPos": 4,
@@ -2078,7 +2972,7 @@
               "rank": 3,
               "no": 8,
               "name": "烈進駒",
-              "score": 42.7,
+              "score": 44.2,
               "odds": 7.0,
               "dropPct": 19.5,
               "finishPos": 1,
@@ -2118,7 +3012,7 @@
               "draw": 5,
               "odds": 17.0,
               "style": "後上",
-              "aiRank": 6,
+              "aiRank": 7,
               "dropPct": -8.3,
               "winDiv": null,
               "placeDiv": 55.0
@@ -2228,7 +3122,7 @@
           "course": "C+3",
           "isClass5": false,
           "is2000m": false,
-          "scoreGap": 16.7,
+          "scoreGap": 15.2,
           "parlayRole": "",
           "sixUp": null,
           "aiTop3": [
@@ -2247,7 +3141,7 @@
               "rank": 2,
               "no": 1,
               "name": "美麗大獎",
-              "score": 61.2,
+              "score": 62.7,
               "odds": 3.7,
               "dropPct": 2.6,
               "finishPos": 2,
@@ -2258,7 +3152,7 @@
               "rank": 3,
               "no": 7,
               "name": "新力好",
-              "score": 52.8,
+              "score": 54.3,
               "odds": 8.8,
               "dropPct": 37.1,
               "finishPos": 1,
@@ -2339,7 +3233,7 @@
               "rank": 1,
               "no": 1,
               "name": "展高昇",
-              "score": 76.4,
+              "score": 77.9,
               "odds": 3.0,
               "dropPct": 18.9,
               "finishPos": 2,
@@ -2350,7 +3244,7 @@
               "rank": 2,
               "no": 11,
               "name": "綫路遠征",
-              "score": 64.2,
+              "score": 65.7,
               "odds": 8.7,
               "dropPct": 51.7,
               "finishPos": 7,
@@ -2862,14 +3756,14 @@
             },
             {
               "rank": 3,
-              "no": 5,
-              "name": "同心同樂",
-              "score": 49.2,
-              "odds": 7.5,
-              "dropPct": 13.8,
-              "finishPos": 1,
-              "winDiv": 67.0,
-              "placeDiv": 25.5
+              "no": 4,
+              "name": "包裝明將",
+              "score": 49.5,
+              "odds": 7.2,
+              "dropPct": 8.9,
+              "finishPos": 5,
+              "winDiv": null,
+              "placeDiv": null
             }
           ],
           "officialTop3": [
@@ -2880,7 +3774,7 @@
               "draw": 8,
               "odds": 6.7,
               "style": "前置",
-              "aiRank": 3,
+              "aiRank": 4,
               "dropPct": 13.8,
               "winDiv": 67.0,
               "placeDiv": 25.5
@@ -2912,8 +3806,8 @@
           ],
           "top1Win": false,
           "top1Place": false,
-          "top3HitWinner": true,
-          "top3HitCount": 1,
+          "top3HitWinner": false,
+          "top3HitCount": 0,
           "resultUrl": "https://racing.hkjc.com/zh-hk/local/information/localresults?racedate=2026/12/06&Racecourse=ST&RaceNo=11"
         }
       ]
@@ -3914,7 +4808,7 @@
           "course": "C+3",
           "isClass5": false,
           "is2000m": false,
-          "scoreGap": 25.4,
+          "scoreGap": 23.9,
           "parlayRole": "穩陣2串1膽",
           "sixUp": null,
           "aiTop3": [
@@ -3933,7 +4827,7 @@
               "rank": 2,
               "no": 1,
               "name": "精算無雙",
-              "score": 61.3,
+              "score": 62.8,
               "odds": 7.8,
               "dropPct": -18.2,
               "finishPos": 1,
@@ -4012,7 +4906,7 @@
               "rank": 1,
               "no": 11,
               "name": "發財金戈",
-              "score": 69.9,
+              "score": 71.4,
               "odds": 4.3,
               "dropPct": 28.3,
               "finishPos": 12,
@@ -4023,7 +4917,7 @@
               "rank": 2,
               "no": 1,
               "name": "新力飆",
-              "score": 53.8,
+              "score": 55.3,
               "odds": 4.3,
               "dropPct": 8.5,
               "finishPos": 13,
@@ -4034,7 +4928,7 @@
               "rank": 3,
               "no": 2,
               "name": "明亮天下",
-              "score": 49.1,
+              "score": 50.6,
               "odds": 8.0,
               "dropPct": 17.5,
               "finishPos": 9,
@@ -4094,7 +4988,7 @@
           "course": "C+3",
           "isClass5": false,
           "is2000m": false,
-          "scoreGap": 33.2,
+          "scoreGap": 31.7,
           "parlayRole": "穩陣2串1膽",
           "sixUp": null,
           "aiTop3": [
@@ -4113,7 +5007,7 @@
               "rank": 2,
               "no": 13,
               "name": "以戰高鋒",
-              "score": 50.3,
+              "score": 51.8,
               "odds": 4.4,
               "dropPct": 17.0,
               "finishPos": 9,
@@ -4192,7 +5086,7 @@
               "rank": 1,
               "no": 5,
               "name": "源好運",
-              "score": 60.2,
+              "score": 61.7,
               "odds": 7.2,
               "dropPct": 25.0,
               "finishPos": 4,
@@ -4203,7 +5097,7 @@
               "rank": 2,
               "no": 7,
               "name": "機械騎士",
-              "score": 58.2,
+              "score": 59.7,
               "odds": 15.0,
               "dropPct": 21.1,
               "finishPos": 5,
@@ -4570,7 +5464,7 @@
           "course": "C+3",
           "isClass5": false,
           "is2000m": false,
-          "scoreGap": 7.1,
+          "scoreGap": 5.6,
           "parlayRole": "",
           "sixUp": {
             "isDouble": true,
@@ -4602,7 +5496,7 @@
               "rank": 2,
               "no": 2,
               "name": "精英波",
-              "score": 57.6,
+              "score": 59.1,
               "odds": 14.0,
               "dropPct": 33.3,
               "finishPos": 5,
@@ -4811,7 +5705,7 @@
               "rank": 3,
               "no": 12,
               "name": "跨境寶馬",
-              "score": 49.5,
+              "score": 51.0,
               "odds": 5.8,
               "dropPct": -23.4,
               "finishPos": 1,
@@ -4910,7 +5804,7 @@
               "rank": 3,
               "no": 3,
               "name": "堅先生",
-              "score": 61.0,
+              "score": 62.5,
               "odds": 6.0,
               "dropPct": 14.3,
               "finishPos": 1,
@@ -4950,7 +5844,7 @@
               "draw": 1,
               "odds": 11.0,
               "style": "前置",
-              "aiRank": 4,
+              "aiRank": 5,
               "dropPct": 1.1,
               "winDiv": null,
               "placeDiv": 32.0
