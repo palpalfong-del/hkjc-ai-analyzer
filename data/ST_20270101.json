@@ -4,10 +4,10 @@
   "venue": "沙田日賽 (ST)",
   "venueCode": "ST",
   "track": "草地（B+2）",
-  "stageLabel": "官方排位已抓取（2026-12-30 17:38 · 馬會彩池尚未開售，開盤後按一鍵更新賠率）",
+  "stageLabel": "官方排位已抓取（2026-12-30 18:06 · 馬會彩池尚未開售，開盤後按一鍵更新賠率）",
   "oddsOpenRaces": 0,
   "totalRaces": 11,
-  "fetchedAt": "2026-12-30 17:38",
+  "fetchedAt": "2026-12-30 18:06",
   "hkjcLastUpdate": "",
   "hasBaseline": false,
   "weatherHint": {
@@ -15,7 +15,7 @@
     "rainfallMm": 0.0,
     "tempC": 19,
     "warnings": [],
-    "updatedAt": "2026-12-31T01:02:00+08:00"
+    "updatedAt": "2026-12-31T02:02:00+08:00"
   },
   "races": [
     {
