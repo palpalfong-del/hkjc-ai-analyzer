@@ -1,0 +1,63 @@
+{
+  "engine_version": "4.6.0",
+  "calibrated_dates": [
+    "2026-12-13",
+    "2026-12-16",
+    "2026-12-20",
+    "2026-12-23",
+    "2026-12-26",
+    "2026-12-29"
+  ],
+  "track_profiles": {
+    "ST_TURF_A_PLUS_3": {
+      "wide_draw_penalty_10_to_14": 0.0,
+      "preferred_running_position_1200_1600": [2, 3, 4, 5],
+      "deep_closer_solo_banker_allowed": false,
+      "light_weight_threshold_lbs": 122,
+      "light_weight_bonus_multiplier": 1.25
+    },
+    "ST_TURF_C_PLUS_3": {
+      "wide_draw_penalty_8_to_14": 0.0,
+      "preferred_running_position": [1, 2, 3, 4, 5],
+      "allow_deep_closer_winners": true,
+      "light_weight_locked_core": false,
+      "light_weight_bonus_multiplier": 1.15
+    },
+    "ST_AWT": {
+      "surface_form_weight": 1.35,
+      "preferred_running_position": [1, 2, 3, 4, 5],
+      "allow_deep_closer_winners": true,
+      "light_weight_locked_core": false,
+      "solo_banker_allowed": false
+    },
+    "HV_TURF_A": {
+      "inside_draw_bonus_1_to_4": 1.15,
+      "wide_draw_penalty_8_to_12": -0.05,
+      "preferred_running_position": [1, 2, 3, 4],
+      "solo_banker_allowed_if_pace_edge": true
+    },
+    "HV_TURF_C_GOOD": {
+      "inside_draw_bonus_1_to_4": 1.15,
+      "wide_draw_penalty_8_to_11": -0.08,
+      "preferred_running_position": [1, 2, 3, 4],
+      "light_weight_bonus_multiplier": 1.25
+    },
+    "HV_TURF_C_PLUS_3": {
+      "inside_draw_bonus_1_to_4": 1.10,
+      "wide_draw_penalty_8_to_12": -0.10,
+      "preferred_running_position": [1, 2, 3, 4, 5],
+      "chaotic_quinella_alert": true
+    }
+  },
+  "jockey_weights": {
+    "tier_1_power": ["潘頓", "麥道朗", "莫雷拉"],
+    "rolling_window_tactical": ["巴度", "杜苑欣", "艾兆禮", "麥文堅", "蔡明紹", "田泰安", "黃智弘", "黎應揚"]
+  },
+  "six_up_allocation": {
+    "target_budget_hkd": 120,
+    "unit_bet_hkd": 10,
+    "max_combinations": 12,
+    "solo_banker_rating_gap_min": 15,
+    "prefer_two_to_three_banker_hedge_in_chaotic_cards": true
+  }
+}

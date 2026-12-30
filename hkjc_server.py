@@ -1277,18 +1277,24 @@ def score_race_v421(race: dict, meeting: dict = None, manual_signals: dict = Non
         else:
             awt_pace_bonus = 0.0
 
-        # v4.5.2 Track & Pace Branching
+        # v4.6.0 Track & Pace Branching
         golden_course_ok = (not course_str) or course_str == ENGINE_V45["golden_box_course"]
         golden_box = False
         track_pace_bonus = 0.0
         if not is_awt:
             if is_hv:
+                is_hv_c3 = "C+3" in course_str
+                is_hv_a = course_str == "A"
                 if 1 <= draw <= 4:
-                    track_pace_bonus += ENGINE_V45["hv_inside_draw_bonus"]
+                    track_pace_bonus += 2.0 if is_hv_c3 else ENGINE_V45["hv_inside_draw_bonus"]
                 if run_style in ("領放", "前置", "前領"):
                     track_pace_bonus += ENGINE_V45["hv_on_pace_bonus"]
+                elif is_hv_c3 and 8 <= draw <= 12:
+                    track_pace_bonus -= 2.0  # HV C+3 wide draw discount
+                elif is_hv_a and 8 <= draw <= 12:
+                    track_pace_bonus -= 1.0  # HV A wide draw slight discount
                 elif 8 <= draw <= 11:
-                    track_pace_bonus -= 1.5  # v4.5.1-final HV C-course slight discount
+                    track_pace_bonus -= 1.5  # HV C wide draw discount
                 if draw >= 10 and run_style == "後上":
                     track_pace_bonus -= 2.5
             elif is_st_c3:
@@ -1299,15 +1305,10 @@ def score_race_v421(race: dict, meeting: dict = None, manual_signals: dict = Non
                 track_pace_bonus += ENGINE_V45["golden_box_bonus"]
                 golden_box = True
 
-        # v4.5.3-final Dynamic Jockey Edge (ST tactical + HV tactical)
+        # v4.6.0 Dynamic Jockey Edge (rolling window tactical pool)
         jockey = str(h.get("jockey") or "")
-        if not is_awt:
-            if is_hv and any(j in jockey for j in ("楊明綸", "杜苑欣", "黃智弘", "蔡明紹", "黎應揚")):
-                jockey_bonus = ENGINE_V45["tactical_jockey_bonus"]
-            elif (not is_hv) and any(j in jockey for j in ("巴度", "艾兆禮", "麥文堅", "田泰安", "蔡明紹")):
-                jockey_bonus = ENGINE_V45["tactical_jockey_bonus"]
-            else:
-                jockey_bonus = 0.0
+        if not is_awt and any(j in jockey for j in ("巴度", "杜苑欣", "艾兆禮", "麥文堅", "蔡明紹", "田泰安", "黃智弘", "黎應揚")):
+            jockey_bonus = ENGINE_V45["tactical_jockey_bonus"]
         else:
             jockey_bonus = 0.0
 
